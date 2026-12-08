@@ -1,0 +1,55 @@
+/* 靶場導引（#/labs）與「延伸練習」區塊的資料（給 js/ext/labs.js）
+ *
+ * 每個項目：{ id, name, url, by 提供者, cost, signup 要不要註冊, time 大概要花多久, need 需要準備什麼,
+ *            after: [上完哪幾關再去], what 在練什麼, tip 怎麼開始, tags }
+ * 網址最後確認日期：2026-12-05（逐一連線確認 200；picoCTF 練習區 play.picoctf.org 當天從腳本連不上，所以只放首頁）。
+ * 外部網站會改版，請定期檢查。只列免費、合法、專門給人練習的平台：不要拿真實網站練習。
+ */
+window.LABS_CHECKED = '2026-12-05';
+window.LABS = window.LABS || [
+  { id: 'bandit', name: 'OverTheWire：Bandit', url: 'https://overthewire.org/wargames/bandit/', by: 'OverTheWire',
+    cost: '免費', signup: '不用註冊', time: '每關 5～30 分鐘，共 30 多關', need: '會用 SSH 連線（Windows 10 以上內建）',
+    after: [3, 101, 102], tags: ['Linux'],
+    what: '用 SSH 連進一台真的 Linux 主機，靠 ls、cat、find、grep 這些指令找出下一關的密碼。',
+    tip: '從 Level 0 開始，照網頁上的說明用 ssh 連線。卡住時先看每一關頁面下方建議的指令說明（man）。' },
+  { id: 'ps-sqli', name: 'PortSwigger：SQL injection', url: 'https://portswigger.net/web-security/sql-injection', by: 'PortSwigger Web Security Academy',
+    cost: '免費', signup: '做實驗要註冊', time: '每個實驗 10～40 分鐘', need: '瀏覽器就可以開始；進階實驗會用到 Burp Suite（有免費版）',
+    after: [9], tags: ['Web'],
+    what: '在專門做來被攻擊的練習網站上，親手做 SQL 隱碼攻擊，再讀它的防禦說明。',
+    tip: '先讀頁面上的說明，再做標示 APPRENTICE（入門）的實驗。' },
+  { id: 'ps-xss', name: 'PortSwigger：Cross-site scripting', url: 'https://portswigger.net/web-security/cross-site-scripting', by: 'PortSwigger Web Security Academy',
+    cost: '免費', signup: '做實驗要註冊', time: '每個實驗 10～40 分鐘', need: '瀏覽器',
+    after: [10], tags: ['Web'],
+    what: '反射型、儲存型 XSS 的實驗，每一題都有詳細解說。',
+    tip: '從 APPRENTICE 的「Reflected XSS into HTML context with nothing encoded」這類最基本的題目開始。' },
+  { id: 'ps-access', name: 'PortSwigger：Access control', url: 'https://portswigger.net/web-security/access-control', by: 'PortSwigger Web Security Academy',
+    cost: '免費', signup: '做實驗要註冊', time: '每個實驗 10～30 分鐘', need: '瀏覽器',
+    after: [502], tags: ['Web'],
+    what: '一般使用者想辦法進管理頁面、看別人的資料：看懂存取控制沒做好會發生什麼事。',
+    tip: '先做 APPRENTICE 的題目，想想「伺服器有沒有檢查你是誰」。' },
+  { id: 'juice', name: 'OWASP Juice Shop', url: 'https://owasp.org/www-project-juice-shop/', by: 'OWASP',
+    cost: '免費、開放原始碼', signup: '不用註冊', time: '想玩多久都可以，有 100 多個挑戰', need: '在自己電腦上用 Docker 或 Node.js 架起來',
+    after: [4, 9, 10], tags: ['Web'],
+    what: '一間故意寫滿漏洞的線上果汁店，涵蓋 OWASP Top 10 的各種漏洞。',
+    tip: '架在自己的電腦上練習。先找「計分板（Score Board）」藏在哪裡，那就是第一個挑戰。' },
+  { id: 'thm-pre', name: 'TryHackMe：Pre Security 學習路徑', url: 'https://tryhackme.com/path/outline/presecurity', by: 'TryHackMe',
+    cost: '部分免費（有付費方案）', signup: '要註冊', time: '整條路徑大約 40 小時，可以分很多次', need: '瀏覽器（提供網頁版的練習機器）',
+    after: [1, 2, 3], tags: ['綜合'],
+    what: '從網路怎麼運作、Linux、Windows 基礎開始，一步一步帶的互動課程。',
+    tip: '每個房間都有任務清單，照順序做；免費帳號每天能用的機器時間有限。' },
+  { id: 'wireshark', name: 'Wireshark 官方範例封包', url: 'https://wiki.wireshark.org/SampleCaptures', by: 'Wireshark',
+    cost: '免費', signup: '不用註冊', time: '每個檔案 10～30 分鐘', need: '安裝 Wireshark（https://www.wireshark.org/）',
+    after: [301, 302, 303, 304], tags: ['網路'],
+    what: '下載別人錄好的封包檔，用真的 Wireshark 打開，練習你在封包河流學到的判讀方法。',
+    tip: '先挑 HTTP、DNS 這類簡單的範例。在自己的網路側錄之前，記得先取得授權。' },
+  { id: 'cyberdefenders', name: 'CyberDefenders', url: 'https://cyberdefenders.org/', by: 'CyberDefenders',
+    cost: '有免費題目（也有付費方案）', signup: '要註冊', time: '每題 1～3 小時', need: '瀏覽器；部分題目要下載檔案自己分析',
+    after: [201, 202, 203, 204], tags: ['SOC 藍隊'],
+    what: '藍隊（防守方）的調查練習：拿到 Log、封包或記憶體映像，回答「發生了什麼事」。',
+    tip: '先挑標示 Easy 的題目，把每個答案的證據記下來，就像 204 的調查筆記。' },
+  { id: 'pico', name: 'picoCTF', url: 'https://picoctf.org/', by: '美國卡內基美隆大學',
+    cost: '免費', signup: '要註冊', time: '每題 5 分鐘到數小時', need: '瀏覽器；部分題目用到 Linux 指令',
+    after: [6, 9, 101], tags: ['綜合'],
+    what: '給中學生和初學者的搶旗賽（CTF），有常年開放的練習區（picoGym），題目涵蓋密碼學、網頁、鑑識。',
+    tip: '登入後進 picoGym 練習區，從分數最低的題目開始。' }
+];

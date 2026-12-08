@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T18:36:41+08:00",
+  "title": "Design System: 資安新手村 SecNovice",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "墨色 Ink",
+        "tonalRamp": [
+          "#1F1F2D",
+          "#353552",
+          "#494978",
+          "#5C5C9F",
+          "#8282B3",
+          "#A9A9C7",
+          "#CDCDDD",
+          "#F0F0F4"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "次要字 Soft",
+        "tonalRamp": [
+          "#23232A",
+          "#3D3D4A",
+          "#55556C",
+          "#6E6E8E",
+          "#8F8FA7",
+          "#B1B1BF",
+          "#D1D1D9",
+          "#F1F1F3"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "淡字 Faint",
+        "tonalRamp": [
+          "#282724",
+          "#48463F",
+          "#67655A",
+          "#888474",
+          "#A29F94",
+          "#BCBBB3",
+          "#D7D6D3",
+          "#F3F3F2"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "分隔線 Line",
+        "tonalRamp": [
+          "#2A2823",
+          "#4A473D",
+          "#6C6655",
+          "#8E866E",
+          "#A7A18F",
+          "#BFBCB1",
+          "#D9D7D1",
+          "#F3F3F1"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "紙白 Paper",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7E7E7E",
+          "#9B9B9B",
+          "#B8B8B8",
+          "#D5D5D5",
+          "#F2F2F2"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "米灰底 Ground",
+        "tonalRamp": [
+          "#2B2921",
+          "#4D493A",
+          "#706A51",
+          "#958C67",
+          "#ACA58A",
+          "#C2BEAD",
+          "#DBD8D0",
+          "#F4F3F1"
+        ]
+      },
+      "code-bg": {
+        "role": "neutral",
+        "displayName": "程式碼底 Code Ground",
+        "tonalRamp": [
+          "#2C2920",
+          "#4F4938",
+          "#746A4D",
+          "#998C62",
+          "#AFA587",
+          "#C5BEAB",
+          "#DCD8CF",
+          "#F4F3F1"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "內凹淺底 Well",
+        "tonalRamp": [
+          "#2C2A21",
+          "#4F4A38",
+          "#736C4E",
+          "#998E63",
+          "#AEA787",
+          "#C4BFAC",
+          "#DBD9CF",
+          "#F4F3F1"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "軌道灰 Track",
+        "tonalRamp": [
+          "#2B2921",
+          "#4E4839",
+          "#716950",
+          "#958A66",
+          "#ACA38A",
+          "#C3BDAD",
+          "#DBD8D0",
+          "#F4F3F1"
+        ]
+      },
+      "sea": {
+        "role": "tertiary",
+        "displayName": "海面藍 Sea",
+        "tonalRamp": [
+          "#182F34",
+          "#275560",
+          "#327D8F",
+          "#3AA6C1",
+          "#6AB8CC",
+          "#99CAD7",
+          "#C5DFE5",
+          "#EEF5F6"
+        ]
+      },
+      "mint": {
+        "role": "tertiary",
+        "displayName": "分鏡薄荷 Mint",
+        "tonalRamp": [
+          "#1C3126",
+          "#2F5843",
+          "#3F8261",
+          "#4DAF7E",
+          "#77BE9B",
+          "#A2CEB8",
+          "#CAE1D5",
+          "#EFF5F2"
+        ]
+      },
+      "cream": {
+        "role": "tertiary",
+        "displayName": "分鏡奶油 Cream",
+        "tonalRamp": [
+          "#40320C",
+          "#785C0E",
+          "#B7880B",
+          "#FBB801",
+          "#F5C540",
+          "#F1D27F",
+          "#F2E3B8",
+          "#FAF6EB"
+        ]
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "分鏡天空 Sky",
+        "tonalRamp": [
+          "#182035",
+          "#263661",
+          "#314C90",
+          "#385FC3",
+          "#6985CD",
+          "#98AAD8",
+          "#C5CEE5",
+          "#EEF0F6"
+        ]
+      },
+      "blush": {
+        "role": "tertiary",
+        "displayName": "分鏡腮紅 Blush",
+        "tonalRamp": [
+          "#391F14",
+          "#69341E",
+          "#9D4724",
+          "#D65925",
+          "#DB805B",
+          "#E0A790",
+          "#EACDC0",
+          "#F8F0ED"
+        ]
+      },
+      "crust": {
+        "role": "primary",
+        "displayName": "烤麵包皮橘 Crust Orange",
+        "tonalRamp": [
+          "#3D1C0F",
+          "#722E15",
+          "#AC3D15",
+          "#EB4B10",
+          "#EA764C",
+          "#EAA186",
+          "#EFC9BB",
+          "#F9EFEC"
+        ]
+      },
+      "crust-d": {
+        "role": "primary",
+        "displayName": "焦邊橘 Crust Edge",
+        "tonalRamp": [
+          "#371D15",
+          "#663121",
+          "#994328",
+          "#CF532C",
+          "#D67C60",
+          "#DDA593",
+          "#E8CBC2",
+          "#F7F0ED"
+        ]
+      },
+      "crust-t": {
+        "role": "primary",
+        "displayName": "烤色文字橘 Crust Text",
+        "tonalRamp": [
+          "#391D14",
+          "#69321E",
+          "#9D4424",
+          "#D65425",
+          "#DB7C5B",
+          "#E0A590",
+          "#EACBC0",
+          "#F8F0ED"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "行動橘 Action（橘底白字用，4.5:1）",
+        "tonalRamp": [
+          "#371D15",
+          "#663121",
+          "#994328",
+          "#CF532C",
+          "#D67C60",
+          "#DDA593",
+          "#E8CBC2",
+          "#F7F0ED"
+        ]
+      },
+      "ok": {
+        "role": "secondary",
+        "displayName": "答對綠 Pass Green",
+        "tonalRamp": [
+          "#183527",
+          "#266144",
+          "#319062",
+          "#39C280",
+          "#69CD9D",
+          "#99D7B9",
+          "#C5E5D6",
+          "#EEF6F2"
+        ]
+      },
+      "ok-d": {
+        "role": "secondary",
+        "displayName": "答對深綠 Pass Ink",
+        "tonalRamp": [
+          "#173627",
+          "#246345",
+          "#2D9463",
+          "#33C882",
+          "#65D19E",
+          "#96DABA",
+          "#C4E6D6",
+          "#EEF7F2"
+        ]
+      },
+      "ok-bg": {
+        "role": "secondary",
+        "displayName": "答對淺底 Pass Wash",
+        "tonalRamp": [
+          "#1A3326",
+          "#2A5D43",
+          "#388961",
+          "#43B97E",
+          "#70C69B",
+          "#9DD3B8",
+          "#C7E3D5",
+          "#EFF6F2"
+        ]
+      },
+      "no": {
+        "role": "secondary",
+        "displayName": "答錯紅 Miss Red",
+        "tonalRamp": [
+          "#381715",
+          "#67251F",
+          "#9B3026",
+          "#D23729",
+          "#D8685E",
+          "#DE9891",
+          "#E9C5C1",
+          "#F7EEED"
+        ]
+      },
+      "no-d": {
+        "role": "secondary",
+        "displayName": "答錯深紅 Miss Ink",
+        "tonalRamp": [
+          "#381714",
+          "#68251F",
+          "#9B2F26",
+          "#D33629",
+          "#D8675D",
+          "#DF9791",
+          "#E9C4C1",
+          "#F7EEED"
+        ]
+      },
+      "no-bg": {
+        "role": "secondary",
+        "displayName": "答錯淺底 Miss Wash",
+        "tonalRamp": [
+          "#3B1611",
+          "#6E2319",
+          "#A62C1B",
+          "#E23119",
+          "#E46352",
+          "#E6958A",
+          "#EDC3BE",
+          "#F8EEEC"
+        ]
+      },
+      "sel": {
+        "role": "secondary",
+        "displayName": "選取藍 Pick Blue",
+        "tonalRamp": [
+          "#152037",
+          "#213766",
+          "#294D98",
+          "#2D61CE",
+          "#6086D5",
+          "#93ABDD",
+          "#C2CEE8",
+          "#EDF1F7"
+        ]
+      },
+      "sel-bg": {
+        "role": "secondary",
+        "displayName": "選取淺底 Pick Wash",
+        "tonalRamp": [
+          "#0C1B40",
+          "#0E2E78",
+          "#0B3DB7",
+          "#014AFB",
+          "#4076F5",
+          "#7FA1F1",
+          "#B8C9F2",
+          "#EBEFFA"
+        ]
+      },
+      "mark": {
+        "role": "tertiary",
+        "displayName": "螢光筆黃 Highlighter",
+        "tonalRamp": [
+          "#40350C",
+          "#78610E",
+          "#B7910B",
+          "#FBC401",
+          "#F5CE40",
+          "#F1D87F",
+          "#F2E6B8",
+          "#FAF7EB"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "頁首大標",
+        "purpose": "辭典、模擬考等頁面主標。Huninn 只有 400 字重。"
+      },
+      "headline": {
+        "displayName": "關卡標題",
+        "purpose": "課程頁關卡名稱、測驗開始畫面標題。"
+      },
+      "title": {
+        "displayName": "題目標題",
+        "purpose": "播放器題目、結果標題、漫畫集數；手機 20px。"
+      },
+      "body": {
+        "displayName": "內文",
+        "purpose": "長段閱讀與選項文字；解釋用 17px。"
+      },
+      "label": {
+        "displayName": "標籤",
+        "purpose": "標籤、麵包屑、說明、旁白框（14px 600）、對話泡泡（15px 500）。"
+      },
+      "mono": {
+        "displayName": "等寬",
+        "purpose": "只用在真的指令、網址、網域、紀錄檔。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "ink-slab",
+        "value": "0 6px 0 #22223B",
+        "purpose": "播放器、測驗卡、熱身卡的墨色厚底。"
+      },
+      {
+        "name": "button-slab",
+        "value": "0 5px 0 #9A3B1E",
+        "purpose": "主要按鈕厚底；答對 #1F7A4F、答錯 #A3291F。按下時縮成 0 2px 0。"
+      },
+      {
+        "name": "ghost-slab",
+        "value": "0 4px 0 #E4E2DC",
+        "purpose": "次要按鈕厚底。"
+      },
+      {
+        "name": "comic-offset",
+        "value": "4px 4px 0 #22223B",
+        "purpose": "漫畫相關的墨色偏移投影。"
+      },
+      {
+        "name": "float-tabs",
+        "value": "0 6px 16px -10px rgba(0,0,0,.2)",
+        "purpose": "黏在頂端的分頁列，唯一的柔和陰影。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "transform .08s",
+        "purpose": "按鈕按下下沉。"
+      },
+      {
+        "name": "progress",
+        "value": "width .4s cubic-bezier(.3,1.3,.5,1)",
+        "purpose": "進度條前進，帶一點回彈。"
+      },
+      {
+        "name": "step-enter",
+        "value": ".35s, translateX(22px) → 0",
+        "purpose": "播放器換步驟時新內容滑入。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-s",
+        "value": "420px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "phone-l",
+        "value": "600px"
+      },
+      {
+        "name": "desktop",
+        "value": "761px"
+      },
+      {
+        "name": "tablet-l",
+        "value": "900px"
+      },
+      {
+        "name": "wide",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "主要按鈕 Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "每個畫面唯一的主要動作；橘底加焦邊橘厚底，按下會下沉。",
+      "html": "<button class=\"ds-btn\">繼續</button>",
+      "css": ".ds-btn{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:18px;background:#C9502A;color:#fff;border:0;border-radius:16px;padding:13px 22px;box-shadow:0 5px 0 #9A3B1E;cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-btn:hover{filter:brightness(1.04)}.ds-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9A3B1E}.ds-btn:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+    },
+    {
+      "name": "答對按鈕 Good Button",
+      "kind": "button",
+      "refersTo": "button-primary-good",
+      "description": "答對後主要按鈕換成綠色。",
+      "html": "<button class=\"ds-btn-good\">答對了，繼續</button>",
+      "css": ".ds-btn-good{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:18px;background:#2E9E68;color:#fff;border:0;border-radius:16px;padding:13px 22px;box-shadow:0 5px 0 #1F7A4F;cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-btn-good:hover{filter:brightness(1.05)}.ds-btn-good:active{transform:translateY(3px);box-shadow:0 2px 0 #1F7A4F}.ds-btn-good:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+    },
+    {
+      "name": "次要按鈕 Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "上一步、看答案這類次要動作。",
+      "html": "<button class=\"ds-btn-ghost\">← 上一步</button>",
+      "css": ".ds-btn-ghost{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:18px;background:#fff;color:#22223B;border:2px solid #E4E2DC;border-radius:16px;padding:11px 20px;box-shadow:0 4px 0 #E4E2DC;cursor:pointer;transition:transform .08s,border-color .15s}.ds-btn-ghost:hover{border-color:#22223B}.ds-btn-ghost:active{transform:translateY(3px);box-shadow:0 1px 0 #E4E2DC}.ds-btn-ghost:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+    },
+    {
+      "name": "選項 Option",
+      "kind": "custom",
+      "refersTo": "option",
+      "description": "答題選項：預設、選取、答對、答錯四種狀態。",
+      "html": "<div class=\"ds-opts\"><button class=\"ds-opt\">A　點連結前先看網址</button><button class=\"ds-opt ds-sel\">B　直接輸入密碼</button><button class=\"ds-opt ds-ok\">C　回報資安窗口</button><button class=\"ds-opt ds-no\">D　轉寄給同事</button></div>",
+      "css": ".ds-opts{display:grid;gap:10px;max-width:420px}.ds-opt{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:16.5px;text-align:left;background:#fff;color:#22223B;border:2px solid #E4E2DC;border-bottom-width:4px;border-radius:16px;padding:12px 16px;cursor:pointer;transition:border-color .15s,background .15s}.ds-opt:hover{border-color:#5B5B76}.ds-sel{border-color:#4A78D8;background:#EEF3FF}.ds-ok{border-color:#2E9E68;background:#E3F5EC}.ds-no{border-color:#D9473A;background:#FCE6E3}.ds-opt:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+    },
+    {
+      "name": "資訊標籤 Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "題數、時間、題型等資訊標籤。",
+      "html": "<span class=\"ds-chip\">10 題</span> <span class=\"ds-chip\">約 8 分鐘</span> <span class=\"ds-chip ds-chip-type\">指令題</span>",
+      "css": ".ds-chip{display:inline-block;font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:14px;background:#F4F3EF;color:#5B5B76;border-radius:99px;padding:3px 12px}.ds-chip-type{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;background:#FFF4D6;color:#22223B}"
+    },
+    {
+      "name": "上課播放器 Player Card",
+      "kind": "card",
+      "refersTo": "player-card",
+      "description": "一次一個重點的播放器：進度條、教練對話、墨色厚底卡片。",
+      "html": "<div class=\"ds-player\"><div class=\"ds-prog\"><span>3 / 11</span><i><b></b></i></div><p class=\"ds-q\">收到「帳號即將停用」的信，第一步該做什麼？</p><button class=\"ds-btn\">檢查</button></div>",
+      "css": ".ds-player{background:#fff;border:2px solid #22223B;border-radius:28px;box-shadow:0 6px 0 #22223B;padding:22px;max-width:520px;color:#22223B}.ds-prog{display:flex;align-items:center;gap:12px;font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;color:#5B5B76}.ds-prog i{flex:1;height:14px;background:#F4F3EF;border-radius:99px;overflow:hidden}.ds-prog b{display:block;width:27%;height:100%;background:#2E9E68;border-radius:99px}.ds-q{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:22px;line-height:1.45;margin:18px 0}.ds-btn{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:18px;background:#C9502A;color:#fff;border:0;border-radius:16px;padding:13px 22px;box-shadow:0 5px 0 #9A3B1E;cursor:pointer}.ds-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9A3B1E}.ds-btn:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+    },
+    {
+      "name": "漫畫格 Comic Panel",
+      "kind": "custom",
+      "refersTo": "comic-panel",
+      "description": "3px 墨線格框，旁白框貼左上、對話泡泡指向說話者。",
+      "html": "<div class=\"ds-panel\"><span class=\"ds-cap\">週一早上，山貓烘焙總部</span><span class=\"ds-sb\">這封信怪怪的…</span></div>",
+      "css": ".ds-panel{position:relative;width:360px;aspect-ratio:4/3;background:#DCE3F5;border:3px solid #22223B;border-radius:8px;overflow:hidden}.ds-cap{position:absolute;left:0;top:0;background:#FFE27A;color:#22223B;font-size:14px;font-weight:600;padding:4px 12px;border-right:3px solid #22223B;border-bottom:3px solid #22223B}.ds-sb{position:absolute;right:16px;bottom:18px;background:#fff;color:#22223B;font-size:15px;font-weight:500;border:2.5px solid #22223B;border-radius:18px;padding:8px 13px}"
+    },
+    {
+      "name": "本關筆記 Lesson Notes",
+      "kind": "card",
+      "refersTo": "notes",
+      "description": "課程頁右欄：學習目標與本關術語。",
+      "html": "<aside class=\"ds-notes\"><h4>這一關要學會</h4><ol><li class=\"done\">分辨釣魚信的破綻</li><li>知道該向誰回報</li></ol><h4>本關術語</h4><details><summary><b>Phishing</b> 釣魚</summary><p>假冒可信對象騙你點連結或給資料。</p></details></aside>",
+      "css": ".ds-notes{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;background:#fff;border:2px solid #E4E2DC;border-radius:22px;padding:18px;max-width:280px;color:#22223B}.ds-notes h4{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;font-size:16px;margin:0 0 8px}.ds-notes ol{margin:0 0 16px;padding-left:20px;font-size:14.5px}.ds-notes li.done::marker{color:#2E9E68}.ds-notes summary{cursor:pointer;font-size:14.5px;padding:6px 0}.ds-notes summary:hover{color:#B4461F}.ds-notes p{background:#F4F3EF;border-radius:12px;padding:8px 10px;font-size:14px;margin:4px 0}.ds-notes summary:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+    },
+    {
+      "name": "等級徽章 XP Chip",
+      "kind": "nav",
+      "refersTo": "xp-chip",
+      "description": "頂端列右側的等級與經驗值。",
+      "html": "<span class=\"ds-xp\"><b>Lv 3</b> 見習生 · 240 XP</span>",
+      "css": ".ds-xp{display:inline-flex;align-items:center;gap:8px;font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:14px;background:#FFF1DA;color:#7A3E0C;border-radius:99px;padding:4px 12px 4px 4px}.ds-xp b{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;background:#C9502A;color:#fff;border-radius:99px;padding:2px 10px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "連載漫畫裡的學習 app",
+    "overview": "網站有兩種畫面語言，而且刻意分開。**故事**用漫畫講：Gemini 生成的手繪感分鏡圖，加上粗墨線外框、黃色旁白框、白底黑框的對話泡泡，讀起來像一本連載。**課程**用互動學習 app 上：一次只講一個重點的播放器、厚底邊會往下沉的按鈕、答題當下變色的選項，加上從角色口中說出的回饋。兩者共用同一支墨色線條和同一組米白底色，所以切換時不會像換了一個網站。\n\n整體密度偏寬鬆、溫和。畫面上永遠只有一個主要動作，主色橘只出現在那個動作上。角色（小安、阿哲等 7 人）是情緒的載體：答對時笑、答錯時擔心，取代大部分的圖示和裝飾。\n\n刻意避開的東西（使用者確認過）：軟木板、牛皮紙、膠帶、印章、打字機字體、「CASE 08｜」這類案件編號標籤、歪斜的卡片、制式的行銷文案、裝飾性 emoji 圖示。這些都會讓畫面有很重的 AI 感。",
+    "keyCharacteristics": [
+      "粗墨線（ink #22223B）是唯一的強調線條：漫畫格框、播放器外框、對話泡泡都用它。",
+      "厚底邊「實體按鈕」：零模糊的下緣色塊，按下時往下沉。",
+      "回饋即時、說白話：選項直接變綠或變紅，解釋接在題目下方。",
+      "角色表情代替圖示。",
+      "全站繁體中文，標題用帶手寫感的 Huninn，內文用系統黑體。"
+    ],
+    "rules": [
+      {
+        "name": "The One Orange Rule",
+        "body": "橘色只給「下一步要按的那一個東西」。不要拿主色做大面積背景、分隔線或裝飾。",
+        "section": "colors"
+      },
+      {
+        "name": "The Status-Only Rule",
+        "body": "綠、紅、藍只表達答題狀態（答對／答錯／選取中），不拿來當裝飾色或分類色。",
+        "section": "colors"
+      },
+      {
+        "name": "The No Fake Bold Rule",
+        "body": "Huninn 沒有粗體。Huninn 的文字不可以設 font-weight 700，瀏覽器的模擬粗體會讓字糊掉。要強調就放大字級，或改用系統黑體的粗體。",
+        "section": "typography"
+      },
+      {
+        "name": "The Code Is Real Rule",
+        "body": "等寬字只用在真的指令、網址、檔名、紀錄檔，不拿來營造「很技術」的感覺。",
+        "section": "typography"
+      },
+      {
+        "name": "The Not-Just-Bigger Rule",
+        "body": "桌機版不是手機版放大：寬螢幕要用多出來的空間放有用的東西（例如本關筆記），不能讓內容縮在中間、兩側留一大片空白。",
+        "section": "layout"
+      },
+      {
+        "name": "The Solid Depth Rule",
+        "body": "有厚度的東西用零模糊的實色厚底；不要混用柔和的大範圍陰影。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "每個畫面只放一個主要動作，只有它用橘色。",
+      "回饋講白話、說明原因，答錯時也要學到東西。",
+      "讓角色表情配合情境：答錯 worry、答對 happy、完成時讓小安出場。",
+      "有厚度的元件用零模糊的實色厚底（0 5–6px 0）。",
+      "桌機寬螢幕把多出來的空間拿來放有用的資訊，例如本關筆記。",
+      "角色外型照設定圖：淺膚色、鼻子只畫線條。"
+    ],
+    "donts": [
+      "加紙張、材質、膠帶、印章、打字機字體這類道具感裝飾，也不要歪斜的卡片。",
+      "用「CASE 08｜」這類案件編號標籤，或裝飾性 emoji 圖示。",
+      "用主色橘做大面積背景。",
+      "對 Huninn 設粗體。",
+      "讓漫畫的對話框或旁白蓋住角色的臉。",
+      "在卡片裡再套一層卡片（播放器裡不再加灰框）。",
+      "擅自更改主按鈕的橘色來解決對比問題；要改先問使用者，因為會改到整站主色。"
+    ]
+  }
+}
