@@ -137,19 +137,21 @@
     const cta = ft ? '<button type="button" class="mp-next" data-warm><small>先熱身 1 分鐘</small>00 熱身：找出詐騙信的破綻</button>'
       : next ? `<a class="mp-next" href="#/lesson/${encodeURIComponent(next.id)}"><small>${o.started ? '接著上' : '故事從這裡開始'}．第 ${next.no} 關</small>${H.esc(next.title)}</a>`
       : '<a class="mp-next" href="#/exam"><small>全部過關</small>到模擬考檢查一次</a>';
+    /* 給第一次來的人（也給看作品集的人）：一句話說清楚這是什麼、規模多大 */
+    const nQ = H.lessons.reduce((s, l) => s + (l.quiz || []).length, 0) + (window.EXAM_BANK || []).length;
     return `${cta}
-      <p class="mp-kicker">路線索引</p>
       <h2 class="mp-h" id="routes-h">一關一關，把資安連起來。</h2>
+      <p class="mp-pitch">給零基礎的資安漫畫課：每關先看漫畫、再互動上課、最後測驗。<span>${H.lessons.length} 關．${Object.keys(H.G).length} 個術語．${nQ} 題模擬考</span></p>
       <p class="mp-sub">${sub}</p>
       <div class="mp-tabs" role="tablist" aria-label="索引">
         <button type="button" role="tab" data-tab="routes" aria-selected="${st.tab === 'routes'}">路線</button>
-        <button type="button" role="tab" data-tab="links" aria-selected="${st.tab === 'links'}">觀念關聯 ${LINKS.length}</button>
+        <button type="button" role="tab" data-tab="links" aria-selected="${st.tab === 'links'}">路線之間的關係</button>
       </div>
       ${st.tab === 'routes' ? `<ol class="mp-list">${rows.map((r) => `
         <li><button type="button" data-mod="${r.m.id}" class="${r.here && o.started ? 'here' : ''} ${r.all ? 'done' : ''}">
           <i>${no2(r.i)}</i><span>${H.esc(r.m.area)}<small>${H.esc(r.m.tier ? r.m.tier + '．' : '')}${H.esc(r.m.sub || '')}</small></span>
           <em>${r.soon ? '籌備中' : `${r.d}/${r.ls.length}`}</em></button></li>`).join('')}</ol>`
-      : `<p class="mp-sub small">打開後地圖上會出現橘色的弧線。</p><ul class="mp-list links">${LINKS.map(([p, q, why], k) => {
+      : `<p class="mp-sub small">前面學的觀念，後面會再用到。地圖上的橘色弧線連著相關的兩個地方。</p><ul class="mp-list links">${LINKS.map(([p, q, why], k) => {
           const a = rows.find((r) => same(r.m.id, p)), b = rows.find((r) => same(r.m.id, q));
           return a && b ? `<li><button type="button" data-link="${k}"><span>${H.esc(a.m.area)} ⇄ ${H.esc(b.m.area)}<small>${H.esc(why)}</small></span></button></li>` : '';
         }).join('')}</ul>`}`;
@@ -161,9 +163,8 @@
       .map(([p, q]) => rows.find((x) => same(x.m.id, same(p, r.m.id) ? q : p))).filter(Boolean);
     return `<button type="button" class="mp-back" data-back>← 全部路線</button>
       <div class="mp-dcover">${r.m.img ? `<img src="${r.m.img}" alt="" width="960" height="390">` : (r.m.cover || FALLBACK)}</div>
-      <p class="mp-kicker">${no2(r.i)}${r.m.tier ? '．' + H.esc(r.m.tier) : ''}</p>
-      <h3 class="mp-h2">${H.esc(r.m.area)}</h3>
-      <p class="mp-sub">${H.esc(r.m.name)}．${H.esc(r.m.sub || '')}</p>
+      <h3 class="mp-h2"><span class="mp-no">${no2(r.i)}</span>${H.esc(r.m.area)}</h3>
+      <p class="mp-sub">${r.m.tier ? H.esc(r.m.tier) + '．' : ''}${H.esc(r.m.name)}．${H.esc(r.m.sub || '')}</p>
       ${r.soon ? '<p class="mp-sub">這條路線還在準備中，先把前面的關卡練熟吧。</p>' : `
       <div class="mp-bar" aria-hidden="true"><i style="width:${Math.round(r.d / r.ls.length * 100)}%"></i></div>
       <p class="mp-sub small">約 ${r.ls.reduce((s, l) => s + (l.minutes || 0), 0)} 分鐘．已過關 ${r.d} / ${r.ls.length}</p>
@@ -209,7 +210,8 @@
       opts = o; st.sel = null;
       return `<section class="map-sec" aria-labelledby="routes-h">
         <div class="mp-stage"><div class="mp-scroll"><div class="mp-map" id="mp-map"></div></div>
-          <p class="mp-note">點地圖上的地方，或右邊的清單，看看每條路線有哪些關卡。</p></div>
+          <button type="button" class="mp-more" tabindex="-1" aria-hidden="true">往右滑，看第二季 →</button>
+          <p class="mp-note"><span class="mn-wide">點地圖上的地方或旁邊的清單，看每條路線有哪些關卡。</span><span class="mn-narrow">地圖可以左右滑，點地方看關卡；路線清單在地圖下面。</span></p></div>
         <aside class="mp-panel" id="mp-panel" aria-live="polite"></aside>
       </section>`;
     },
@@ -231,6 +233,12 @@
           if (panel.getBoundingClientRect().top > innerHeight - 120 || panel.getBoundingClientRect().bottom < 0) panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
         }
       });
+      /* 手機：地圖比畫面寬時，右邊提示還有第二季；滑到底就收起來 */
+      const sc = H.$('.mp-scroll', root), stg = H.$('.mp-stage', root), more = H.$('.mp-more', root);
+      const edge = () => stg.classList.toggle('more', sc.scrollWidth - sc.clientWidth - sc.scrollLeft > 40);
+      sc.addEventListener('scroll', edge, { passive: true });
+      new ResizeObserver(edge).observe(sc);
+      more.addEventListener('click', () => sc.scrollBy({ left: sc.clientWidth * 0.8, behavior: 'smooth' }));
       root.addEventListener('mouseover', (e) => {
         const m = e.target.closest('.mp-list [data-mod]'); if (m) hi(m.dataset.mod, true);
         const l = e.target.closest('[data-link]'); if (l) hiLink(l.dataset.link, true);

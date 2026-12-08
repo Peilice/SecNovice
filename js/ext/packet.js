@@ -67,6 +67,7 @@
   /* ---------- 上課步驟 ---------- */
   SN.steps.packets = {
     actLabel: '繼續',
+    wait: (s, c) => { const n = (s.tasks || []).length - (c.state.k || 0); return n > 0 ? `還有 ${n} 個任務` : ''; },
     render(s, c, H) {
       const st = c.state, pk = cap(s.cap), tasks = s.tasks || [];
       st.k = 0;
@@ -78,7 +79,7 @@
           const lis = c.stage.querySelectorAll('.tty-tasks li');
           lis[st.k].classList.remove('cur'); lis[st.k].classList.add('done');
           if (t.note) c.stage.querySelector('.pk-notes').insertAdjacentHTML('beforeend', `<div class="tty-coach light">${H.ART.bust('阿哲', 'happy', 'tty-face')}<p>${H.mdSay(t.note)}</p></div>`);
-          st.k++;
+          st.k++; if (c.sync) c.sync();
           if (lis[st.k]) lis[st.k].classList.add('cur');
           else { c.setBottom('good', s.doneTitle || '都找到了！', H.md(s.good || '封包其實沒那麼難讀，一層一層看就好。')); c.ready(); }
         };

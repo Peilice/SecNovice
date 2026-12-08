@@ -43,7 +43,8 @@
   /* ---------- 上完課的總結畫面：自動列出 after 包含這一關的靶場（app.js 的 EXT.doneExtras 掛勾） ---------- */
   (SN.doneExtras = SN.doneExtras || []).push((l, H) => {
     const ids = all().filter((x) => (x.after || []).map(String).includes(String(l.id))).map((x) => x.id);
-    return ids.length ? SN.blocks.labs({ ids }, '<div class="blk-title">想動手試試看？</div>', H) : '';
+    /* 收在折疊區裡：上完課的主角是「去測驗」，靶場是給想多做一點的人 */
+    return ids.length ? `<details class="labs-more"><summary>想動手試試看？這一關有 ${ids.length} 個練習平台</summary>${SN.blocks.labs({ ids }, ' ', H)}</details>` : '';
   });
 
   /* ---------- 頁面 ---------- */
@@ -73,6 +74,7 @@
           <button type="button" class="fchip" data-tag="all" aria-pressed="${st.tag === 'all'}">全部<span class="n">${all().length}</span></button>
           ${tags.map((t) => `<button type="button" class="fchip" data-tag="${H.esc(t)}" aria-pressed="${st.tag === t}">${H.esc(t)}<span class="n">${all().filter((x) => (x.tags || []).includes(t)).length}</span></button>`).join('')}
         </div>
+        <h2 class="sr">${st.tag === 'all' ? '全部平台' : `主題：${H.esc(st.tag)}`}</h2>
         <div class="lab-grid">${list.map((x) => card(x, H, false)).join('')}</div>`;
       H.$$('[data-tag]', body).forEach((b) => b.onclick = () => { st.tag = b.dataset.tag; draw(); });
     };

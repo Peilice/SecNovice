@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T18:36:41+08:00",
+  "generatedAt": "2026-12-08",
   "title": "Design System: 資安新手村 SecNovice",
   "extensions": {
     "colorMeta": {
@@ -244,16 +244,17 @@
       },
       "action": {
         "role": "primary",
-        "displayName": "行動橘 Action（橘底白字用，4.5:1）",
+        "displayName": "行動橘 Action",
+        "canonical": "#C9502A",
         "tonalRamp": [
-          "#371D15",
-          "#663121",
-          "#994328",
-          "#CF532C",
-          "#D67C60",
-          "#DDA593",
-          "#E8CBC2",
-          "#F7F0ED"
+          "#351F18",
+          "#5D3123",
+          "#92432A",
+          "#D3542C",
+          "#D48268",
+          "#DCAD9E",
+          "#E7D1CA",
+          "#F6F0EE"
         ]
       },
       "ok": {
@@ -381,6 +382,81 @@
           "#F2E6B8",
           "#FAF7EB"
         ]
+      },
+      "action-d": {
+        "role": "primary",
+        "displayName": "行動橘厚底 Action Edge",
+        "canonical": "#9A3B1E",
+        "tonalRamp": [
+          "#351E17",
+          "#5E3022",
+          "#944229",
+          "#D5522A",
+          "#D68066",
+          "#DDAC9D",
+          "#E8D1CA",
+          "#F6F0EE"
+        ]
+      },
+      "tty-bar": {
+        "role": "neutral",
+        "displayName": "終端機標題列",
+        "canonical": "#34344E",
+        "tonalRamp": [
+          "#22222B",
+          "#373749",
+          "#4E4E6E",
+          "#666699",
+          "#8E8EAF",
+          "#B3B3C6",
+          "#D4D4DD",
+          "#F1F1F3"
+        ]
+      },
+      "tty-dim": {
+        "role": "neutral",
+        "displayName": "終端機淡字",
+        "canonical": "#B9B7C9",
+        "tonalRamp": [
+          "#242329",
+          "#3B3946",
+          "#56536A",
+          "#716D92",
+          "#9592AA",
+          "#B7B6C3",
+          "#D6D6DC",
+          "#F2F1F3"
+        ]
+      },
+      "tty-ok": {
+        "role": "neutral",
+        "displayName": "終端機成功字",
+        "canonical": "#8CCB9B",
+        "tonalRamp": [
+          "#1E2F22",
+          "#2F5137",
+          "#407C4F",
+          "#4FB066",
+          "#7FBD8E",
+          "#ABCFB3",
+          "#D0E1D4",
+          "#F0F4F1"
+        ]
+      },
+      "tty-warn": {
+        "role": "neutral",
+        "displayName": "終端機提示字",
+        "canonical": "#FFD66B",
+        "tonalRamp": [
+          "#3C3010",
+          "#6C5413",
+          "#AE820F",
+          "#FFB800",
+          "#F1C34B",
+          "#ECD28D",
+          "#EFE3C3",
+          "#F8F5EC"
+        ]
       }
     },
     "typographyMeta": {
@@ -418,7 +494,7 @@
       {
         "name": "button-slab",
         "value": "0 5px 0 #9A3B1E",
-        "purpose": "主要按鈕厚底；答對 #1F7A4F、答錯 #A3291F。按下時縮成 0 2px 0。"
+        "purpose": "主要按鈕厚底；答對 #17603D、答錯 #A3291F。按下時縮成 0 2px 0。"
       },
       {
         "name": "ghost-slab",
@@ -475,6 +551,10 @@
         "value": "900px"
       },
       {
+        "name": "wide-content",
+        "value": "1024px"
+      },
+      {
         "name": "wide",
         "value": "1200px"
       }
@@ -495,7 +575,7 @@
       "refersTo": "button-primary-good",
       "description": "答對後主要按鈕換成綠色。",
       "html": "<button class=\"ds-btn-good\">答對了，繼續</button>",
-      "css": ".ds-btn-good{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:18px;background:#2E9E68;color:#fff;border:0;border-radius:16px;padding:13px 22px;box-shadow:0 5px 0 #1F7A4F;cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-btn-good:hover{filter:brightness(1.05)}.ds-btn-good:active{transform:translateY(3px);box-shadow:0 2px 0 #1F7A4F}.ds-btn-good:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+      "css": ".ds-btn-good{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:18px;background:#218556;color:#fff;border:0;border-radius:16px;padding:13px 22px;box-shadow:0 5px 0 #17603D;cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-btn-good:hover{filter:brightness(1.05)}.ds-btn-good:active{transform:translateY(3px);box-shadow:0 2px 0 #17603D}.ds-btn-good:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
     },
     {
       "name": "次要按鈕 Ghost Button",
@@ -511,7 +591,7 @@
       "refersTo": "option",
       "description": "答題選項：預設、選取、答對、答錯四種狀態。",
       "html": "<div class=\"ds-opts\"><button class=\"ds-opt\">A　點連結前先看網址</button><button class=\"ds-opt ds-sel\">B　直接輸入密碼</button><button class=\"ds-opt ds-ok\">C　回報資安窗口</button><button class=\"ds-opt ds-no\">D　轉寄給同事</button></div>",
-      "css": ".ds-opts{display:grid;gap:10px;max-width:420px}.ds-opt{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:16.5px;text-align:left;background:#fff;color:#22223B;border:2px solid #E4E2DC;border-bottom-width:4px;border-radius:16px;padding:12px 16px;cursor:pointer;transition:border-color .15s,background .15s}.ds-opt:hover{border-color:#5B5B76}.ds-sel{border-color:#4A78D8;background:#EEF3FF}.ds-ok{border-color:#2E9E68;background:#E3F5EC}.ds-no{border-color:#D9473A;background:#FCE6E3}.ds-opt:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+      "css": ".ds-opts{display:grid;gap:10px;max-width:420px}.ds-opt{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:16.5px;text-align:left;background:#fff;color:#22223B;border:2px solid #E4E2DC;border-bottom-width:4px;border-radius:16px;padding:12px 16px;cursor:pointer;transition:border-color .15s,background .15s}.ds-opt:hover{border-color:#5B5B76}.ds-sel{border-color:#3D69C9;background:#EEF3FF}.ds-ok{border-color:#218556;background:#E3F5EC}.ds-no{border-color:#C93A2D;background:#FCE6E3}.ds-opt:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
     },
     {
       "name": "資訊標籤 Chip",
@@ -527,7 +607,7 @@
       "refersTo": "player-card",
       "description": "一次一個重點的播放器：進度條、教練對話、墨色厚底卡片。",
       "html": "<div class=\"ds-player\"><div class=\"ds-prog\"><span>3 / 11</span><i><b></b></i></div><p class=\"ds-q\">收到「帳號即將停用」的信，第一步該做什麼？</p><button class=\"ds-btn\">檢查</button></div>",
-      "css": ".ds-player{background:#fff;border:2px solid #22223B;border-radius:28px;box-shadow:0 6px 0 #22223B;padding:22px;max-width:520px;color:#22223B}.ds-prog{display:flex;align-items:center;gap:12px;font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;color:#5B5B76}.ds-prog i{flex:1;height:14px;background:#F4F3EF;border-radius:99px;overflow:hidden}.ds-prog b{display:block;width:27%;height:100%;background:#2E9E68;border-radius:99px}.ds-q{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:22px;line-height:1.45;margin:18px 0}.ds-btn{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:18px;background:#C9502A;color:#fff;border:0;border-radius:16px;padding:13px 22px;box-shadow:0 5px 0 #9A3B1E;cursor:pointer}.ds-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9A3B1E}.ds-btn:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+      "css": ".ds-player{background:#fff;border:2px solid #22223B;border-radius:28px;box-shadow:0 6px 0 #22223B;padding:22px;max-width:520px;color:#22223B}.ds-prog{display:flex;align-items:center;gap:12px;font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;color:#5B5B76}.ds-prog i{flex:1;height:14px;background:#F4F3EF;border-radius:99px;overflow:hidden}.ds-prog b{display:block;width:27%;height:100%;background:#218556;border-radius:99px}.ds-q{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:22px;line-height:1.45;margin:18px 0}.ds-btn{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:18px;background:#C9502A;color:#fff;border:0;border-radius:16px;padding:13px 22px;box-shadow:0 5px 0 #9A3B1E;cursor:pointer}.ds-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9A3B1E}.ds-btn:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
     },
     {
       "name": "漫畫格 Comic Panel",
@@ -543,7 +623,7 @@
       "refersTo": "notes",
       "description": "課程頁右欄：學習目標與本關術語。",
       "html": "<aside class=\"ds-notes\"><h4>這一關要學會</h4><ol><li class=\"done\">分辨釣魚信的破綻</li><li>知道該向誰回報</li></ol><h4>本關術語</h4><details><summary><b>Phishing</b> 釣魚</summary><p>假冒可信對象騙你點連結或給資料。</p></details></aside>",
-      "css": ".ds-notes{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;background:#fff;border:2px solid #E4E2DC;border-radius:22px;padding:18px;max-width:280px;color:#22223B}.ds-notes h4{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;font-size:16px;margin:0 0 8px}.ds-notes ol{margin:0 0 16px;padding-left:20px;font-size:14.5px}.ds-notes li.done::marker{color:#2E9E68}.ds-notes summary{cursor:pointer;font-size:14.5px;padding:6px 0}.ds-notes summary:hover{color:#B4461F}.ds-notes p{background:#F4F3EF;border-radius:12px;padding:8px 10px;font-size:14px;margin:4px 0}.ds-notes summary:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+      "css": ".ds-notes{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;background:#fff;border:2px solid #E4E2DC;border-radius:22px;padding:18px;max-width:280px;color:#22223B}.ds-notes h4{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;font-size:16px;margin:0 0 8px}.ds-notes ol{margin:0 0 16px;padding-left:20px;font-size:14.5px}.ds-notes li.done::marker{color:#218556}.ds-notes summary{cursor:pointer;font-size:14.5px;padding:6px 0}.ds-notes summary:hover{color:#B4461F}.ds-notes p{background:#F4F3EF;border-radius:12px;padding:8px 10px;font-size:14px;margin:4px 0}.ds-notes summary:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
     },
     {
       "name": "等級徽章 XP Chip",
@@ -552,6 +632,30 @@
       "description": "頂端列右側的等級與經驗值。",
       "html": "<span class=\"ds-xp\"><b>Lv 3</b> 見習生 · 240 XP</span>",
       "css": ".ds-xp{display:inline-flex;align-items:center;gap:8px;font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:14px;background:#FFF1DA;color:#7A3E0C;border-radius:99px;padding:4px 12px 4px 4px}.ds-xp b{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;background:#C9502A;color:#fff;border-radius:99px;padding:2px 10px}"
+    },
+    {
+      "name": "接著上 Continue CTA",
+      "kind": "custom",
+      "refersTo": "continue-cta",
+      "description": "首頁右欄最上方的下一步入口，首頁唯一的橘色按鈕。",
+      "html": "<a class=\"ds-cta\" href=\"#\"><small>接著上．第 8 關</small>最弱的環節往往是人：社交工程入門</a>",
+      "css": ".ds-cta{display:block;max-width:330px;text-align:left;text-decoration:none;font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:18px;line-height:1.35;background:#C9502A;color:#fff;border-radius:16px;padding:12px 16px 13px;box-shadow:0 5px 0 #9A3B1E;transition:transform .08s,box-shadow .08s}.ds-cta small{display:block;font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:13.5px;margin-bottom:2px}.ds-cta::after{content:' →'}.ds-cta:hover{transform:translateY(-1px);box-shadow:0 6px 0 #9A3B1E}.ds-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #9A3B1E}.ds-cta:focus-visible{outline:3px solid #3D69C9;outline-offset:3px}"
+    },
+    {
+      "name": "資訊卡 Info Card",
+      "kind": "card",
+      "refersTo": "info-card",
+      "description": "靶場平台、登場人物這類只提供資訊的卡片：細框、沒有厚底。",
+      "html": "<article class=\"ds-info\"><h3>OverTheWire：Bandit</h3><p class=\"ds-tags\"><span>免費</span><span>不用註冊</span></p><p>用 SSH 連進一台真的 Linux 主機，靠指令找出下一關的密碼。</p></article>",
+      "css": ".ds-info{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;max-width:320px;background:#fff;color:#22223B;border:1.5px solid #E4E2DC;border-radius:18px;padding:16px 18px}.ds-info h3{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;font-size:20px;margin:0 0 6px}.ds-tags{display:flex;gap:6px;margin:0 0 8px}.ds-tags span{font-size:13px;background:#F4F3EF;color:#5B5B76;border-radius:99px;padding:0 10px}.ds-info p{font-size:15px;line-height:1.65;margin:0}.ds-info:hover{border-color:#22223B}"
+    },
+    {
+      "name": "辭典清單 Glossary List",
+      "kind": "nav",
+      "refersTo": "list-item-selected",
+      "description": "桌機辭典左欄：依分類分組，選中的術語是墨底白字。",
+      "html": "<nav class=\"ds-gl\"><p>攻擊與漏洞類</p><a href=\"#\">SQL Injection<small>SQL 隱碼攻擊</small></a><a class=\"on\" href=\"#\">XSS<small>跨站腳本攻擊</small></a><a href=\"#\">Phishing<small>網路釣魚</small></a></nav>",
+      "css": ".ds-gl{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;max-width:320px;border:1.5px solid #E4E2DC;border-radius:22px;padding:4px 8px 10px}.ds-gl p{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:15px;color:#5B5B76;margin:8px 12px 4px}.ds-gl a{display:flex;gap:10px;align-items:baseline;padding:7px 12px;border-radius:12px;color:#22223B;text-decoration:none;font-size:15.5px}.ds-gl a small{margin-left:auto;color:#5B5B76;font-size:13.5px}.ds-gl a:hover{background:#F4F3EF}.ds-gl a.on{background:#22223B;color:#fff}.ds-gl a.on small{color:#fffc}.ds-gl a:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
     }
   ],
   "narrative": {
@@ -587,7 +691,7 @@
       },
       {
         "name": "The Not-Just-Bigger Rule",
-        "body": "桌機版不是手機版放大：寬螢幕要用多出來的空間放有用的東西（例如本關筆記），不能讓內容縮在中間、兩側留一大片空白。",
+        "body": "桌機版不是手機版放大：寬螢幕要用多出來的空間放有用的東西（例如本關筆記、模擬考的作答進度、辭典的詳細內容），不能讓內容縮在中間、兩側留一大片空白。",
         "section": "layout"
       },
       {
@@ -597,21 +701,23 @@
       }
     ],
     "dos": [
-      "每個畫面只放一個主要動作，只有它用橘色。",
-      "回饋講白話、說明原因，答錯時也要學到東西。",
-      "讓角色表情配合情境：答錯 worry、答對 happy、完成時讓小安出場。",
-      "有厚度的元件用零模糊的實色厚底（0 5–6px 0）。",
-      "桌機寬螢幕把多出來的空間拿來放有用的資訊，例如本關筆記。",
-      "角色外型照設定圖：淺膚色、鼻子只畫線條。"
+      "Do 每個畫面只放一個主要動作，只有它用橘色。",
+      "Do 回饋講白話、說明原因，答錯時也要學到東西。",
+      "Do 讓角色表情配合情境：答錯 worry、答對 happy、完成時讓小安出場。",
+      "Do 有厚度的元件用零模糊的實色厚底（0 5–6px 0）。",
+      "Do 桌機寬螢幕把多出來的空間拿來放有用的資訊，例如本關筆記、模擬考的作答進度、辭典的詳細內容。",
+      "Do 寬內容頁的頂端列、內容、頁尾對齊同一條左邊緣（1360px 容器）。",
+      "Do 用文字標籤（「怎麼開始」「注意」）或角色頭像取代裝飾性 emoji。",
+      "Do 角色外型照設定圖：淺膚色、鼻子只畫線條。"
     ],
     "donts": [
-      "加紙張、材質、膠帶、印章、打字機字體這類道具感裝飾，也不要歪斜的卡片。",
-      "用「CASE 08｜」這類案件編號標籤，或裝飾性 emoji 圖示。",
-      "用主色橘做大面積背景。",
-      "對 Huninn 設粗體。",
-      "讓漫畫的對話框或旁白蓋住角色的臉。",
-      "在卡片裡再套一層卡片（播放器裡不再加灰框）。",
-      "擅自更改主按鈕的橘色來解決對比問題；要改先問使用者，因為會改到整站主色。"
+      "Don't 加紙張、材質、膠帶、印章、打字機字體這類道具感裝飾，也不要歪斜的卡片。",
+      "Don't 用「CASE 08｜」這類案件編號標籤，或裝飾性 emoji 圖示。",
+      "Don't 用主色橘做大面積背景。",
+      "Don't 對 Huninn 設粗體。",
+      "Don't 讓漫畫的對話框或旁白蓋住角色的臉。",
+      "Don't 在卡片裡再套一層卡片（播放器裡不再加灰框）。",
+      "Don't 把白字放在 crust（#F26B3A）上：對比只有 3.0:1。橘底白字一律用 action。"
     ]
   }
 }

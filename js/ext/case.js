@@ -85,6 +85,7 @@
 
   SN.steps.case = {
     actLabel: '繼續',
+    wait: () => '先把案件跑完',
     render(s, c, H) {
       const st = c.state;
       /* Player 會在 render 回傳後馬上把 HTML 放進畫面，所以下一個微任務時外框已經在了 */

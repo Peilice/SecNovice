@@ -9,8 +9,10 @@
   <link rel="icon" type="image/png" href="img/logo/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=142">
+  <!-- Huninn 用非阻塞載入：先用系統字型顯示，字型到了再換上（不擋第一次繪製） -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css?v=144">
 </head>
 <body>
   <a class="skip" href="#app">跳到主要內容</a>
@@ -25,7 +27,8 @@
         <a href="#/" data-nav="home">所有關卡</a>
         <a href="#/glossary" data-nav="glossary">名詞辭典</a>
       </nav>
-      <div class="xp-chip" id="xp-chip" role="img" title="上完一關、答對一題都能拿 XP"></div>
+      <button type="button" class="xp-chip" id="xp-chip" popovertarget="xp-card" aria-haspopup="dialog"></button>
+      <div class="xp-card" id="xp-card" popover role="dialog" aria-labelledby="xc-h"></div>
     </div>
   </header>
 
@@ -39,9 +42,9 @@
     </div>
   </footer>
 
-  <div class="term-pop" id="term-pop" role="tooltip" hidden></div>
+  <div class="term-pop" id="term-pop" role="dialog" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/boot.js?v=141"></script>
+  <script src="js/boot.js?v=144"></script>
 </body>
 </html>

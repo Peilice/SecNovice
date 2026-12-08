@@ -40,10 +40,16 @@
     return out;
   }
 
-  const st = { scope: 'all', size: 20, timed: false };   // 設定在同一次瀏覽中保留
+  /* 設定在同一次瀏覽中保留；scope 一開始是 null，第一次進設定畫面時依進度決定（上過課就預設「上過的關卡」） */
+  const st = { scope: null, size: 20, timed: false };
   let timer = null, onKey = null;
+  /* 作答中（還沒交卷、至少答了一題）：換頁和關掉分頁前要先確認 */
+  let live = 0;
+  const onUnload = (e) => { if (live) { e.preventDefault(); e.returnValue = ''; } };
+  const setLive = (n) => { live = n; if (n) window.addEventListener('beforeunload', onUnload); else window.removeEventListener('beforeunload', onUnload); };
   const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
-  const leave = () => { stopTimer(); if (onKey) { document.removeEventListener('keydown', onKey); onKey = null; } };
+  const leave = () => { stopTimer(); setLive(0); if (onKey) { document.removeEventListener('keydown', onKey); onKey = null; } };
+  const guard = () => live ? `模擬考還沒交卷（已經答了 ${live} 題）。離開這一頁，這次的作答不會保留。確定要離開嗎？` : '';
   const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const today = () => { const d = new Date(); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; };
 
@@ -68,25 +74,40 @@
       if (e.target.closest && e.target.closest('input, textarea, select, button, a, summary, [contenteditable]')) return;
       if (e.key === 'Enter') { const b = H.$('[data-key="enter"]', box); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
       else if (e.key === 'ArrowLeft') { const b = H.$('[data-act="back"]', box); if (b) { e.preventDefault(); b.click(); } }
+      else if (/^[1-9]$/.test(e.key)) { const o = H.$$('.qbody:not([inert]) .opt:not(:disabled)', box)[+e.key - 1]; if (o) { e.preventDefault(); o.click(); } }
     };
     document.addEventListener('keydown', onKey);
     setup();
 
     /* ---------- 設定畫面 ---------- */
     function setup() {
-      stopTimer(); mode('setup');
+      stopTimer(); setLive(0); mode('setup');
       const all = bank(H), rec = ExamStore.load();
-      const mods = [...sets().filter((m) => all.some((x) => x.module === m.id)), ...H.modules.filter((m) => all.some((x) => String(x.module) === String(m.id)))];
+      const seenN = all.filter(seen).length;
+      if (st.scope === null) { st.scope = seenN ? 'seen' : 'all'; if (!seenN) st.size = 10; }
+      if (st.scope === 'seen' && !seenN) st.scope = 'all';
+      const routes = H.modules.filter((m) => all.some((x) => String(x.module) === String(m.id)));
+      const tiers = [...new Set(routes.map((m) => m.tier || ''))];
       const pool = poolOf(all);
       const wrongN = all.filter((x) => rec.wrong[x.key]).length;
-      const chip = (name, val, label, on) => `<button type="button" class="fchip" data-${name}="${val}" aria-pressed="${on}">${label}</button>`;
+      const chip = (name, val, label, on, extra = '') => `<button type="button" class="fchip${extra ? ' ' + extra : ''}" data-${name}="${val}" aria-pressed="${on}">${label}</button>`;
+      const n = (id) => all.filter((x) => String(x.module) === String(id)).length;
+      const touched = (m) => H.lessons.some((l) => String(l.module) === String(m.id) && H.Store.status(l.id) !== 'new');
+      const rchip = (m) => chip('scope', m.id, `${H.esc(m.area)}<span class="n">${n(m.id)}</span>${touched(m) ? '' : '<span class="fc-new">還沒上</span>'}`, String(st.scope) === String(m.id));
+      /* 範圍裡有還沒上過的路線：提醒會考到還沒教的內容 */
+      const unseen = pool.length - pool.filter(seen).length;
       box.innerHTML = `
         <div class="exam-set">
           <h2 class="sr">考試設定</h2>
-          <div class="exam-row"><span class="exam-k" id="ek-scope">範圍</span><div class="filter-row" role="group" aria-labelledby="ek-scope">
-            ${chip('scope', 'all', `全部路線<span class="n">${all.length}</span>`, st.scope === 'all')}
-            ${mods.map((m) => chip('scope', m.id, `${H.esc(m.area)}<span class="n">${all.filter((x) => String(x.module) === String(m.id)).length}</span>`, String(st.scope) === String(m.id))).join('')}
+          <div class="exam-row"><span class="exam-k" id="ek-scope">範圍</span><div class="exam-scopes" role="group" aria-labelledby="ek-scope">
+            <div class="filter-row">
+              ${seenN ? chip('scope', 'seen', `上過的關卡<span class="n">${seenN}</span>`, st.scope === 'seen') : ''}
+              ${chip('scope', 'all', `全部路線＋iPAS<span class="n">${all.length}</span>`, st.scope === 'all')}
+            </div>
+            ${tiers.map((t, k) => `<div class="exam-grp"><span class="exam-gk">${['第一季', '第二季', '第三季', '第四季'][k] || ''}${t ? '．' + H.esc(t) : ''}</span><div class="filter-row">${routes.filter((m) => (m.tier || '') === t).map(rchip).join('')}</div></div>`).join('')}
+            ${sets().some((m) => n(m.id)) ? `<div class="exam-grp"><span class="exam-gk">iPAS 初級練習題（自己寫的，不是官方試題）</span><div class="filter-row">${sets().filter((m) => n(m.id)).map((m) => chip('scope', m.id, `${H.esc(m.area)}<span class="n">${n(m.id)}</span>`, String(st.scope) === String(m.id))).join('')}</div></div>` : ''}
           </div></div>
+          ${unseen && st.scope !== 'seen' ? `<p class="exam-hint">${seenN ? `這個範圍有 ${unseen} 題出自還沒上過的關卡。想先考學過的，選「上過的關卡」。` : '你還沒上過課，題目會有還沒教到的內容。可以先考 10 題試試手感，或先去上第 1 關。'}</p>` : ''}
           <div class="exam-row"><span class="exam-k" id="ek-size">題數</span><div class="filter-row" role="group" aria-labelledby="ek-size">
             ${SIZES.map((n) => chip('size', n, n ? `${n} 題` : '全部', st.size === n)).join('')}
           </div></div>
@@ -126,9 +147,11 @@
     }
     /* 重畫設定畫面後，焦點留在剛剛按的那顆（鍵盤操作不會跳回頁首） */
     function focusSame(name, val) { const b = H.$(`[data-${name}="${val}"]`, box); if (b) b.focus({ preventScroll: true }); }
-    function poolOf(all) { return st.scope === 'all' ? all : all.filter((x) => String(x.module) === String(st.scope)); }
+    /* 「上過的關卡」：題目對應的關卡至少上完課（iPAS 題有對應關卡的也算） */
+    function seen(x) { return !!x.lesson && H.Store.status(x.lesson.id) !== 'new'; }
+    function poolOf(all) { return st.scope === 'all' ? all : st.scope === 'seen' ? all.filter(seen) : all.filter((x) => String(x.module) === String(st.scope)); }
     function pick(pool) { const s = H.shuffle(pool); return st.size ? s.slice(0, st.size) : s; }
-    function scopeLabel() { const m = modOf(st.scope); return m ? m.area : '全部路線'; }
+    function scopeLabel() { if (st.scope === 'seen') return '上過的關卡'; const m = modOf(st.scope); return m ? m.area : '全部路線'; }
     /* iPAS 題庫的分科（js/data/exam-*.js 的 window.EXAM_SETS），在範圍裡排在路線前面 */
     function sets() { return (window.EXAM_SETS || []).map((x) => ({ id: x.id, area: x.name })); }
     function modOf(id) { return sets().find((x) => x.id === String(id)) || H.modOf(id); }
@@ -178,7 +201,7 @@
       function question(k) {
         const it = list[k], q = it.q;
         box.innerHTML = `${top(k, q)}
-          <div class="qtext" id="qtext">${H.md(q.q)}</div>
+          <h2 class="qtext" id="qtext" tabindex="-1">${H.md(q.q)}</h2>
           <div class="qbody"></div>
           <div class="q-actions"></div>
           <div class="feedback" aria-live="polite"></div>
@@ -186,6 +209,7 @@
         const ui = { body: H.$('.qbody', box), actions: H.$('.q-actions', box), fb: H.$('.feedback', box) };
         H.quiz[q.type].render(q, ui, (ok, detail) => answered(k, ok, detail, ui), H);
         bindNav();
+        H.$('#qtext', box).focus({ preventScroll: true });
       }
 
       function fbHtml(k, ok, detail) {
@@ -207,6 +231,7 @@
       function answered(k, ok, detail, ui) {
         if (over || res[k] !== undefined) return;
         res[k] = ok;
+        setLive(res.filter((x) => x !== undefined).length);
         snap[k] = { body: ui.body.innerHTML, fb: fbHtml(k, ok, detail) };
         ui.actions.innerHTML = '';
         const nav = H.$('.exam-nav', box); if (nav) nav.remove();
@@ -225,7 +250,7 @@
         const it = list[k], s = snap[k];
         box.innerHTML = `${top(k, it.q)}
           <p class="exam-rv">回顧第 ${k + 1} 題．答案已經送出，不能修改</p>
-          <div class="qtext">${H.md(it.q.q)}</div>
+          <h2 class="qtext">${H.md(it.q.q)}</h2>
           <div class="qbody" inert>${s.body}</div>
           <div class="feedback ${res[k] ? 'ok' : 'no'}">${s.fb}${actions(k)}</div>`;
         const nx = H.$('[data-act="next"]', box);
@@ -262,12 +287,12 @@
             <p class="es-p">${res[view] === undefined ? '答完這題就會顯示出處，先專心作答。' : (srcOf(it, true) || '這題沒有對應的關卡。')}</p>
           </section>
           <section class="es-sec">
-            <p class="es-note">鍵盤：<kbd>Enter</kbd> 繼續、<kbd>←</kbd> 上一題。離開這一頁，這次的作答不會保留。</p>
+            <p class="es-note">鍵盤：<kbd>1</kbd>–<kbd>4</kbd> 選擇、<kbd>Enter</kbd> 送出／繼續、<kbd>←</kbd> 上一題。交卷前離開這一頁，會先問你要不要離開。</p>
           </section>`;
       }
 
       function result(timeout) {
-        stopTimer(); over = true; mode('result');
+        stopTimer(); setLive(0); over = true; mode('result');
         const correct = res.filter(Boolean).length;
         /* 錯題本：答錯的加進去，答對的移出來；時間到還沒作答的不算 */
         const rec = ExamStore.load();
@@ -325,6 +350,6 @@
 
   window.SECNOVICE = window.SECNOVICE || {};
   (window.SECNOVICE.pages = window.SECNOVICE.pages || {}).exam = {
-    title: '模擬考', nav: '模擬考', render, bind, leave
+    title: '模擬考', nav: '模擬考', render, bind, leave, guard
   };
 })();

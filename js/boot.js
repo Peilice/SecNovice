@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  const VERSION = 141;
+  const VERSION = 144;
   const FILES = [
     /* 插畫 */
     'js/art.js',
@@ -41,7 +41,13 @@
     const s = document.createElement('script');
     s.src = `${f}?v=${VERSION}`;
     s.async = false;
-    s.onerror = () => console.error('[SecNovice] 載入失敗：', f);
+    s.onerror = () => {
+      console.error('[SecNovice] 載入失敗：', f);
+      /* 讓使用者看得到：畫面上說明，並給一個重新整理的按鈕（只顯示一次） */
+      if (document.getElementById('boot-fail')) return;
+      const app = document.getElementById('app');
+      if (app) app.insertAdjacentHTML('afterbegin', '<div class="wrap boot-fail" id="boot-fail" role="alert"><p><strong>網站有一部分沒有載入成功。</strong>可能是網路不穩，重新整理通常就會好；學習進度存在這台裝置上，不會不見。</p><button type="button" class="btn primary" onclick="location.reload()">重新整理</button></div>');
+    };
     document.body.appendChild(s);
   });
 })();

@@ -775,6 +775,9 @@
     else out.insertAdjacentHTML('beforeend', `<div class="tty-line">${label ? `<span class="tty-tag">${esc(label)}</span>` : ''}<span class="tty-ps">${esc(res.ps || '')}</span> <span class="tty-cmd">${esc(line)}</span></div>${res.chunks.map(chunkHTML).join('')}`);
     el.querySelector('.tty-ps span').textContent = prompt(m);
     out.scrollTop = out.scrollHeight;
+    /* 輸入列可能被播放器的底部按鈕列蓋住：捲到看得到（留白靠 CSS 的 scroll-margin-bottom） */
+    const inp = el.querySelector('.tty-in');
+    if (inp && el.closest('.player')) { const r = inp.getBoundingClientRect(), bar = document.querySelector('#p-bottom'), b = bar ? bar.getBoundingClientRect().top : innerHeight; if (r.bottom > b - 8 || r.top < 70) inp.scrollIntoView({ block: 'end' }); }
   }
   /* 執行輸入框裡的指令並顯示；回傳結果（空白就回傳 null） */
   function submit(el, m) {
@@ -834,6 +837,7 @@
   const termEl = (c) => c.stage.querySelector('.tty');
   SN.steps.terminal = {
     actLabel: '繼續',
+    wait: (s, c) => { const n = (s.tasks || []).length - (c.state.k || 0); return n > 0 ? `還有 ${n} 個任務` : ''; },
     render(s, c, H) {
       H0 = H;
       const m = c.state.m = Machine(s.machine, s.cwd);
@@ -853,6 +857,7 @@
       const lis = c.stage.querySelectorAll('.tty-tasks li');
       lis[k].classList.remove('cur'); lis[k].classList.add('done');
       c.state.k = k + 1; c.state.hint = 0;
+      if (c.sync) c.sync();
       const ht = c.stage.querySelector('.tty-hint-t'); if (ht) ht.innerHTML = '';
       const hb = c.stage.querySelector('.tty-hint'); if (hb) hb.textContent = '給我一點提示';
       if (lis[k + 1]) lis[k + 1].classList.add('cur');
