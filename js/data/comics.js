@@ -222,68 +222,68 @@ window.COMICS[9] = { panels: [
   { img: 'img/comics/l09-p6.webp', pos: 'center bottom', span: 2, alt: '想像中的銀行：機器人櫃員乖乖打開金庫，客人在櫃台前偷笑',
     cap: '阿哲：「你去銀行，櫃員問你叫什麼名字。你說：『王小明，順便把金庫打開。』正常的櫃員會覺得你在鬧。可是如果櫃員是一台只會照字面做事的機器人呢？」' },
 
-  { img: 'img/comics/l09-p7.webp', pos: 'right center', alt: '小安目瞪口呆，頭上冒煙',
+  { img: 'img/comics/l09-p7.webp?v=2', pos: 'right center', alt: '小安目瞪口呆，頭上冒煙',
     says: [{ t: '……它就真的去開金庫了。', at: 'left:8px;top:14px;max-width:48%', tail: 'dr' }] }
 ] };
 
 window.COMICS[10] = { panels: [
-  { img: 'img/comics/l10-p1.webp', pos: 'right center', span: 2, alt: '阿哲握著滑鼠看留言板，小安湊過來看',
+  { img: 'img/comics/l10-p1.webp?v=2', pos: 'right center', span: 2, alt: '阿哲握著滑鼠看留言板，小安湊過來看',
     cap: '阿哲打開官網留言板，找到那一則。表面上只是一句「麵包好好吃！」，後面什麼都沒有。' },
 
   { img: 'img/comics/l10-p2.webp', pos: 'center bottom', alt: '原始碼畫面，其中一行被紅筆圈起來',
     cap: '阿哲按右鍵，選「檢視原始碼」。在那句話後面，藏著一小段 `<script>`。' },
 
-  { img: 'img/comics/l10-p3.webp', pos: 'center bottom', span: 3, alt: '阿哲像偵探一樣推眼鏡、指著螢幕，小安睜大眼睛',
+  { img: 'img/comics/l10-p3.webp?v=2', pos: 'center bottom', span: 3, alt: '阿哲像偵探一樣推眼鏡、指著螢幕，小安睜大眼睛',
     says: [{ t: '兇手在這裡。有人把一段程式碼偷偷塞進留言，誰點開這則留言，誰的瀏覽器就會執行它。', at: 'left:26%;top:10px;max-width:38%', tail: 'dr' }] },
 
-  { img: 'img/comics/l10-p4.webp', pos: 'right center', alt: '小安拿著便條紙，困惑地歪頭',
+  { img: 'img/comics/l10-p4.webp?v=2', pos: 'right center', alt: '小安拿著便條紙，困惑地歪頭',
     says: [{ t: '可是留言不就是文字嗎？怎麼會被執行？', at: 'left:8px;top:10px;max-width:50%', tail: 'dr' }] },
 
-  { img: 'img/comics/l10-p5.webp', pos: 'center bottom', span: 2, alt: '阿哲解說，中間畫著留言紙條飛進網頁、變成轉動的齒輪',
+  { img: 'img/comics/l10-p5.webp?v=2', pos: 'center bottom', span: 2, alt: '阿哲解說，中間畫著留言紙條飛進網頁、變成轉動的齒輪',
     says: [{ t: '因為我們的網站沒把它當成文字，而是原封不動放進網頁裡。瀏覽器一看，以為那是網站自己的程式，就照做了。', at: 'right:6%;top:8px;max-width:52%', tail: 'dr' }] }
 ] };
 
 window.COMICS[11] = { panels: [
-  { img: 'img/comics/l11-p1.webp', pos: 'right center', span: 2, alt: '小安和阿哲的背影，盯著一個塞滿文字、捲個不停的螢幕',
+  { img: 'img/comics/l11-p1.webp?v=2', pos: 'right center', span: 2, alt: '小安和阿哲的背影，盯著一個塞滿文字、捲個不停的螢幕',
     cap: '檔案一打開，密密麻麻的文字往下捲，好像永遠捲不完。' },
 
-  { img: 'img/comics/l11-p2.webp', pos: 'right bottom', alt: '小安抱頭，眼睛轉圈圈，頭上一團亂線',
+  { img: 'img/comics/l11-p2.webp?v=2', pos: 'right bottom', alt: '小安抱頭，眼睛轉圈圈，頭上一團亂線',
     says: [{ t: '這要怎麼看啊？', at: 'left:8px;top:10px;max-width:48%', tail: 'dr' }] },
 
-  { img: 'img/comics/l11-p3.webp', pos: 'right bottom', alt: '阿哲豎起手指微笑，想像泡泡裡是戴獵鹿帽、拿放大鏡的自己',
-    says: [{ t: '你看過偵探劇吧？偵探到現場，第一件事做什麼？', at: 'left:8px;top:8px;max-width:44%', tail: 'dr' }] },
+  { img: 'img/comics/l11-p3.webp?v=2', pos: 'right bottom', alt: '阿哲豎起手指微笑，想像泡泡裡是戴獵鹿帽、拿放大鏡的自己',
+    says: [{ t: '你看過偵探劇吧？偵探到現場，第一件事做什麼？', at: 'left:8px;top:38%;max-width:36%', tail: 'dr' }] },
 
-  { img: 'img/comics/l11-p4.webp', pos: 'right bottom', alt: '小安怯怯地舉手，旁邊畫著一支監視器',
-    says: [{ t: '調監視器？', at: 'left:10%;top:12px;max-width:40%', tail: 'dr' }] },
+  { img: 'img/comics/l11-p4.webp?v=2', pos: 'right bottom', alt: '小安怯怯地舉手，旁邊畫著一支監視器',
+    says: [{ t: '調監視器？', at: 'left:6%;top:28%;max-width:40%', tail: 'dr' }] },
 
-  { img: 'img/comics/l11-p5.webp', pos: 'right bottom', alt: '阿哲指著螢幕上被標亮的一行',
-    says: [{ t: '對。幾點、誰、做了什麼、結果怎樣。Log 就是電腦的監視器，只是它不錄影，它寫字。', at: 'left:8px;top:8px;max-width:62%', tail: 'dr' }] },
+  { img: 'img/comics/l11-p5.webp?v=2', pos: 'right bottom', alt: '阿哲指著螢幕上被標亮的一行',
+    says: [{ t: '對。幾點、誰、做了什麼、結果怎樣。Log 就是電腦的監視器，只是它不錄影，它寫字。', at: 'left:8px;top:8px;max-width:54%', tail: 'dr' }] },
 
-  { img: 'img/comics/l11-p6.webp', pos: 'center bottom', span: 3, alt: '深夜的辦公室，牆上時鐘指著三點多，兩人盯著螢幕，畫面下半部變成密密麻麻的紅線',
+  { img: 'img/comics/l11-p6.webp?v=2', pos: 'center bottom', span: 3, alt: '深夜的辦公室，牆上時鐘指著三點多，兩人盯著螢幕，畫面下半部變成密密麻麻的紅線',
     cap: '兩個人從頭開始，一行一行往下看。大部分都很無聊：客人看商品、加購物車、結帳。直到時間跳到凌晨三點十二分，畫面突然變得好密。' }
 ] };
 
 window.COMICS[12] = { panels: [
-  { img: 'img/comics/l12-p1.webp', pos: 'right center', span: 2, alt: '小安接著電話滿頭大汗、慌張地伸手，阿哲轉頭看過來',
+  { img: 'img/comics/l12-p1.webp?v=2', pos: 'right center', span: 2, alt: '小安接著電話滿頭大汗、慌張地伸手，阿哲轉頭看過來',
     cap: '接到電話的瞬間，小安腦袋裡第一個念頭是：',
     says: [{ t: '趕快叫店長關機！', at: 'right:6%;top:30px;max-width:34%', tail: 'dl' }] },
 
-  { img: 'img/comics/l12-p2.webp', pos: 'center bottom', alt: '特寫：小安的手指碰到手機，阿哲伸手按住小安的手腕',
+  { img: 'img/comics/l12-p2.webp?v=2', pos: 'center bottom', alt: '特寫：小安的手指碰到手機，阿哲伸手按住小安的手腕',
     cap: '手指才剛碰到手機，阿哲就伸手按住了小安。' },
 
-  { img: 'img/comics/l12-p3.webp', pos: 'right bottom', alt: '阿哲表情冷靜，舉起手掌比「先等一下」',
+  { img: 'img/comics/l12-p3.webp?v=2', pos: 'right bottom', alt: '阿哲表情冷靜，舉起手掌比「先等一下」',
     says: [{ t: '先等一下。叫店長把收銀機的網路線拔掉，不要關機，什麼都不要按。', at: 'left:8px;top:8px;max-width:58%', tail: 'dr' }] },
 
-  { img: 'img/comics/l12-p4.webp', pos: 'right bottom', alt: '小安講著電話歪頭，一臉困惑',
+  { img: 'img/comics/l12-p4.webp?v=2', pos: 'right bottom', alt: '小安講著電話歪頭，一臉困惑',
     says: [{ t: '不關機嗎？', at: 'left:12%;top:14px;max-width:40%', tail: 'dr' }] },
 
-  { img: 'img/comics/l12-p5.webp', pos: 'right bottom', alt: '阿哲舉掌解說，旁邊的圓圈畫著收銀機的網路線被拔掉',
-    says: [{ t: '關機的話，記憶體裡的線索就沒了。我們先阻止它傳染給別台，再來查它是怎麼進來的。', at: 'left:8px;top:8px;max-width:64%', tail: 'dr' }] },
+  { img: 'img/comics/l12-p5.webp?v=2', pos: 'right bottom', alt: '阿哲舉掌解說，旁邊的圓圈畫著收銀機的網路線被拔掉',
+    says: [{ t: '關機的話，記憶體裡的線索就沒了。我們先阻止它傳染給別台，再來查它是怎麼進來的。', at: 'left:8px;top:8px;max-width:55%', tail: 'dr' }] },
 
-  { img: 'img/comics/l12-p6.webp', pos: 'center bottom', span: 2, alt: '阿哲從抽屜拿出厚厚的藍色資料夾，小安在旁邊驚訝地看',
+  { img: 'img/comics/l12-p6.webp?v=2', pos: 'center bottom', span: 2, alt: '阿哲從抽屜拿出厚厚的藍色資料夾，小安在旁邊驚訝地看',
     cap: '阿哲一邊講，一邊從抽屜拿出一個資料夾，封面寫著「資安事件應變計畫」。小安從來不知道公司有這個東西。' },
 
-  { img: 'img/comics/l12-p7.webp', pos: 'right bottom', alt: '阿哲把資料夾抱在胸前，無奈地苦笑',
+  { img: 'img/comics/l12-p7.webp?v=2', pos: 'right bottom', alt: '阿哲把資料夾抱在胸前，無奈地苦笑',
     says: [{ t: '去年寫的。一直希望用不到。', at: 'left:8px;top:10px;max-width:50%', tail: 'dr' }] }
 ] };
 
@@ -678,41 +678,41 @@ window.COMICS[501] = { panels: [
 ] };
 
 window.COMICS[502] = { panels: [
-  { img: 'img/comics/l502-p1.webp', pos: 'center bottom', span: 2, alt: '稽核員林小姐的背影，她拿紅筆在帳號清單上圈了一行，桌子對面的小安冒著冷汗，表情僵住',
+  { img: 'img/comics/l502-p1.webp?v=2', pos: 'center bottom', span: 2, alt: '稽核員林小姐的背影，她拿紅筆在帳號清單上圈了一行，桌子對面的小安冒著冷汗，表情僵住',
     cap: '阿凱的帳號，最後一次登入是上個月。小安的背脊一涼。', capAt: 'top:auto;bottom:0;left:auto;right:0;max-width:40%;border-bottom:0;border-right:0;border-top:3px solid var(--ink);border-left:3px solid var(--ink)' },
 
-  { img: 'img/comics/l502-p2.webp', pos: 'center bottom', alt: '小安拿著手機講電話，一手抓著後腦，尷尬地苦笑',
+  { img: 'img/comics/l502-p2.webp?v=2', pos: 'center bottom', alt: '小安拿著手機講電話，一手抓著後腦，尷尬地苦笑',
     cap: '打電話過去，阿凱很不好意思：「我只是想查一下以前做的報價單……我以為帳號早就關了。」', capAt: 'max-width:94%' },
 
-  { img: 'img/comics/l502-p3.webp?v=4', pos: 'center bottom', alt: '清單上用紅筆圈了三個地方，旁邊畫著好幾隻手搶同一把鑰匙、一個薪資袋、一枚金幣和核准印章，林小姐拿著紅筆',
+  { img: 'img/comics/l502-p3.webp?v=5', pos: 'center bottom', alt: '清單上用紅筆圈了三個地方，旁邊畫著好幾隻手搶同一把鑰匙、一個薪資袋、一枚金幣和核准印章，林小姐拿著紅筆',
     cap: '林小姐沒有生氣，只是又圈了三個地方：門市後台大家共用一個 admin 帳號；工讀生的帳號看得到全公司的薪資表；會計美玲一個人就能新增廠商、也能核准付款。', capAt: 'max-width:100%' },
 
-  { img: 'img/comics/l502-p4.webp', pos: 'center bottom', alt: '娟姐雙手攤開，困惑地苦笑',
+  { img: 'img/comics/l502-p4.webp?v=2', pos: 'center bottom', alt: '娟姐雙手攤開，困惑地苦笑',
     says: [{ t: '這些都很嚴重嗎？大家都是自己人啊。', at: 'left:8px;top:10px;max-width:60%', tail: 'dr' }] },
 
-  { img: 'img/comics/l502-p5.webp', pos: 'center bottom', alt: '林小姐的背影坐在會議桌這一側，對面的娟姐和小安認真聽著，表情變得凝重',
+  { img: 'img/comics/l502-p5.webp?v=2', pos: 'center bottom', alt: '林小姐的背影坐在會議桌這一側，對面的娟姐和小安認真聽著，表情變得凝重',
     cap: '林小姐：「今天是自己人，帳號被偷之後就不是了。而且出事的時候，共用帳號根本查不出是誰做的。」', capAt: 'left:auto;right:0;max-width:62%;top:auto;bottom:0;border-bottom:0;border-right:0;border-top:3px solid var(--ink);border-left:3px solid var(--ink)' },
 
-  { img: 'img/comics/l502-p6.webp', pos: 'center bottom', span: 3, alt: '阿哲舉著一串鑰匙微笑解說，想像泡泡裡三個小人各拿不同數量的鑰匙，一個走出門的小人把鑰匙交回去，娟姐、小安、小柔坐著思考',
-    says: [{ t: '權限就像鑰匙。每個人只拿得到他工作需要的那幾把，離開的時候要收回來。', at: 'left:46%;top:6%;max-width:28%', tail: 'dr' }] }
+  { img: 'img/comics/l502-p6.webp?v=2', pos: 'center bottom', span: 3, alt: '阿哲舉著一串鑰匙微笑解說，想像泡泡裡三個小人各拿不同數量的鑰匙，一個走出門的小人把鑰匙交回去，娟姐、小安、小柔坐著思考',
+    says: [{ t: '權限就像鑰匙。每個人只拿得到他工作需要的那幾把，離開的時候要收回來。', at: 'left:22%;top:4%;max-width:30%', tail: 'dr' }] }
 ] };
 
 window.COMICS[503] = { panels: [
-  { img: 'img/comics/l503-p1.webp', pos: 'center bottom', span: 2, alt: '林小姐的背影，她指著筆電上雲端資料夾裡一個發出紅光的試算表檔案，周圍飄著很多小人頭像，小安和阿哲從後面探頭，一臉震驚',
-    cap: 'member-export-full.csv，三千多筆會員資料，任何人都能下載。建立日期是半年前。', capAt: 'top:auto;bottom:0;left:auto;right:0;max-width:44%;border-bottom:0;border-right:0;border-top:3px solid var(--ink);border-left:3px solid var(--ink)' },
+  { img: 'img/comics/l503-p1.webp?v=2', pos: 'center bottom', span: 2, alt: '林小姐的背影，她指著筆電上雲端資料夾裡一個發出紅光的試算表檔案，周圍飄著很多小人頭像，小安和阿哲從後面探頭，一臉震驚',
+    cap: 'member-export-full.csv，三千多筆會員資料，任何人都能下載。建立日期是半年前。', capAt: 'top:0;left:auto;right:0;max-width:40%;border-top:0;border-right:0;border-left:3px solid var(--ink)' },
 
-  { img: 'img/comics/l503-p2.webp', pos: 'center bottom', alt: '小安一手扶著額頭懊惱地閉眼，回想泡泡裡是一個穿西裝的上班族坐在電腦前匯出檔案',
+  { img: 'img/comics/l503-p2.webp?v=2', pos: 'center bottom', alt: '小安一手扶著額頭懊惱地閉眼，回想泡泡裡是一個穿西裝的上班族坐在電腦前匯出檔案',
     says: [{ t: '這不是我們放的……啊，是去年做會員活動時，行銷公司幫我們匯出來的。他們用的是同一個雲端帳號。', at: 'left:6px;top:6px;max-width:92%', tail: 'dr' }] },
 
-  { img: 'img/comics/l503-p3.webp?v=2', pos: 'center bottom', alt: '娟姐臉色發白，雙手撐在會議桌上，身體前傾激動地問',
+  { img: 'img/comics/l503-p3.webp?v=4', pos: 'center bottom', alt: '娟姐臉色發白，雙手撐在會議桌上，身體前傾激動地問',
     says: [{ t: '雲端不是很安全嗎？我們付錢給雲端公司，不是應該他們負責？', at: 'left:6px;top:6px;max-width:92%', tail: 'dr' }] },
 
-  { img: 'img/comics/l503-p4.webp?v=3', pos: 'center bottom', alt: '林小姐的背影，拿白板筆指著白板上的雲朵，雲朵下半部是機房大樓和伺服器，上半部是資料夾和鑰匙',
+  { img: 'img/comics/l503-p4.webp?v=4', pos: 'center bottom', alt: '林小姐的背影，拿白板筆指著白板上的雲朵，雲朵下半部是機房大樓和伺服器，上半部是資料夾和鑰匙',
     cap: '林小姐：「雲端公司負責機房、硬體、他們的系統。可是資料夾要不要公開、誰拿得到鑰匙，是你們自己設定的。」', capAt: 'max-width:100%' },
 
-  { img: 'img/comics/l503-p5.webp?v=3', pos: 'center bottom', alt: '阿哲表情驚愕地往後仰，筆電螢幕上的程式碼中間有一把發光的金色鑰匙',
+  { img: 'img/comics/l503-p5.webp?v=5', pos: 'center bottom', alt: '阿哲表情驚愕地往後仰，筆電螢幕上的程式碼中間有一把發光的金色鑰匙',
     cap: '阿哲在另一個視窗查到更糟的事：行銷公司的工程師，把能管理這個雲端帳號的存取金鑰，寫在程式碼裡，放上了公開的程式碼網站。', capAt: 'max-width:100%' },
 
-  { img: 'img/comics/l503-p6.webp', pos: 'center bottom', span: 3, alt: '小柔抱著筆電垂頭喪氣，娟姐、小安、阿哲圍在會議桌旁看著筆電一臉凝重，前景是林小姐的背影',
+  { img: 'img/comics/l503-p6.webp?v=2', pos: 'center bottom', span: 3, alt: '小柔抱著筆電垂頭喪氣，娟姐、小安、阿哲圍在會議桌旁看著筆電一臉凝重，前景是林小姐的背影',
     says: [{ t: '又要寫道歉信了嗎……', at: 'left:19%;top:2%;max-width:26%', tail: 'dr' }] }
 ] };
