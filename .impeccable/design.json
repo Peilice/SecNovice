@@ -474,11 +474,11 @@
       },
       "body": {
         "displayName": "內文",
-        "purpose": "長段閱讀與選項文字；解釋用 17px。"
+        "purpose": "長段閱讀與選項文字；解釋、教練對話用 lead 18px；手機內文 16px（--fs-body-m）。"
       },
       "label": {
         "displayName": "標籤",
-        "purpose": "標籤、麵包屑、說明、旁白框（14px 600）、對話泡泡（15px 500）。"
+        "purpose": "標籤、麵包屑、說明、旁白框（13.5px 600）、對話泡泡（15px 500）。"
       },
       "mono": {
         "displayName": "等寬",
@@ -558,7 +558,22 @@
         "name": "wide",
         "value": "1200px"
       }
-    ]
+    ],
+    "fontScale": {
+      "note": "v145：style.css 只用這 11 階（:root 的 --fs-*），手機內文另用 body-m",
+      "xs": "12px",
+      "sm": "13.5px",
+      "label": "15px",
+      "body": "16.5px",
+      "body-m": "16px",
+      "lead": "18px",
+      "h4": "20px",
+      "title": "22px",
+      "headline": "26px",
+      "display": "30px",
+      "xl": "40px",
+      "score": "56px"
+    }
   },
   "components": [
     {
@@ -599,7 +614,7 @@
       "refersTo": "chip",
       "description": "題數、時間、題型等資訊標籤。",
       "html": "<span class=\"ds-chip\">10 題</span> <span class=\"ds-chip\">約 8 分鐘</span> <span class=\"ds-chip ds-chip-type\">指令題</span>",
-      "css": ".ds-chip{display:inline-block;font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:14px;background:#F4F3EF;color:#5B5B76;border-radius:99px;padding:3px 12px}.ds-chip-type{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;background:#FFF4D6;color:#22223B}"
+      "css": ".ds-chip{display:inline-block;font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:13.5px;background:#F4F3EF;color:#5B5B76;border-radius:99px;padding:3px 12px}.ds-chip-type{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;background:#FFF4D6;color:#22223B}"
     },
     {
       "name": "上課播放器 Player Card",
@@ -615,7 +630,7 @@
       "refersTo": "comic-panel",
       "description": "3px 墨線格框，旁白框貼左上、對話泡泡指向說話者。",
       "html": "<div class=\"ds-panel\"><span class=\"ds-cap\">週一早上，山貓烘焙總部</span><span class=\"ds-sb\">這封信怪怪的…</span></div>",
-      "css": ".ds-panel{position:relative;width:360px;aspect-ratio:4/3;background:#DCE3F5;border:3px solid #22223B;border-radius:8px;overflow:hidden}.ds-cap{position:absolute;left:0;top:0;background:#FFE27A;color:#22223B;font-size:14px;font-weight:600;padding:4px 12px;border-right:3px solid #22223B;border-bottom:3px solid #22223B}.ds-sb{position:absolute;right:16px;bottom:18px;background:#fff;color:#22223B;font-size:15px;font-weight:500;border:2.5px solid #22223B;border-radius:18px;padding:8px 13px}"
+      "css": ".ds-panel{position:relative;width:360px;aspect-ratio:4/3;background:#DCE3F5;border:3px solid #22223B;border-radius:8px;overflow:hidden}.ds-cap{position:absolute;left:0;top:0;background:#FFE27A;color:#22223B;font-size:13.5px;font-weight:600;padding:4px 12px;border-right:3px solid #22223B;border-bottom:3px solid #22223B}.ds-sb{position:absolute;right:16px;bottom:18px;background:#fff;color:#22223B;font-size:15px;font-weight:500;border:2.5px solid #22223B;border-radius:18px;padding:8px 13px}"
     },
     {
       "name": "本關筆記 Lesson Notes",
@@ -623,7 +638,7 @@
       "refersTo": "notes",
       "description": "課程頁右欄：學習目標與本關術語。",
       "html": "<aside class=\"ds-notes\"><h4>這一關要學會</h4><ol><li class=\"done\">分辨釣魚信的破綻</li><li>知道該向誰回報</li></ol><h4>本關術語</h4><details><summary><b>Phishing</b> 釣魚</summary><p>假冒可信對象騙你點連結或給資料。</p></details></aside>",
-      "css": ".ds-notes{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;background:#fff;border:2px solid #E4E2DC;border-radius:22px;padding:18px;max-width:280px;color:#22223B}.ds-notes h4{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;font-size:16px;margin:0 0 8px}.ds-notes ol{margin:0 0 16px;padding-left:20px;font-size:14.5px}.ds-notes li.done::marker{color:#218556}.ds-notes summary{cursor:pointer;font-size:14.5px;padding:6px 0}.ds-notes summary:hover{color:#B4461F}.ds-notes p{background:#F4F3EF;border-radius:12px;padding:8px 10px;font-size:14px;margin:4px 0}.ds-notes summary:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+      "css": ".ds-notes{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;background:#fff;border:2px solid #E4E2DC;border-radius:22px;padding:18px;max-width:280px;color:#22223B}.ds-notes h4{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;font-size:16.5px;margin:0 0 8px}.ds-notes ol{margin:0 0 16px;padding-left:20px;font-size:15px}.ds-notes li.done::marker{color:#218556}.ds-notes summary{cursor:pointer;font-size:15px;padding:6px 0}.ds-notes summary:hover{color:#B4461F}.ds-notes p{background:#F4F3EF;border-radius:12px;padding:8px 10px;font-size:13.5px;margin:4px 0}.ds-notes summary:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
     },
     {
       "name": "等級徽章 XP Chip",
@@ -631,7 +646,7 @@
       "refersTo": "xp-chip",
       "description": "頂端列右側的等級與經驗值。",
       "html": "<span class=\"ds-xp\"><b>Lv 3</b> 見習生 · 240 XP</span>",
-      "css": ".ds-xp{display:inline-flex;align-items:center;gap:8px;font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:14px;background:#FFF1DA;color:#7A3E0C;border-radius:99px;padding:4px 12px 4px 4px}.ds-xp b{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;background:#C9502A;color:#fff;border-radius:99px;padding:2px 10px}"
+      "css": ".ds-xp{display:inline-flex;align-items:center;gap:8px;font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;font-size:13.5px;background:#FFF1DA;color:#7A3E0C;border-radius:99px;padding:4px 12px 4px 4px}.ds-xp b{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;background:#C9502A;color:#fff;border-radius:99px;padding:2px 10px}"
     },
     {
       "name": "接著上 Continue CTA",
@@ -647,7 +662,7 @@
       "refersTo": "info-card",
       "description": "靶場平台、登場人物這類只提供資訊的卡片：細框、沒有厚底。",
       "html": "<article class=\"ds-info\"><h3>OverTheWire：Bandit</h3><p class=\"ds-tags\"><span>免費</span><span>不用註冊</span></p><p>用 SSH 連進一台真的 Linux 主機，靠指令找出下一關的密碼。</p></article>",
-      "css": ".ds-info{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;max-width:320px;background:#fff;color:#22223B;border:1.5px solid #E4E2DC;border-radius:18px;padding:16px 18px}.ds-info h3{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;font-size:20px;margin:0 0 6px}.ds-tags{display:flex;gap:6px;margin:0 0 8px}.ds-tags span{font-size:13px;background:#F4F3EF;color:#5B5B76;border-radius:99px;padding:0 10px}.ds-info p{font-size:15px;line-height:1.65;margin:0}.ds-info:hover{border-color:#22223B}"
+      "css": ".ds-info{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;max-width:320px;background:#fff;color:#22223B;border:1.5px solid #E4E2DC;border-radius:18px;padding:16px 18px}.ds-info h3{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;font-size:20px;margin:0 0 6px}.ds-tags{display:flex;gap:6px;margin:0 0 8px}.ds-tags span{font-size:13.5px;background:#F4F3EF;color:#5B5B76;border-radius:99px;padding:0 10px}.ds-info p{font-size:15px;line-height:1.65;margin:0}.ds-info:hover{border-color:#22223B}"
     },
     {
       "name": "辭典清單 Glossary List",
@@ -655,7 +670,7 @@
       "refersTo": "list-item-selected",
       "description": "桌機辭典左欄：依分類分組，選中的術語是墨底白字。",
       "html": "<nav class=\"ds-gl\"><p>攻擊與漏洞類</p><a href=\"#\">SQL Injection<small>SQL 隱碼攻擊</small></a><a class=\"on\" href=\"#\">XSS<small>跨站腳本攻擊</small></a><a href=\"#\">Phishing<small>網路釣魚</small></a></nav>",
-      "css": ".ds-gl{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;max-width:320px;border:1.5px solid #E4E2DC;border-radius:22px;padding:4px 8px 10px}.ds-gl p{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:15px;color:#5B5B76;margin:8px 12px 4px}.ds-gl a{display:flex;gap:10px;align-items:baseline;padding:7px 12px;border-radius:12px;color:#22223B;text-decoration:none;font-size:15.5px}.ds-gl a small{margin-left:auto;color:#5B5B76;font-size:13.5px}.ds-gl a:hover{background:#F4F3EF}.ds-gl a.on{background:#22223B;color:#fff}.ds-gl a.on small{color:#fffc}.ds-gl a:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
+      "css": ".ds-gl{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;max-width:320px;border:1.5px solid #E4E2DC;border-radius:22px;padding:4px 8px 10px}.ds-gl p{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-size:15px;color:#5B5B76;margin:8px 12px 4px}.ds-gl a{display:flex;gap:10px;align-items:baseline;padding:7px 12px;border-radius:12px;color:#22223B;text-decoration:none;font-size:15px}.ds-gl a small{margin-left:auto;color:#5B5B76;font-size:13.5px}.ds-gl a:hover{background:#F4F3EF}.ds-gl a.on{background:#22223B;color:#fff}.ds-gl a.on small{color:#fffc}.ds-gl a:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
     }
   ],
   "narrative": {
