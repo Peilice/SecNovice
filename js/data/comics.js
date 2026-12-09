@@ -62,119 +62,119 @@ window.COMICS[8] = { panels: [
 ] };
 
 window.COMICS[2] = { panels: [
-  { img: 'img/comics/l02-p1.webp', pos: 'right center', span: 2, alt: '阿哲把一疊掃描報告丟到小安的鍵盤旁，小安嚇一跳',
+  { img: 'img/comics/l02-p1.webp?v=2', pos: 'right center', span: 2, alt: '阿哲把一疊掃描報告丟到小安的鍵盤旁，小安嚇一跳',
     cap: '阿哲把一份掃描報告丟到小安的螢幕前。',
     sfx: [{ t: '啪！', at: 'left:10%;bottom:22%;font-size:34px;transform:rotate(-8deg)' }] },
 
   { img: 'img/comics/l02-p2.webp', pos: 'center bottom', alt: '螢幕上的報告寫著一排數字：21 22 23 25 53 80 443 3389',
     cap: '上面只有一排數字。' },
 
-  { img: 'img/comics/l02-p3.webp', pos: 'right center', alt: '小安歪著頭，一臉困惑',
+  { img: 'img/comics/l02-p3.webp?v=2', pos: 'right center', alt: '小安歪著頭，一臉困惑',
     says: [{ t: '這是……電話號碼？', at: 'left:8px;top:12px;max-width:56%', tail: 'dr' }] },
 
-  { img: 'img/comics/l02-p4.webp', pos: 'right center', alt: '阿哲忍不住笑出來',
+  { img: 'img/comics/l02-p4.webp?v=2', pos: 'right center', alt: '阿哲忍不住笑出來',
     says: [{ t: '哈，比較像櫃台號碼。你去過區公所吧？', at: 'left:8px;top:12px;max-width:58%', tail: 'dr' }] },
 
   { img: 'img/comics/l02-p5.webp', pos: 'center bottom', alt: '想像中的區公所：一號、三號、五號櫃台，門口警衛在問民眾',
     cap: '區公所只有一個地址，可是戶政在一號櫃台、兵役在三號、社福在五號。只說「我要去區公所」，警衛一定會再問一句：',
     says: [{ t: '辦什麼？', at: 'left:30%;bottom:34%', tail: 'dl' }] },
 
-  { img: 'img/comics/l02-p6.webp', pos: 'center bottom', span: 2, alt: '阿哲指著螢幕解說，小安恍然大悟',
+  { img: 'img/comics/l02-p6.webp?v=2', pos: 'center bottom', span: 2, alt: '阿哲指著螢幕解說，小安恍然大悟',
     says: [
-      { t: '伺服器也是這樣。IP 是區公所的地址，這些數字就是櫃台號碼，叫做 Port。', at: 'right:4%;top:12px;max-width:42%', tail: 'dr' },
-      { t: '所以我們開了八個櫃台？', at: 'left:8%;top:30%;max-width:30%', tail: 'dl' }
+      { t: '伺服器也是這樣。IP 是區公所的地址，這些數字就是櫃台號碼，叫做 Port。', at: 'left:37%;top:10px;max-width:29%', tail: 'dr' },
+      { t: '所以我們開了八個櫃台？', at: 'left:6%;top:10px;max-width:30%', tail: 'dl' }
     ] },
 
-  { img: 'img/comics/l02-p7.webp', pos: 'right center', alt: '阿哲推了一下眼鏡，表情嚴肅',
+  { img: 'img/comics/l02-p7.webp?v=2', pos: 'right center', alt: '阿哲推了一下眼鏡，表情嚴肅',
     says: [{ t: '對。而且有好幾個，是上一家廠商開了之後，就再也沒人管過。', at: 'left:8px;top:10px;max-width:58%', tail: 'dr' }] }
 ] };
 
 window.COMICS[3] = { panels: [
-  { img: 'img/comics/l03-p1.webp', pos: 'right center', span: 2, alt: '小安坐在一台全黑的螢幕前，上面只有一個游標',
+  { img: 'img/comics/l03-p1.webp?v=2', pos: 'right center', span: 2, alt: '小安坐在一台全黑的螢幕前，上面只有一個游標',
     cap: '畫面上只有一行字，跟一個一閃一閃的游標。沒有圖示，也沒有可以點的按鈕。' },
 
-  { img: 'img/comics/l03-p2.webp', pos: 'right center', alt: '小安兩手懸在鍵盤上，一臉不知所措',
+  { img: 'img/comics/l03-p2.webp?v=2', pos: 'right center', alt: '小安兩手懸在鍵盤上，一臉不知所措',
     says: [{ t: '這……要怎麼用？', at: 'left:10%;top:16%;max-width:50%', tail: 'dr' }] },
 
-  { img: 'img/comics/l03-p3.webp', pos: 'right center', alt: '阿哲從旁邊伸手過來打字，一邊轉頭解說',
+  { img: 'img/comics/l03-p3.webp?v=2', pos: 'right center', alt: '阿哲從旁邊伸手過來打字，一邊轉頭解說',
     says: [{ t: '打字。全世界大部分的伺服器都長這樣，跑的是 Linux。我們用的資安工具，也幾乎都住在 Linux 上。', at: 'left:8px;top:10px;max-width:66%', tail: 'dr' }] },
 
   { img: 'img/comics/l03-p4.webp', pos: 'center bottom', alt: '黑色終端機螢幕特寫，其中一行被紅筆圈起來',
     cap: '阿哲敲了 ls -l，螢幕跳出一長串像亂碼的東西。其中一行，游標停了很久。網站資料夾的權限，寫著 rwxrwxrwx。' },
 
-  { img: 'img/comics/l03-p5.webp', pos: 'right center', alt: '阿哲皺眉摸著下巴，指著螢幕',
+  { img: 'img/comics/l03-p5.webp?v=2', pos: 'right center', alt: '阿哲皺眉摸著下巴，指著螢幕',
     says: [{ t: '上一家廠商大概是嫌麻煩，把這個資料夾設成誰都能改。', at: 'left:8px;top:10px;max-width:62%', tail: 'dr' }] },
 
-  { img: 'img/comics/l03-p6.webp', pos: 'center bottom', span: 3, alt: '小安天真地舉手，阿哲攤手乾笑',
+  { img: 'img/comics/l03-p6.webp?v=2', pos: 'center bottom', span: 3, alt: '小安天真地舉手，阿哲攤手乾笑',
     says: [
-      { t: '誰都能改，聽起來很方便啊？', at: 'left:22%;top:26%;max-width:30%', tail: 'dl' },
-      { t: '對啊，對駭客也很方便。', at: 'right:14%;top:20%;max-width:30%', tail: 'dr' }
+      { t: '誰都能改，聽起來很方便啊？', at: 'left:27%;top:7%;max-width:30%', tail: 'dl' },
+      { t: '對啊，對駭客也很方便。', at: 'right:31%;top:12%;max-width:24%', tail: 'dr' }
     ] }
 ] };
 
 window.COMICS[4] = { panels: [
-  { img: 'img/comics/l04-p1.webp', pos: 'right center', span: 2, alt: '小安看著筆電上的烘焙訂購網站，右上角顯示已登入',
+  { img: 'img/comics/l04-p1.webp?v=2', pos: 'right center', span: 2, alt: '小安看著筆電上的烘焙訂購網站，右上角顯示已登入',
     cap: '小安打開山貓烘焙的線上訂購網站，輸入測試帳號。登入成功，右上角出現「哈囉，測試員」。' },
 
   { img: 'img/comics/l04-p2.webp', pos: 'center bottom', alt: '手指按下鍵盤上的 F5',
     cap: '按下 F5。右上角變回「登入」兩個字。',
     sfx: [{ t: '喀', at: 'left:24%;top:46%;font-size:30px;transform:rotate(-10deg)' }] },
 
-  { img: 'img/comics/l04-p3.webp', pos: 'right center', alt: '小安指著筆電螢幕，一臉驚訝',
+  { img: 'img/comics/l04-p3.webp?v=2', pos: 'right center', alt: '小安指著筆電螢幕，一臉驚訝',
     says: [{ t: '真的耶，它完全不記得我。', at: 'left:8px;top:12px;max-width:56%', tail: 'dr' }] },
 
-  { img: 'img/comics/l04-p4.webp', pos: 'right center', alt: '阿哲拿著馬克杯靠在桌邊，頭旁飄著一隻小金魚',
+  { img: 'img/comics/l04-p4.webp?v=2', pos: 'right center', alt: '阿哲拿著馬克杯靠在桌邊，頭旁飄著一隻小金魚',
     says: [{ t: '它本來就不記得你啊。網站天生就是金魚腦。', at: 'left:8px;top:10px;max-width:46%', tail: 'dr' }] },
 
-  { img: 'img/comics/l04-p5.webp', pos: 'right center', alt: '小安往後縮，頭上冒出好幾個問號',
+  { img: 'img/comics/l04-p5.webp?v=2', pos: 'right center', alt: '小安往後縮，頭上冒出好幾個問號',
     says: [{ t: '蛤？', at: 'left:12%;top:18%', tail: 'dr' }] },
 
-  { img: 'img/comics/l04-p6.webp', pos: 'center bottom', span: 3, alt: '想像中的遊樂園：工作人員在小安手背蓋章，小安在旋轉木馬前亮出手背',
+  { img: 'img/comics/l04-p6.webp?v=2', pos: 'center bottom', span: 3, alt: '想像中的遊樂園：工作人員在小安手背蓋章，小安在旋轉木馬前亮出手背',
     cap: '阿哲：「你去過遊樂園吧？買票進場的時候，工作人員會在你手背上蓋一個章。之後每玩一個設施，亮一下手背就好，不用每次重新買票。網站也要幫你蓋一個章，不然你每點一下，它都會重新問你是誰。」' }
 ] };
 
 window.COMICS[5] = { panels: [
-  { img: 'img/comics/l05-p1.webp', pos: 'right center', span: 2, alt: '小安托著臉頰，盯著一張空白的簡報',
+  { img: 'img/comics/l05-p1.webp?v=2', pos: 'right center', span: 2, alt: '小安托著臉頰，盯著一張空白的簡報',
     cap: '小安回到座位，打開一份空白簡報，盯著標題欄十分鐘，只打了「資安」兩個字。' },
 
-  { img: 'img/comics/l05-p2.webp', pos: 'right center', alt: '阿哲從隔板後探出頭',
+  { img: 'img/comics/l05-p2.webp?v=2', pos: 'right center', alt: '阿哲從隔板後探出頭',
     says: [{ t: '卡住了？', at: 'left:14%;top:18%', tail: 'dr' }] },
 
-  { img: 'img/comics/l05-p3.webp', pos: 'right center', alt: '小安兩手一攤，苦惱地訴苦',
+  { img: 'img/comics/l05-p3.webp?v=2', pos: 'right center', alt: '小安兩手一攤，苦惱地訴苦',
     says: [{ t: '娟姐問我們到底在保護什麼。我想說保護電腦，可是好像又不只。', at: 'left:8px;top:10px;max-width:60%', tail: 'dr' }] },
 
-  { img: 'img/comics/l05-p4.webp', pos: 'right center', alt: '阿哲托著下巴想了一下，帶著神秘的微笑',
+  { img: 'img/comics/l05-p4.webp?v=2', pos: 'right center', alt: '阿哲托著下巴想了一下，帶著神秘的微笑',
     cap: '阿哲想了一下，問了一個看起來完全不相干的問題。',
     says: [{ t: '你以前有寫日記嗎？', at: 'left:10%;top:34%;max-width:50%', tail: 'dr' }] },
 
-  { img: 'img/comics/l05-p5.webp', pos: 'right center', alt: '小安抓抓後腦勺，不好意思地笑',
+  { img: 'img/comics/l05-p5.webp?v=2', pos: 'right center', alt: '小安抓抓後腦勺，不好意思地笑',
     says: [{ t: '國中有啊。', at: 'left:14%;top:20%', tail: 'dr' }] },
 
-  { img: 'img/comics/l05-p6.webp', pos: 'center bottom', span: 2, alt: '回憶：國中的小安寫日記被媽媽偷看、弟弟在日記上亂畫、小安翻箱倒櫃找日記',
+  { img: 'img/comics/l05-p6.webp?v=2', pos: 'center bottom', span: 2, alt: '回憶：國中的小安寫日記被媽媽偷看、弟弟在日記上亂畫、小安翻箱倒櫃找日記',
     cap: '阿哲：「那時候最怕什麼？」',
     says: [{ t: '怕被我媽偷看。還有，我弟有一次在上面亂畫。喔對，還有一次日記本找不到，急死了。', at: 'right:6%;top:12px;max-width:52%', tail: 'dr' }] },
 
-  { img: 'img/comics/l05-p7.webp', pos: 'right center', alt: '阿哲大笑著比讚',
+  { img: 'img/comics/l05-p7.webp?v=2', pos: 'right center', alt: '阿哲大笑著比讚',
     says: [{ t: '恭喜，你剛剛自己講出資安最重要的三件事了。', at: 'left:8px;top:10px;max-width:56%', tail: 'dr' }] }
 ] };
 
 window.COMICS[6] = { panels: [
-  { img: 'img/comics/l06-p1.webp', pos: 'right center', span: 2, alt: '小安冒著冷汗，螢幕上的資料表有一整欄被紅框圈起來',
+  { img: 'img/comics/l06-p1.webp?v=2', pos: 'right center', span: 2, alt: '小安冒著冷汗，螢幕上的資料表有一整欄被紅框圈起來',
     says: [{ t: '阿哲……你過來一下。', at: 'left:22%;top:22%;max-width:30%', tail: 'dr' }] },
 
-  { img: 'img/comics/l06-p2.webp', pos: 'right center', alt: '阿哲表情凝重地拉著椅子過來',
+  { img: 'img/comics/l06-p2.webp?v=2', pos: 'right center', alt: '阿哲表情凝重地拉著椅子過來',
     cap: '阿哲看了一眼螢幕，深深吸了一口氣，把椅子拉過來坐下。' },
 
-  { img: 'img/comics/l06-p3.webp', pos: 'right center', alt: '阿哲身體前傾，嚴肅地問',
+  { img: 'img/comics/l06-p3.webp?v=2', pos: 'right center', alt: '阿哲身體前傾，嚴肅地問',
     says: [{ t: '會員有三萬多個，對吧？', at: 'left:8%;top:16%;max-width:52%', tail: 'dr' }] },
 
-  { img: 'img/comics/l06-p4.webp', pos: 'right center', alt: '小安緊張地握著拳頭',
+  { img: 'img/comics/l06-p4.webp?v=2', pos: 'right center', alt: '小安緊張地握著拳頭',
     says: [{ t: '三萬兩千多。如果這個資料庫被偷……', at: 'left:8px;top:12px;max-width:56%', tail: 'dr' }] },
 
-  { img: 'img/comics/l06-p5.webp', pos: 'right center', alt: '阿哲豎起一根手指解說，身後畫著一把鑰匙飛向三扇門',
+  { img: 'img/comics/l06-p5.webp?v=2', pos: 'right center', alt: '阿哲豎起一根手指解說，身後畫著一把鑰匙飛向三扇門',
     says: [{ t: '那三萬兩千個人的密碼，駭客會直接拿去別的網站試。很多人每個地方都用同一組密碼，你也知道。', at: 'left:8px;top:10px;max-width:46%', tail: 'dr' }] },
 
-  { img: 'img/comics/l06-p6.webp', pos: 'center bottom', span: 3, alt: '小安舉手急著提議，阿哲微笑搖頭比「等一下」',
+  { img: 'img/comics/l06-p6.webp?v=2', pos: 'center bottom', span: 3, alt: '小安舉手急著提議，阿哲微笑搖頭比「等一下」',
     cap: '阿哲搖搖頭。',
     says: [
       { t: '那我們趕快把它加密起來？', at: 'left:12%;top:14%;max-width:28%', tail: 'dl' },
@@ -183,40 +183,40 @@ window.COMICS[6] = { panels: [
 ] };
 
 window.COMICS[7] = { panels: [
-  { img: 'img/comics/l07-p1.webp', pos: 'center bottom', span: 2, alt: '會議室裡，西裝業務對著娟姐、阿哲和小安介紹，桌上攤滿型錄',
+  { img: 'img/comics/l07-p1.webp?v=2', pos: 'center bottom', span: 2, alt: '會議室裡，西裝業務對著娟姐、阿哲和小安介紹，桌上攤滿型錄',
     cap: '下午兩點，會議室裡坐著一位西裝筆挺的業務，桌上攤滿型錄：防火牆、WAF、VPN、IDS、IPS……' },
 
   { img: 'img/comics/l07-p2.webp', pos: 'right center', alt: '業務拍著一台黑色設備，比讚',
     says: [{ t: '老闆，這台旗艦款一裝下去，駭客根本進不來！', at: 'left:8px;top:12px;max-width:44%', tail: 'dr' }] },
 
-  { img: 'img/comics/l07-p3.webp', pos: 'right center', alt: '娟姐雙手合十，很心動',
+  { img: 'img/comics/l07-p3.webp?v=2', pos: 'right center', alt: '娟姐雙手合十，很心動',
     cap: '娟姐聽得很心動，轉頭看阿哲。' },
 
   { img: 'img/comics/l07-p4.webp', pos: 'center bottom', alt: '筆記本上畫著一座城堡',
     cap: '阿哲沒說話，只在筆記本上畫了一座城堡，推到小安面前。' },
 
-  { img: 'img/comics/l07-p5.webp', pos: 'right center', alt: '娟姐攤手追問',
+  { img: 'img/comics/l07-p5.webp?v=2', pos: 'right center', alt: '娟姐攤手追問',
     cap: '業務一走，娟姐馬上問：',
     says: [{ t: '所以我們到底要買哪一台？', at: 'left:8%;top:30%;max-width:46%', tail: 'dr' }] },
 
-  { img: 'img/comics/l07-p6.webp', pos: 'center bottom', span: 3, alt: '阿哲指著白板上的城堡解說，娟姐和小安在聽',
+  { img: 'img/comics/l07-p6.webp?v=2', pos: 'center bottom', span: 3, alt: '阿哲指著白板上的城堡解說，娟姐和小安在聽',
     says: [{ t: '沒有哪一台能單挑全部啦。我用城堡講給你們聽，聽完就知道每一台在幹嘛。', at: 'left:24%;top:10px;max-width:36%', tail: 'dr' }] }
 ] };
 
 window.COMICS[9] = { panels: [
-  { img: 'img/comics/l09-p1.webp', pos: 'right center', span: 2, alt: '小安皺眉看著螢幕上一串被螢光筆標起來的奇怪符號',
+  { img: 'img/comics/l09-p1.webp?v=2', pos: 'right center', span: 2, alt: '小安皺眉看著螢幕上一串被螢光筆標起來的奇怪符號',
     says: [{ t: '這是什麼？有人打錯字嗎？', at: 'left:24%;top:20%;max-width:30%', tail: 'dr' }] },
 
-  { img: 'img/comics/l09-p2.webp', pos: 'right center', alt: '阿哲站在小安身後，表情凝重地指著螢幕',
-    says: [{ t: '打錯字不會錯得這麼剛好。這是 SQL 隱碼攻擊，有人想不用密碼就登進我們的後台。', at: 'left:8px;top:10px;max-width:56%', tail: 'dr' }] },
+  { img: 'img/comics/l09-p2.webp?v=2', pos: 'right center', alt: '阿哲站在小安身後，表情凝重地指著螢幕',
+    says: [{ t: '打錯字不會錯得這麼剛好。這是 SQL 隱碼攻擊，有人想不用密碼就登進我們的後台。', at: 'left:8px;top:10px;max-width:46%', tail: 'dr' }] },
 
-  { img: 'img/comics/l09-p3.webp', pos: 'right center', alt: '小安轉過身，不敢相信地指著螢幕',
+  { img: 'img/comics/l09-p3.webp?v=2', pos: 'right center', alt: '小安轉過身，不敢相信地指著螢幕',
     says: [{ t: '打一串符號就能登入？', at: 'left:8px;top:14px;max-width:50%', tail: 'dr' }] },
 
-  { img: 'img/comics/l09-p4.webp', pos: 'right center', alt: '阿哲抱胸苦笑',
+  { img: 'img/comics/l09-p4.webp?v=2', pos: 'right center', alt: '阿哲抱胸苦笑',
     says: [{ t: '網站寫得不好的話，可以。', at: 'left:8px;top:16px;max-width:50%', tail: 'dr' }] },
 
-  { img: 'img/comics/l09-p5.webp', pos: 'right center', alt: '阿哲摸著下巴想了一下，頭上一個小燈泡',
+  { img: 'img/comics/l09-p5.webp?v=2', pos: 'right center', alt: '阿哲摸著下巴想了一下，頭上一個小燈泡',
     cap: '阿哲想了一下，換個說法。' },
 
   { img: 'img/comics/l09-p6.webp', pos: 'center bottom', span: 2, alt: '想像中的銀行：機器人櫃員乖乖打開金庫，客人在櫃台前偷笑',
@@ -427,7 +427,7 @@ window.COMICS[203] = { panels: [
   { img: 'img/comics/l203-p2.webp', pos: 'right bottom', alt: '小魚一臉委屈，把手機上的信轉過來給大家看',
     says: [{ t: '我只是點了信裡的連結啊。信上寫『電子發票系統升級，請於今日完成更新』，看起來很正式。', at: 'left:8px;top:8px;max-width:62%', tail: 'dr' }] },
 
-  { img: 'img/comics/l203-p3.webp', pos: 'right bottom', alt: '小柔雙手抓著識別證掛繩，緊張地發問',
+  { img: 'img/comics/l203-p3.webp?v=2', pos: 'right bottom', alt: '小柔雙手抓著識別證掛繩，緊張地發問',
     says: [{ t: '是病毒嗎？', at: 'left:12%;top:16%;max-width:50%', tail: 'dr' }] },
 
   { img: 'img/comics/l203-p4.webp', pos: 'center top', alt: '阿哲豎起食指解說，想像泡泡裡有三個 Q 版壞人：背麻袋的小偷、戴假笑面具的騙子、拿木棍的強盜',
@@ -444,7 +444,7 @@ window.COMICS[204] = { panels: [
   { img: 'img/comics/l204-p1.webp', pos: 'center bottom', span: 2, alt: '小安和小柔坐在大螢幕前，螢幕上的紅框告警顯示文件、終端機、雲朵三個圖示用箭頭串起來',
     cap: '告警寫得很短：「業務部筆電 SALES-NB02：WINWORD.EXE 啟動 powershell.exe，連線 docs-share.example 下載檔案。等級 High。」', capAt: 'max-width:52%' },
 
-  { img: 'img/comics/l204-p2.webp', pos: 'right bottom', alt: '小柔一手拿起電話話筒、一手準備撥號，冒著冷汗轉頭徵詢',
+  { img: 'img/comics/l204-p2.webp?v=2', pos: 'right bottom', alt: '小柔一手拿起電話話筒、一手準備撥號，冒著冷汗轉頭徵詢',
     says: [{ t: '娟姐的筆電耶……要不要直接打電話叫她關機？', at: 'left:8px;top:8px;max-width:54%', tail: 'dr' }] },
 
   { img: 'img/comics/l204-p3.webp', pos: 'right bottom', alt: '小安托著下巴回想，灰色的回憶泡泡裡，阿哲按住正要拔網路線的小安',
@@ -684,7 +684,7 @@ window.COMICS[502] = { panels: [
   { img: 'img/comics/l502-p2.webp', pos: 'center bottom', alt: '小安拿著手機講電話，一手抓著後腦，尷尬地苦笑',
     cap: '打電話過去，阿凱很不好意思：「我只是想查一下以前做的報價單……我以為帳號早就關了。」', capAt: 'max-width:94%' },
 
-  { img: 'img/comics/l502-p3.webp?v=3', pos: 'center bottom', alt: '清單上用紅筆圈了三個地方，旁邊畫著好幾隻手搶同一把鑰匙、一個薪資袋、一枚金幣和核准印章，林小姐拿著紅筆',
+  { img: 'img/comics/l502-p3.webp?v=4', pos: 'center bottom', alt: '清單上用紅筆圈了三個地方，旁邊畫著好幾隻手搶同一把鑰匙、一個薪資袋、一枚金幣和核准印章，林小姐拿著紅筆',
     cap: '林小姐沒有生氣，只是又圈了三個地方：門市後台大家共用一個 admin 帳號；工讀生的帳號看得到全公司的薪資表；會計美玲一個人就能新增廠商、也能核准付款。', capAt: 'max-width:100%' },
 
   { img: 'img/comics/l502-p4.webp', pos: 'center bottom', alt: '娟姐雙手攤開，困惑地苦笑',
@@ -707,10 +707,10 @@ window.COMICS[503] = { panels: [
   { img: 'img/comics/l503-p3.webp?v=2', pos: 'center bottom', alt: '娟姐臉色發白，雙手撐在會議桌上，身體前傾激動地問',
     says: [{ t: '雲端不是很安全嗎？我們付錢給雲端公司，不是應該他們負責？', at: 'left:6px;top:6px;max-width:92%', tail: 'dr' }] },
 
-  { img: 'img/comics/l503-p4.webp?v=2', pos: 'center bottom', alt: '林小姐的背影，拿白板筆指著白板上的雲朵，雲朵下半部是機房大樓和伺服器，上半部是資料夾和鑰匙',
+  { img: 'img/comics/l503-p4.webp?v=3', pos: 'center bottom', alt: '林小姐的背影，拿白板筆指著白板上的雲朵，雲朵下半部是機房大樓和伺服器，上半部是資料夾和鑰匙',
     cap: '林小姐：「雲端公司負責機房、硬體、他們的系統。可是資料夾要不要公開、誰拿得到鑰匙，是你們自己設定的。」', capAt: 'max-width:100%' },
 
-  { img: 'img/comics/l503-p5.webp?v=2', pos: 'center bottom', alt: '阿哲表情驚愕地往後仰，筆電螢幕上的程式碼中間有一把發光的金色鑰匙',
+  { img: 'img/comics/l503-p5.webp?v=3', pos: 'center bottom', alt: '阿哲表情驚愕地往後仰，筆電螢幕上的程式碼中間有一把發光的金色鑰匙',
     cap: '阿哲在另一個視窗查到更糟的事：行銷公司的工程師，把能管理這個雲端帳號的存取金鑰，寫在程式碼裡，放上了公開的程式碼網站。', capAt: 'max-width:100%' },
 
   { img: 'img/comics/l503-p6.webp', pos: 'center bottom', span: 3, alt: '小柔抱著筆電垂頭喪氣，娟姐、小安、阿哲圍在會議桌旁看著筆電一臉凝重，前景是林小姐的背影',
