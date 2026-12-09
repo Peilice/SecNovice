@@ -635,22 +635,22 @@ window.COMICS[403] = { panels: [
 ] };
 
 window.COMICS[404] = { panels: [
-  { img: 'img/comics/l404-p1.webp', pos: 'center bottom', span: 2, alt: '深夜，穿著居家 T 恤的阿哲在客廳窗邊接電話，睜大眼睛，窗外颱風暴雨、樹被吹彎',
+  { img: 'img/comics/l404-p1.webp?v=2', pos: 'center bottom', span: 2, alt: '深夜，穿著居家 T 恤的阿哲在客廳窗邊接電話，睜大眼睛，窗外颱風暴雨、樹被吹彎',
     cap: '晚上十一點，阿哲接到大樓管理員的電話：「你們機房的天花板在滴水！」', capAt: 'left:auto;right:0;max-width:42%;border-right:0;border-left:3px solid var(--ink)' },
 
-  { img: 'img/comics/l404-p2.webp', pos: 'center bottom', alt: '機房天花板一大片水漬，水滴落在機櫃頂上，頭髮淋濕的小安和阿哲從門口衝進來',
+  { img: 'img/comics/l404-p2.webp?v=2', pos: 'center bottom', alt: '機房天花板一大片水漬，水滴落在機櫃頂上，頭髮淋濕的小安和阿哲從門口衝進來',
     cap: '小安和阿哲趕到的時候，web01 上方的天花板已經濕了一大片，水正一滴一滴落在機櫃頂上。', capAt: 'top:auto;bottom:0;max-width:92%;border-bottom:0;border-top:3px solid var(--ink)' },
 
-  { img: 'img/comics/l404-p3.webp', pos: 'center bottom', alt: '頭髮濕透的小安一臉驚慌，伸手要把主機從機櫃裡拉出來',
+  { img: 'img/comics/l404-p3.webp?v=2', pos: 'center bottom', alt: '頭髮濕透的小安一臉驚慌，伸手要把主機從機櫃裡拉出來',
     says: [{ t: '快關機！把主機搬走！', at: 'left:auto;right:8px;top:8px;max-width:52%', tail: 'dl' }] },
 
-  { img: 'img/comics/l404-p4.webp', pos: 'center bottom', alt: '阿哲表情冷靜，一手伸出做出等一下的手勢，另一手拿著藍色資料夾',
+  { img: 'img/comics/l404-p4.webp?v=2', pos: 'center top', alt: '阿哲表情冷靜，一手伸出做出等一下的手勢，另一手拿著藍色資料夾',
     says: [{ t: '先關機、切電，人不要碰到水。然後打開營運持續計畫，翻到第三頁。', at: 'left:6px;top:6px;max-width:92%', tail: 'dr' }] },
 
-  { img: 'img/comics/l404-p5.webp', pos: 'center bottom', alt: '打開的藍色資料夾內頁畫著時鐘、硬碟、雲朵三個圖示，阿哲的手指著時鐘',
+  { img: 'img/comics/l404-p5.webp?v=2', pos: 'center bottom', alt: '打開的藍色資料夾內頁畫著時鐘、硬碟、雲朵三個圖示，阿哲的手指著時鐘',
     cap: '第三頁寫著：官網最多可以停 4 小時、訂單資料最多只能遺失 1 小時。備份在雲端和阿哲家裡的離線硬碟各有一份。', capAt: 'max-width:94%' },
 
-  { img: 'img/comics/l404-p6.webp', pos: 'center bottom', span: 3, alt: '清晨的機房，機櫃蓋著塑膠布、地上水桶接水，小安和阿哲靠牆坐在地上鬆一口氣，筆電畫面是雲朵和綠色打勾',
+  { img: 'img/comics/l404-p6.webp?v=2', pos: 'center bottom', span: 3, alt: '清晨的機房，機櫃蓋著塑膠布、地上水桶接水，小安和阿哲靠牆坐在地上鬆一口氣，筆電畫面是雲朵和綠色打勾',
     cap: '凌晨兩點，備援主機在雲端開起來了。客人完全不知道，總部的機房正泡在水裡。', capAt: 'left:auto;right:0;max-width:38%;border-right:0;border-left:3px solid var(--ink)' }
 ] };
 
