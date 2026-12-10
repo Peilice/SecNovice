@@ -155,7 +155,7 @@ window.LESSONS.push(
     defense: [
       { t: '用不到的櫃台，直接關掉', d: '少一扇門，就少一個被敲的地方。' },
       { t: '管理用的門只給自己人', d: '22、3389 這種門，防火牆設成只有公司的 IP 能連。' },
-      { t: '老櫃台換新的', d: 'Telnet 換成 SSH，FTP 換成 SFTP。' }
+      { t: '老櫃台換新的', d: 'Telnet 換成 SSH，FTP 換成 SFTP（借 SSH 的加密通道傳檔案，一樣走 22 號櫃台）。' }
     ]
   },
   takeaways: [

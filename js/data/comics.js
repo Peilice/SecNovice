@@ -77,16 +77,16 @@ window.COMICS[2] = { panels: [
 
   { img: 'img/comics/l02-p5.webp', pos: 'center bottom', alt: '想像中的區公所：一號、三號、五號櫃台，門口警衛在問民眾',
     cap: '區公所只有一個地址，可是戶政在一號櫃台、兵役在三號、社福在五號。只說「我要去區公所」，警衛一定會再問一句：',
-    says: [{ t: '辦什麼？', at: 'left:30%;bottom:34%', tail: 'dl' }] },
+    says: [{ t: '辦什麼？', at: 'left:5%;bottom:47%', tail: 'down' }] },
 
-  { img: 'img/comics/l02-p6.webp?v=2', pos: 'center bottom', span: 2, alt: '阿哲指著螢幕解說，小安恍然大悟',
+  { img: 'img/comics/l02-p7.webp?v=2', pos: 'right center', alt: '阿哲推了一下眼鏡，認真解說',
+    says: [{ t: '伺服器也是這樣。IP 是區公所的地址，這些數字就是櫃台號碼，叫做 Port。', at: 'left:8px;top:10px;max-width:58%', tail: 'dr' }] },
+
+  { img: 'img/comics/l02-p6.webp?v=2', pos: 'center bottom', span: 2, alt: '小安恍然大悟地發問，阿哲指著螢幕回答',
     says: [
-      { t: '伺服器也是這樣。IP 是區公所的地址，這些數字就是櫃台號碼，叫做 Port。', at: 'left:37%;top:10px;max-width:29%', tail: 'dr' },
-      { t: '所以我們開了八個櫃台？', at: 'left:6%;top:10px;max-width:30%', tail: 'dl' }
-    ] },
-
-  { img: 'img/comics/l02-p7.webp?v=2', pos: 'right center', alt: '阿哲推了一下眼鏡，表情嚴肅',
-    says: [{ t: '對。而且有好幾個，是上一家廠商開了之後，就再也沒人管過。', at: 'left:8px;top:10px;max-width:58%', tail: 'dr' }] }
+      { t: '所以我們開了八個櫃台？', at: 'left:3%;top:10px;max-width:25%', tail: 'dl' },
+      { t: '對。而且有好幾個，是上一家廠商開了之後，就再也沒人管過。', at: 'left:31%;top:10px;max-width:39%', tail: 'dr' }
+    ] }
 ] };
 
 window.COMICS[3] = { panels: [
