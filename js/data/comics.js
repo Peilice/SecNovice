@@ -113,10 +113,10 @@ window.COMICS[3] = { panels: [
 ] };
 
 window.COMICS[4] = { panels: [
-  { img: 'img/comics/l04-p1.webp?v=2', pos: 'right center', span: 2, alt: '小安看著筆電上的烘焙訂購網站，右上角顯示已登入',
+  { img: 'img/comics/l04-p1.webp?v=3', pos: 'right center', span: 2, alt: '從小安的肩膀後面看過去，他開心地打著筆電，螢幕上是烘焙訂購網站，右上角顯示已登入',
     cap: '小安打開山貓烘焙的線上訂購網站，輸入測試帳號。登入成功，右上角出現「哈囉，測試員」。' },
 
-  { img: 'img/comics/l04-p2.webp', pos: 'center bottom', alt: '手指按下鍵盤上的 F5',
+  { img: 'img/comics/l04-p2.webp?v=2', pos: 'center bottom', alt: '筆電鍵盤特寫，小安的手指按下最上排的 F5',
     cap: '按下 F5。右上角變回「登入」兩個字。',
     sfx: [{ t: '喀', at: 'left:24%;top:46%;font-size:30px;transform:rotate(-10deg)' }] },
 
@@ -129,7 +129,7 @@ window.COMICS[4] = { panels: [
   { img: 'img/comics/l04-p5.webp?v=2', pos: 'right center', alt: '小安往後縮，頭上冒出好幾個問號',
     says: [{ t: '蛤？', at: 'left:12%;top:18%', tail: 'dr' }] },
 
-  { img: 'img/comics/l04-p6.webp?v=2', pos: 'center bottom', span: 3, alt: '想像中的遊樂園：工作人員在小安手背蓋章，小安在旋轉木馬前亮出手背',
+  { img: 'img/comics/l04-p6.webp?v=3', pos: 'center bottom', span: 3, alt: '想像中的遊樂園：工作人員在小安的右手手背蓋章，小安在旋轉木馬前舉起同一隻右手，亮出手背上的章',
     cap: '阿哲：「你去過遊樂園吧？買票進場的時候，工作人員會在你手背上蓋一個章。之後每玩一個設施，亮一下手背就好，不用每次重新買票。網站也要幫你蓋一個章，不然你每點一下，它都會重新問你是誰。」' }
 ] };
 
