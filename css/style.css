@@ -160,6 +160,12 @@ html:has(.wu[open]) { overflow: hidden; }
 .hook.done .mail, .hook.done .hook-ask, .hook.done .hook-foot { display: none; }
 .hook-result .big { font-family: var(--round); font-size: var(--fs-xl); line-height: 1.1; }
 .hook-result p { color: var(--soft); margin-bottom: 8px; }
+/* 熱身過關畫面：沒找到的破綻（看答案時列全部），信已經收起來了，所以寫出原文和原因 */
+.wu-miss { text-align: left; margin-bottom: 6px; }
+.hook-result .wu-miss-h { font-family: var(--round); font-size: var(--fs-label); color: var(--ink); margin: 0 0 8px; }
+.wu-miss ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.wu-miss li { background: var(--cream); border-radius: var(--r-sm); padding: 10px 12px; font-size: var(--fs-label); line-height: 1.6; color: var(--ink); }
+.wu-miss li b { display: block; font-weight: 700; margin-bottom: 2px; }
 
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 72px; align-items: start; }
 .about h2, .h2 { font-family: var(--round); font-size: var(--fs-display); }

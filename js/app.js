@@ -260,6 +260,7 @@
             <div class="hook-result">
               <div class="big" id="r-big">過關！</div>
               <p id="r-txt">你找出了這封信的破綻。這種手法叫做「社交工程」，${hookRef}會講完整的招數，還有收到時第一步該做什麼。</p>
+              <div class="wu-miss" id="wu-miss" hidden></div>
               <a class="btn primary block" href="#/lesson/${encodeURIComponent(started ? nid : firstId)}">${started ? `繼續上第 ${nl.no} 關` : '從第 1 關開始上課'}</a>
               <p class="hook-alt">${hookL ? `想先看詐騙這一關也可以：<a href="#/lesson/${encodeURIComponent(hookL.id)}">直接看${hookRef}</a>．` : ''}<button type="button" class="link-btn" data-wu-close>回到地圖</button></p>
             </div>
@@ -298,6 +299,13 @@
       account: '這個最關鍵。突然要你匯到新帳戶，是這類詐騙最常見的特徵。',
       secret: '對。正常付款不會叫你瞞著別人。叫你保密，就是不想讓你找人確認。'
     };
+    /* 過關畫面列出沒找到的破綻時用的說明（信會被收起來，所以要把原文和原因寫出來） */
+    const WHY = {
+      domain: '寄件人的網域是 .co，公司真正的網域是 .com.tw。只差一點，就是別人的信箱。',
+      urgent: '標題寫「急」、限今天付款。人一急，就不會停下來查。',
+      account: '突然要你匯到新帳戶，是這類詐騙最常見的特徵。',
+      secret: '正常付款不會叫你瞞著別人。叫你保密，就是不想讓你找人確認。'
+    };
     const scene = $('#scene'), say = $('#say'), talk = $('#talk');
     const bars = $$('#segbar i'), cnt = $('#hook-cnt');
     let n = 0, t0 = 0, over = false;
@@ -308,10 +316,19 @@
       if (over) return;
       over = true;
       const found = n;
-      $$('.t[data-k]:not(.hit)', hook).forEach(hit);
-      cnt.textContent = gave ? '四個破綻都標出來了' : found >= 4 ? '四個全部找到' : `你找到 ${found} 個，剩下的幫你標出來了`;
+      const missed = $$('.t[data-k]:not(.hit)', hook);
+      missed.forEach(hit);
+      cnt.textContent = gave ? '四個破綻都列在下面' : found >= 4 ? '四個全部找到' : `你找到 ${found} 個，${missed.length > 1 ? '其他的' : `第 ${found + 1} 個`}列在下面`;
+      /* 信會被收起來換成過關畫面，所以把沒找到的破綻（看答案時是全部）列在過關畫面上 */
+      const list = gave ? $$('.t[data-k]', hook) : missed, box = $('#wu-miss');
+      if (list.length) {
+        box.innerHTML = `<p class="wu-miss-h">${gave ? '這封信的四個破綻' : missed.length > 1 ? `你漏掉的 ${missed.length} 個破綻` : '你漏掉的那一個破綻'}</p>
+          <ul>${list.map((el) => `<li><b>「${esc(el.textContent.trim())}」</b>${esc(WHY[el.dataset.k] || '')}</li>`).join('')}</ul>`;
+        box.hidden = false;
+      }
       if (gave) {
         $('#r-big').textContent = '答案在這裡';
+        $('#r-txt').textContent = `這種手法叫做「社交工程」，${lessonLabel(HOOK_LESSON) || '後面的關卡'}會講完整的招數，還有收到時第一步該做什麼。`;
         speak('沒關係，第一次看很正常。記住這四個地方，下次就不會上當。', 'zhe-calm');
       } else {
         scene.classList.add('happy');
