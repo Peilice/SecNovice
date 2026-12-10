@@ -717,7 +717,18 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
 .nt-goals { list-style: none; padding: 0; display: grid; gap: 10px; counter-reset: g; }
 .nt-goals li { counter-increment: g; display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: var(--fs-label); line-height: 1.6; }
 .nt-goals li::before { content: counter(g); width: 26px; height: 26px; border-radius: 50%; background: var(--ground); display: grid; place-items: center; font-family: var(--round); font-size: var(--fs-sm); color: var(--soft); }
+/* 學習目標：上課時教完一件勾一件（li.ok，app.js 依 lesson.goalAt）；整關上完全部打勾 */
+.nt-goals li.ok::before,
 .lesson:has(#flow:not([data-st="new"])) .nt-goals li::before { content: "✓"; background: var(--ok); color: var(--on-fill); }
+.nt-goals li.just::before { animation: goal-pop .5s ease-out; }
+.nt-goals li.just > span { animation: goal-glow 1.2s ease-out; }
+@keyframes goal-pop { 0% { transform: scale(.4); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes goal-glow { 0% { background: var(--mint); } 100% { background: transparent; } }
+.nt-goals li > span { border-radius: var(--r-tag); }
+/* 螢幕閱讀器的「（已學會）」只在打勾時念 */
+.nt-goals .ok-sr { display: none; }
+.nt-goals li.ok .ok-sr,
+.lesson:has(#flow:not([data-st="new"])) .nt-goals .ok-sr { display: inline; }
 .nt-terms { display: grid; gap: 2px; }
 .nt-terms details { border-radius: var(--r-chip); }
 .nt-terms details[open] { background: var(--ground); }

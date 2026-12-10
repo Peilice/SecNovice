@@ -8,6 +8,7 @@ window.LESSONS.push(
   title: '資安的三大黃金準則',
   focus: 'CIA 三要素：機密性、完整性、可用性',
   goals: ['資安到底在保護什麼：C、I、A 三件事', '遇到一件事，判斷它傷到的是 C、I 還是 A', '為什麼資安不是鎖越多越好'],
+  goalAt: [1, 3, 4], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '情境配對題',
   teaser: '老闆問：「資安預算花下去，到底在保護什麼？」',
   story: {
@@ -106,6 +107,7 @@ window.LESSONS.push(
   title: '密碼不是存明文！加密與雜湊怎麼分？',
   focus: '對稱加密、非對稱加密、Hash 與加鹽 Salt',
   goals: ['加密和雜湊差在哪，為什麼密碼要用雜湊存', '對稱加密和非對稱加密差在哪', '密碼保存的四個等級：為什麼要加鹽、要故意算很慢'],
+  goalAt: [3, 5, 7], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '術語配對＋選擇題',
   teaser: '會員資料庫裡，三萬多人的密碼全是明碼。',
   story: {
@@ -212,6 +214,7 @@ window.LESSONS.push(
   title: '防線怎麼設？認識企業基本防禦設備',
   focus: '防火牆 Firewall、WAF、VPN、IDS/IPS 差異',
   goals: ['公司常見的五種防禦設備，各自負責什麼', 'IDS 和 IPS 只差一個字母，差在哪', '為什麼沒有一台設備能擋下所有攻擊'],
+  goalAt: [3, 4, 6], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '情境選擇題',
   teaser: '業務說：「買這台，什麼攻擊都擋得住！」真的嗎？',
   story: {
@@ -310,6 +313,7 @@ window.LESSONS.push(
   title: '最弱的環節往往是人：社交工程入門',
   focus: '釣魚郵件 Phishing、偽造網域辨識技巧',
   goals: ['社交工程騙的是人，不是電腦', '釣魚信最常用的四招', '從網址認出網站真正的主人'],
+  goalAt: [1, 2, 5], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '文本找碴題',
   teaser: '老闆寄信要會計緊急匯款 80 萬。可是，老闆真的有寄嗎？',
   story: {

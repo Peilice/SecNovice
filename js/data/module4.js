@@ -16,6 +16,7 @@ window.LESSONS.push(
   title: '黑畫面不可怕：指令基本功',
   focus: 'SSH、pwd ls cd cat、路徑、管線與 grep',
   goals: ['連上一台 Linux 主機後，怎麼知道自己在哪裡、旁邊有什麼', '用 `pwd` `ls` `cd` `cat` 四個指令走路和讀檔', '用 `grep` 從一大堆紀錄裡找出關鍵字'],
+  goalAt: [2, 4, 6], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '指令題＋選擇題',
   teaser: '半夜兩點，官網主機的 CPU 衝到 100%。阿哲把一個只有游標在閃的視窗推給小安。',
   story: {
@@ -112,6 +113,7 @@ window.LESSONS.push(
   title: '誰進來過？帳號與登入紀錄',
   focus: '/etc/passwd 與 /etc/shadow、UID 0、sudo、last、auth.log',
   goals: ['Linux 的帳號名冊放在哪，怎麼看出誰是 root', '密碼存在哪裡，誰讀得到', '怎麼查誰登入過、誰拿得到管理員權限'],
+  goalAt: [2, 3, 5], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '找碴題＋指令題＋選擇題',
   teaser: '`/etc/passwd` 最後一行，多了一個沒人認得的帳號 backup2。',
   story: {
@@ -226,6 +228,7 @@ window.LESSONS.push(
   title: '它在偷跑什麼？行程與網路連線',
   focus: 'ps、top、ss、挖礦程式的特徵、kill 之前先保全證據',
   goals: ['怎麼看主機上有哪些程式在跑、誰在吃資源、誰在連外面', '怎麼認出冒牌的程式，例如偷偷挖礦的程式', '為什麼停掉它之前，要先保全證據'],
+  goalAt: [2, 3, 5], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '指令題＋找碴題＋選擇題',
   teaser: '一個叫 kworkerd 的東西吃掉了 98% 的 CPU。名字看起來很像系統自己的。',
   story: {
@@ -338,6 +341,7 @@ window.LESSONS.push(
   title: '砍了又回來：排程與持久化',
   focus: 'crontab、systemd 服務、authorized_keys、處理順序',
   goals: ['駭客怎麼讓惡意程式「砍了又回來」，這叫持久化', '要去哪裡找：排程、系統服務、SSH 金鑰', '清除時的正確順序'],
+  goalAt: [1, 3, 5], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '指令題＋流程排序題＋選擇題',
   teaser: '行程砍掉了，隔天早上又出現。這次要把它所有的後路一次找出來。',
   story: {

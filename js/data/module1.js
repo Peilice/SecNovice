@@ -11,6 +11,7 @@ window.LESSONS.push(
   title: '網址輸入後發生了什麼事？',
   focus: 'IP、DNS、HTTP/HTTPS 流程',
   goals: ['按下 Enter 後，電腦怎麼找到網站（DNS 和 IP）', '上網的四個步驟：問地址、敲門、約暗號、講正事', 'http 和 https 差在哪，小鎖頭到底保證了什麼'],
+  goalAt: [2, 4, 7], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '流程排序＋選擇題',
   teaser: '上班第一天，老闆指著官網問：「為什麼瀏覽器說我們不安全？」',
   story: {
@@ -106,6 +107,7 @@ window.LESSONS.push(
   title: '認識網路的門牌與窗口',
   focus: 'TCP/UDP、常見 Port 號 80/443/22',
   goals: ['一台主機上的「Port」是什麼', 'TCP 和 UDP 兩種送法差在哪', '最常見的幾個 Port，以及為什麼用不到的要關掉'],
+  goalAt: [1, 3, 7], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '術語配對題',
   teaser: '主機開了八扇門，哪幾扇是給駭客走的？',
   story: {
@@ -190,6 +192,7 @@ window.LESSONS.push(
   title: '為什麼資安工程師都在用 Linux？',
   focus: '檔案權限 rwx、root 與一般使用者',
   goals: ['為什麼網站主機大多用 Linux', 'Linux 怎麼規定「誰可以對哪個檔案做什麼」，這叫權限', '看懂 `777` 為什麼危險，又該改成多少'],
+  goalAt: [0, 6, 9], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '情境選擇題',
   teaser: '第一次看到黑底白字的畫面，就發現一個誰都能改的資料夾。',
   story: {
@@ -296,6 +299,7 @@ window.LESSONS.push(
   title: '網站怎麼記得「你是你」？',
   focus: 'Cookie、Session、Token/JWT 基本差異',
   goals: ['為什麼網站天生記不住你登入過', 'Cookie、Session、Token 各是什麼，差在哪', '登入狀態被偷走會怎樣，要怎麼防'],
+  goalAt: [1, 6, 8], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '情境選擇題',
   teaser: '客人說：「我明明登入了，怎麼一重新整理就被踢出去？」',
   story: {

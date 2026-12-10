@@ -112,6 +112,8 @@
       ['title', 'teaser', 'story', 'core', 'versus', 'takeaways', 'cliff', 'terms', 'quiz'].forEach((f) => { if (l[f] == null) warn(`關卡 ${k} 少了 ${f}`); });
       (l.terms || []).forEach((t) => { if (!G[t]) warn(`關卡 ${k} 的術語「${t}」不在 glossary.js 裡`); });
       (l.quiz || []).forEach((q, i) => { if (!QUIZ[q.type] && !LZ.kinds[q.type]) warn(`關卡 ${k} 第 ${i + 1} 題的題型「${q.type}」沒有對應的程式`); });
+      if (l.goalAt && (!l.goals || l.goalAt.length !== l.goals.length)) warn(`關卡 ${k} 的 goalAt 有 ${l.goalAt.length} 個，goals 有 ${(l.goals || []).length} 個，要一樣多`);
+      (l.goalAt || []).forEach((n, g) => { if (!(Number.isInteger(n) && n >= 0 && n < (STEPS[l.id] || []).length)) warn(`關卡 ${k} 的 goalAt 第 ${g + 1} 個（${n}）不在上課步驟的範圍內（共 ${(STEPS[l.id] || []).length} 步，從 0 數）`); });
       (STEPS[l.id] || []).forEach((s, i) => { if (!STEP_KINDS[s.kind] && !LZ.kinds[s.kind]) warn(`關卡 ${k} 第 ${i + 1} 個上課步驟的 kind「${s.kind}」沒有對應的程式`); });
     });
     [['COMICS', window.COMICS || {}], ['STEPS', STEPS]].forEach(([name, obj]) => Object.keys(obj).forEach((id) => {
@@ -127,6 +129,13 @@
     load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.read && d.quiz) this.data = d; } catch (e) { /* 忽略損毀資料 */ } },
     save() { try { localStorage.setItem(KEY, JSON.stringify(this.data)); } catch (e) { /* 無痕模式等情況 */ } },
     markRead(id) { if (!this.data.read[id]) { this.data.read[id] = true; this.save(); updateXP(); return true; } return false; },
+    /* 學習目標打勾（lesson.goalAt）：goals[關卡 id] = [第幾件已學會…]；舊的紀錄沒有這一欄也沒關係 */
+    goalsOf(id) { return (this.data.goals && this.data.goals[id]) || []; },
+    markGoal(id, k) {
+      const g = this.data.goals = this.data.goals || {}, a = g[id] = g[id] || [];
+      if (a.includes(k)) return false;
+      a.push(k); this.save(); return true;
+    },
     saveQuiz(id, correct, total) {
       const prev = this.data.quiz[id];
       const best = Math.max(prev ? prev.best : 0, correct);
@@ -519,7 +528,7 @@
     /* ≥1200px 右欄「本關筆記」已經列出學習目標，第一步改成一句開場，不逐字重複 */
     const sideGoals = window.matchMedia('(min-width: 1200px)').matches;
     const goalStep = !l.goals ? [] : sideGoals
-      ? [{ kind: 'info', coach: 'zhe-calm', say: `這一關要學會 ${zhNum(l.goals.length)} 件事，寫在右邊的「這一關要學會」。\n等一下會一件一件教，上完會打勾。` }]
+      ? [{ kind: 'info', coach: 'zhe-calm', say: `這一關要學會 ${zhNum(l.goals.length)} 件事，寫在右邊的「這一關要學會」。\n${l.goalAt && STEPS[l.id] ? '等一下會一件一件教，教完一件就打勾一件。' : '整關上完，這幾件事就會打勾。'}` }]
       : [{ kind: 'info', coach: 'zhe-calm', say: '這一關要學會的事：\n' + l.goals.map((g, k) => `${NUM[k] || (k + 1) + '.'} ${g}`).join('\n') }];
     const steps = goalStep.concat(STEPS[l.id] ? STEPS[l.id].slice() : autoSteps(l), [{ kind: 'versus' }, { kind: 'done' }]);
     root.innerHTML = `
@@ -567,8 +576,16 @@
         <button type="button" class="link-btn again">從頭再上一次</button>`;
     }
 
+    /* 學習目標：進到第 i 步時，goalAt 指的那一步已經上完，就打勾（只在有手寫 STEPS 時才對得上） */
+    const goalOffset = goalStep.length;
+    function tickGoals() {
+      if (!l.goalAt || !STEPS[l.id]) return;
+      l.goalAt.forEach((n, k) => { if (i > n + goalOffset && Store.markGoal(l.id, k)) paintGoal(k); });
+    }
+
     function render(focus) {
       const s = steps[i], K = STEP_KINDS[s.kind];
+      tickGoals();
       phase = 'answer'; ctx.state = {};
       $('#pb', root).style.width = (i / (steps.length - 1) * 100) + '%';
       $('#p-count', root).textContent = `${i + 1} / ${steps.length}`;
@@ -676,7 +693,7 @@
 
       <aside class="notes" aria-label="本關筆記">
         ${l.goals ? `<section class="nt-sec"><h2 class="nt-h">這一關要學會</h2>
-          <ol class="nt-goals">${l.goals.map((g) => `<li><span>${mdi(g)}</span></li>`).join('')}</ol></section>` : ''}
+          <ol class="nt-goals" id="nt-goals">${l.goals.map((g, k) => `<li${Store.goalsOf(l.id).includes(k) ? ' class="ok"' : ''}><span>${mdi(g)}<span class="sr-only ok-sr">（已學會）</span></span></li>`).join('')}</ol></section>` : ''}
         <section class="nt-sec"><h2 class="nt-h">本關術語</h2>
           <div class="nt-terms">${l.terms.filter((k) => G[k]).map((k) => { const g = G[k];
             return `<details><summary><b>${esc(g.term)}</b><span>${esc(g.zh)}</span></summary><p>${esc(g.plain)}</p>${g.analogy ? `<p class="nt-an">${esc(g.analogy)}</p>` : ''}</details>`; }).join('')}</div>
@@ -940,6 +957,12 @@
   }
 
   /* 更新課程頁上的狀態；回傳 true 代表這次是第一次過關 */
+  /* 右欄「這一關要學會」：剛學會的那一件打勾，並短暫亮一下 */
+  function paintGoal(k) {
+    const li = $$('#nt-goals li')[k]; if (!li) return;
+    li.classList.add('ok', 'just'); setTimeout(() => li.classList.remove('just'), 1200);
+  }
+
   function refreshStatus(id) {
     const f = $('#flow'); if (!f) return false;
     const st = Store.status(id), prev = f.dataset.st;
