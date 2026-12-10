@@ -7,12 +7,11 @@
   <meta name="description" content="專為零基礎與 IT 初學者設計的資安學習網站：每一關先看漫畫、再互動上課、最後測驗過關。">
   <meta name="theme-color" content="#F26B3A">
   <link rel="icon" type="image/png" href="img/logo/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Huninn 用非阻塞載入：先用系統字型顯示，字型到了再換上（不擋第一次繪製） -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=145">
+  <!-- Huninn 字型是網站自帶的精簡版（css/fonts/，只含網站用到的字，產生方式見 tools/font/make_font.py）；
+       font-display: swap：先用系統字型顯示，字型到了再換上，不擋第一次繪製 -->
+  <link rel="stylesheet" href="css/style.css?v=146">
+  <!-- 首頁的地圖主視覺要等全部 JS 跑完才會插進畫面，先提早下載（只在首頁） -->
+  <script>if (!location.hash || location.hash === '#/' || location.hash === '#') { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'img/map/world.webp'; l.fetchPriority = 'high'; document.head.appendChild(l); }</script>
 </head>
 <body>
   <a class="skip" href="#app">跳到主要內容</a>
@@ -45,6 +44,6 @@
   <div class="term-pop" id="term-pop" role="dialog" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/boot.js?v=144"></script>
+  <script src="js/boot.js?v=151"></script>
 </body>
 </html>

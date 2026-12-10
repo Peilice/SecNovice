@@ -188,7 +188,7 @@
       const hereI = rows.findIndex((r) => r.here), ft = firstTime(H);
       rows.forEach((r) => { r.pano = true; r.c = r.m.pin; if (ft) r.here = false; });
       map.style.aspectRatio = `${PANO.w} / ${PANO.h}`;
-      map.innerHTML = `<img class="mp-bg" src="${PANO.src}" alt="" width="${PANO.w}" height="${PANO.h}" decoding="async">${svg(rows, true)}${seasons(rows)}
+      map.innerHTML = `<img class="mp-bg" src="${PANO.src}" alt="" width="${PANO.w}" height="${PANO.h}" fetchpriority="high">${svg(rows, true)}${seasons(rows)}
         ${rows.map((r) => spot(r, H, ft || (!r.all && !r.touched && !r.here && (hereI < 0 ? r.i > 0 : r.i > hereI)))).join('')}${warmSpot(H)}`;
     } else {
       map.style.aspectRatio = '';

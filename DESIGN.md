@@ -244,7 +244,7 @@ components:
 **Body Font:** 系統黑體（system-ui、Segoe UI、Noto Sans TC、PingFang TC、微軟正黑體）
 **Label/Mono Font:** ui-monospace、Cascadia Mono、Consolas（只用在指令、網址、網域、紀錄檔）
 
-**Character:** Huninn 圓潤帶手寫感，負責「說話」的地方：標題、按鈕、數字、題目。系統黑體負責長段閱讀，讓中文在各平台都清楚。Huninn 只有一種字重，從 Google Fonts 載入。
+**Character:** Huninn 圓潤帶手寫感，負責「說話」的地方：標題、按鈕、數字、題目。系統黑體負責長段閱讀，讓中文在各平台都清楚。Huninn 只有一種字重，用網站自帶的精簡版（`css/fonts/huninn-sub.woff2`，只含網站用到的字，`font-display: swap`）。新字沒收進字型時會用 Noto Sans TC／系統字型顯示。
 
 ### Hierarchy
 字級只用 11 階（`:root` 的 `--fs-*`，v145 由 26 種收成）：xs 12／sm 13.5／label 15／body 16.5／lead 18／h4 20／title 22／headline 26／display 30／xl 40／score 56。手機內文另用 `--fs-body-m` 16px。新寫的 CSS 一律用變數，不要再寫新的 px 字級；相對字級（em、clamp）只留給行內程式碼和頁首大標。

@@ -1,6 +1,14 @@
 /* 資安新手村：插畫角色 × 互動學習
    故事用漫畫（粗墨線、扁平色塊），上課用 app 手感（厚底邊按鈕、即時回饋）。 */
 
+/* Huninn：網站自帶的精簡版，只含網站用到的字（tools/font/make_font.py 產生；新增文字後要重跑）。
+   沒收進去的字會用 --round 後面的備用字型。授權：SIL OFL 1.1（css/fonts/OFL.txt） */
+@font-face {
+  font-family: "Huninn";
+  src: url("fonts/huninn-sub.woff2?v=1") format("woff2");
+  font-display: swap;
+}
+
 :root {
   --ink: #22223B;
   --soft: #5B5B76;
@@ -987,6 +995,9 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
 }
 /* 全景模式（PANO 有設定時）：底圖＋地標標籤＋霧 */
 .mp-map.pano { background: var(--sea); }
+/* 用到才載入的頁面還在下載時的佔位（app.js waitFor） */
+.page-loading { min-height: 50vh; padding-top: 48px; }
+
 .mp-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .mp-spot { position: absolute; z-index: 3; transform: translate(-50%, -50%); width: 11%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--ink); }
 .mp-hit { position: absolute; inset: 0; border-radius: 50%; border: 3px dashed transparent; transition: border-color .2s, background .2s; }

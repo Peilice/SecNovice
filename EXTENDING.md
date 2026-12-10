@@ -7,7 +7,7 @@
 
 | 檔案 | 放什麼 |
 | :--- | :--- |
-| `js/boot.js` | 載入清單和版本號。**新增任何 JS 檔都要加在這裡**；改完 JS 把 `VERSION` 加 1 |
+| `js/boot.js` | 載入清單和版本號。**新增任何 JS 檔都要加在這裡**（一開始就載入的放 `FILES`，用到才載入的放 `LAZY`，見下方「載入方式」）；改完 JS 把 `VERSION` 加 1，`index.html` 裡 `boot.js?v=` 也要一起改 |
 | `js/data/site.js` | 登場人物 `CAST`、等級 `LEVELS`、XP 規則 |
 | `js/data/modules.js` | 路線（模組）清單、路線封面 |
 | `js/data/moduleN.js` | 各路線的關卡 |
@@ -18,7 +18,8 @@
 | `js/data/exam-ipas.js` | 模擬考的 iPAS 風格練習題（`EXAM_BANK`、分科 `EXAM_SETS`），全部自己寫，不抄官方試題 |
 | `js/data/labs.js` | 靶場導引的平台清單（`LABS`）；`after` 寫上完哪幾關，該關的上課總結畫面就會自動列出 |
 | `js/data/packets.js` | 封包檢視器的封包資料（`CAPTURES`），用 `PKT.tcp / udp / dnsQ / dnsA / arp` 產生 |
-| `js/ext/*.js` | 新題型、新上課步驟、新內容區塊、新頁面（要載入在 `app.js` 之前） |
+| `js/ext/*.js` | 新題型、新上課步驟、新內容區塊、新頁面 |
+| `css/fonts/huninn-sub.woff2` | 網站自帶的精簡版 Huninn 字型（只含網站用到的字）。**新增或修改文字後**在外層專案跑 `python tools/font/make_font.py` 重新產生（`--check` 只檢查有沒有缺字）；沒跑的話新字會用備用字型顯示 |
 
 ## 三條規則
 
@@ -47,9 +48,25 @@
 - `terms` 裡的術語要先在 `glossary.js` 建好。
 - 寫錯時打開瀏覽器 DevTools 的主控台，會看到「SecNovice 內容檢查」列出的問題：id 重複、少欄位、術語不存在、題型或步驟種類沒有對應的程式等等。
 
+## 載入方式（2026-12-10 起）
+
+為了讓首頁快一點，`boot.js` 把檔案分成兩種：
+
+- **`FILES`：一開始就載入**，依順序執行。首頁、辭典、進度計算會用到的都在這裡：各路線的關卡資料、辭典、互動步驟、iPAS 題庫（首頁地圖要算題數）、地圖、`app.js`。
+- **`LAZY`：用到才載入**，一組一組列：漫畫分鏡 `comics`、靶場 `labs`、模擬終端機 `term`、案件調查 `case`、封包檢視器 `pkt`、模擬考 `exam`。
+  - 進到某一關之前，`app.js` 會看這一關的題型（`quiz.type`）、上課步驟（`kind`）、內容區塊（`type`），對照 `KINDS` 決定要先載哪幾組；漫畫和靶場每一關都會載。
+  - 進到延後載入的頁面（`PAGES`，例如模擬考）之前，先載它的組；主選單的連結一開始就放好。
+  - 還沒載完時畫面顯示「載入中」；首頁載完約 1.5 秒後會在背景把全部的組先載好，所以通常不會看到。
+
+新增的擴充檔要決定放哪邊：
+
+- 題型／步驟／區塊只有某些關卡用到 → 放進 `LAZY` 的一組，並在 `KINDS` 登記「名稱 → 組名」。沒登記的話，內容檢查會說「沒有對應的程式」。
+- 新頁面 → 放進 `LAZY`，並在 `PAGES` 登記 `{ nav: '選單文字', groups: [...] }`；頁面會出到其他題型的話，那些組也要列進去（模擬考就是這樣）。
+- 首頁一打開就要用到的 → 放進 `FILES`、在 `app.js` 前面。
+
 ## 新增題型、步驟、區塊、頁面
 
-在 `js/ext/` 新增檔案（並加進 `boot.js`，要放在 `app.js` 前面），把東西掛到 `window.SECNOVICE`。
+在 `js/ext/` 新增檔案（並照上一節加進 `boot.js`），把東西掛到 `window.SECNOVICE`。
 每個函式最後一個參數 `H` 是工具箱：`$ $$ esc md mdi plain shuffle shuffleIdx reflow ART G CATS Store lessons modules lessonById lessonLabel modOf toast quiz qLabel`（`quiz` 是題型註冊表，頁面可以拿來出題，模擬考就是這樣做的）。
 
 ```js

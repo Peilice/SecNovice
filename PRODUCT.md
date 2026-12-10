@@ -35,7 +35,8 @@ web
 - 透過網址開啟（本機伺服器或靜態主機）；**不再要求雙擊 index.html 用 file:// 開**（2026-12-08 使用者取消此限制）。
 - 進度存在瀏覽器 localStorage（`secnovice:v1`），不需登入；讀完、答對拿 XP 升等級（9 個等級）。localStorage 可能是使用者的真實進度，測試時不可清除。
 - 不含：影音、AI 問答、真實後端靶機、會員與雲端同步。終端機和封包都是前端模擬。
-- 版本號：`index.html` 的 `?v=N` 與 `js/boot.js` 的 `VERSION` 要一起改。
+- 版本號：`index.html` 的 `?v=N` 與 `js/boot.js` 的 `VERSION` 要一起改（`index.html` 裡有兩個：`style.css?v=` 跟著 CSS、`boot.js?v=` 跟著 `VERSION`）。
+- 載入速度（2026-12-10）：首頁只先載入需要的 JS，其他頁面的程式用到才載入、首頁載完後在背景預先載好（見 EXTENDING.md「載入方式」）；字型是網站自帶的精簡版 Huninn（`tools/font/make_font.py` 產生，新增文字後要重跑）；首頁的地圖圖片提早下載。
 - 正式網址：https://peilice.github.io/SecNovice/ （GitHub Pages，repo https://github.com/Peilice/SecNovice ，main 分支根目錄）。
 - 主要的一份是外層專案資料夾；repo clone 在其中的 `SecNovice/`，只放網站本體與維護文件。流程：改外層 → `python sync_repo.py` 預覽、`--apply` 同步 → 在 `SecNovice/` commit＋push，約 1 分鐘後上線。不要直接改 `SecNovice/` 裡的網站檔案。
 - 學習進度依網址分開存：本機和線上版的進度互不相通。

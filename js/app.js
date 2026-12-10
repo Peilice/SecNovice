@@ -8,7 +8,12 @@
   const G = window.GLOSSARY || {};
   const CATS = window.CATEGORIES || {};
   const ART = window.ART;
-  const COMICS = window.COMICS || {};
+  /* 漫畫分鏡（js/data/comics.js）是用到才載入的（見 boot.js 的 LAZY），所以每次都從 window 讀 */
+  const comicOf = (id) => (window.COMICS || {})[id];
+  /* 用到才載入的題型、頁面（boot.js 的 SN_LAZY／SN_LOAD）；沒有 boot.js 時當成全部都已經載入 */
+  const LZ = window.SN_LAZY || { groups: [], kinds: {}, pages: {} };
+  const lzLoad = window.SN_LOAD || (() => Promise.resolve());
+  const lzLoaded = window.SN_LOADED || (() => true);
   const STEPS = window.STEPS || {};
   const CAST = window.CAST || {};
   const LEVELS = (window.LEVELS || [{ xp: 0, name: '新手村民' }]).slice().sort((a, b) => a.xp - b.xp);
@@ -106,10 +111,10 @@
       if (!modOf(l.module)) warn(`關卡 ${k} 的 module「${l.module}」不在 js/data/modules.js 裡`);
       ['title', 'teaser', 'story', 'core', 'versus', 'takeaways', 'cliff', 'terms', 'quiz'].forEach((f) => { if (l[f] == null) warn(`關卡 ${k} 少了 ${f}`); });
       (l.terms || []).forEach((t) => { if (!G[t]) warn(`關卡 ${k} 的術語「${t}」不在 glossary.js 裡`); });
-      (l.quiz || []).forEach((q, i) => { if (!QUIZ[q.type]) warn(`關卡 ${k} 第 ${i + 1} 題的題型「${q.type}」沒有對應的程式`); });
-      (STEPS[l.id] || []).forEach((s, i) => { if (!STEP_KINDS[s.kind]) warn(`關卡 ${k} 第 ${i + 1} 個上課步驟的 kind「${s.kind}」沒有對應的程式`); });
+      (l.quiz || []).forEach((q, i) => { if (!QUIZ[q.type] && !LZ.kinds[q.type]) warn(`關卡 ${k} 第 ${i + 1} 題的題型「${q.type}」沒有對應的程式`); });
+      (STEPS[l.id] || []).forEach((s, i) => { if (!STEP_KINDS[s.kind] && !LZ.kinds[s.kind]) warn(`關卡 ${k} 第 ${i + 1} 個上課步驟的 kind「${s.kind}」沒有對應的程式`); });
     });
-    [['COMICS', COMICS], ['STEPS', STEPS]].forEach(([name, obj]) => Object.keys(obj).forEach((id) => {
+    [['COMICS', window.COMICS || {}], ['STEPS', STEPS]].forEach(([name, obj]) => Object.keys(obj).forEach((id) => {
       if (!lessonById(id)) warn(`${name}[${id}] 找不到對應的關卡`);
     }));
     Object.entries(G).forEach(([k, g]) => { if (!CATS[g.cat]) warn(`術語「${k}」的分類「${g.cat}」不在 CATEGORIES 裡`); });
@@ -397,7 +402,7 @@
     });
   }
   function renderComic(l) {
-    const c = COMICS[l.id];
+    const c = comicOf(l.id);
     return `<div class="comic ${c ? 'authored' : 'auto'}">${(c ? c.panels.map((p, k) => authoredPanel(k > 1 ? Object.assign({ lazy: true }, p) : p)) : autoPanels(l.story.lines)).join('')}</div>`;
   }
 
@@ -1191,6 +1196,32 @@
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   }
 
+  /* ---------- 用到才載入 ---------- */
+  /* 晚一點才載入的擴充檔會把題型、步驟、內容區塊放進 EXT，這裡併進正在用的清單（同名時擴充的優先，和一開始一樣） */
+  function remerge() { Object.assign(BLOCKS, EXT.blocks); Object.assign(STEP_KINDS, EXT.steps); Object.assign(QUIZ, EXT.quiz); }
+  /* 這一關要先載入哪幾組：漫畫、靶場（總結畫面），再加上關卡內容和上課步驟裡用到的題型 */
+  function lessonGroups(l) {
+    const g = new Set(['comics', 'labs']);
+    const walk = (v) => {
+      if (Array.isArray(v)) { v.forEach(walk); return; }
+      if (!v || typeof v !== 'object') return;
+      ['type', 'kind'].forEach((k) => { if (typeof v[k] === 'string' && LZ.kinds[v[k]]) g.add(LZ.kinds[v[k]]); });
+      Object.values(v).forEach(walk);
+    };
+    walk(l); walk(STEPS[l.id]);
+    return [...g];
+  }
+  /* 還沒載完就先顯示「載入中」，載完再重跑一次 route；回傳 true 代表這次先不畫頁面 */
+  function waitFor(groups) {
+    if (lzLoaded(groups)) return false;
+    const h = location.hash;
+    cleanup();
+    current = { page: 'loading', id: null };
+    app.innerHTML = '<div class="wrap page-loading" aria-busy="true"><p class="muted">載入中……</p></div>';
+    lzLoad(groups).then(() => { remerge(); if (location.hash === h) route(); }, () => { /* boot.js 已經在畫面上顯示說明 */ });
+    return true;
+  }
+
   function route() {
     /* 頁面可以提供 guard()：回傳一句話代表離開前要確認（例如模擬考作答中）。按取消就把網址改回來、不換頁 */
     if (current.guard && location.hash !== lastHash) {
@@ -1209,6 +1240,7 @@
       if (!l) { location.hash = '#/'; return; }
       const sec = parts[2];
       if (current.page === 'lesson' && sameId(current.id, l.id)) { showSec(sec || 'hook'); return; } // 同頁切換分頁：不重繪，保留上課與測驗狀態
+      if (waitFor(lessonGroups(l))) return;
       cleanup();
       app.innerHTML = renderLesson(l);
       document.title = `第 ${l.no} 關：${l.title}｜資安新手村`;
@@ -1239,6 +1271,7 @@
     current = { page, id: null };
     /* 擴充頁面：SECNOVICE.pages[名稱] = { title, nav, render(parts, H), bind(parts, H), leave(H) }，網址是 #/名稱/...
      leave 在離開這一頁時呼叫，用來停掉計時器之類的東西 */
+    if (!EXT.pages[page] && LZ.pages[page] && waitFor(LZ.pages[page].groups)) return;
     const P = EXT.pages[page];
     if (P && page !== 'home' && page !== 'glossary') {
       current.leave = P.leave ? () => P.leave(H) : null;
@@ -1286,7 +1319,7 @@
   });
 
   /* 擴充頁面若有 nav，就在主選單加一個連結 */
-  Object.entries(EXT.pages).forEach(([k, P]) => {
+  Object.entries(Object.assign({}, LZ.pages, EXT.pages)).forEach(([k, P]) => {
     if (P.nav) $('.main-nav').insertAdjacentHTML('beforeend', `<a href="#/${k}" data-nav="${esc(k)}">${esc(P.nav)}</a>`);
   });
   /* 主選單圖示（只有手機底部分頁列會顯示）：地圖、書、考卷、靶 */
@@ -1303,4 +1336,7 @@
   updateXP();
   window.addEventListener('hashchange', route);
   route();
+  /* 第一個畫面載完後，趁空檔把其他頁面要用的檔案先載好（不和首頁的地圖、頭像搶頻寬） */
+  const prefetch = () => setTimeout(() => lzLoad(LZ.groups).then(remerge, () => {}), 1500);
+  if (document.readyState === 'complete') prefetch(); else window.addEventListener('load', prefetch, { once: true });
 })();
