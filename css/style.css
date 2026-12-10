@@ -316,7 +316,7 @@ html:has(.wu[open]) { overflow: hidden; }
 .flip .f .ft { font-family: var(--round); font-size: var(--fs-h4); margin-top: 6px; line-height: 1.35; }
 .flip .f small { color: var(--soft); font-size: var(--fs-sm); margin-top: 2px; }
 .flip .b { background: var(--paper); transform: rotateY(180deg); font-size: var(--fs-label); line-height: 1.6; justify-content: flex-start; }
-.flip .b strong { font-family: var(--round); font-weight: 400; color: var(--crust-t); font-size: var(--fs-label); display: block; margin-bottom: 2px; }
+.flip .b > strong { font-family: var(--round); font-weight: 400; color: var(--crust-t); font-size: var(--fs-label); display: block; margin-bottom: 2px; }
 .flip:focus-visible { outline-offset: 4px; }
 
 .url { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; font-family: var(--mono); font-size: clamp(14px, 2.6vw, 20px); background: var(--well); border-radius: var(--r-control); padding: 22px 12px; margin: 4px 0 10px; }
