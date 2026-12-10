@@ -655,23 +655,23 @@ window.COMICS[404] = { panels: [
 ] };
 
 window.COMICS[501] = { panels: [
-  { img: 'img/comics/l501-p1.webp', pos: 'center bottom', span: 3, alt: '小柔坐在辦公桌前戴著耳麥接客服電話，一手按著耳麥，困擾地皺眉，螢幕上是會員點數頁面',
+  { img: 'img/comics/l501-p1.webp?v=2', pos: 'center bottom', span: 3, alt: '小柔坐在辦公桌前戴著耳麥接客服電話，一手按著耳麥，困擾地皺眉，螢幕上是會員點數頁面',
     cap: '內部稽核的第一天還沒到，客服先接到電話：「我的會員點數怎麼不見了？我昨天根本沒登入！」', capAt: 'max-width:44%' },
 
-  { img: 'img/comics/l501-p2.webp', pos: 'center bottom', span: 2, alt: '小安坐在筆電前表情凝重，螢幕上是密密麻麻的紀錄列表，捲軸細得像一條線，桌上貼著好幾張便利貼',
+  { img: 'img/comics/l501-p2.webp?v=2', pos: 'center bottom', span: 2, alt: '小安坐在筆電前表情凝重，螢幕上是密密麻麻的紀錄列表，捲軸細得像一條線，桌上貼著好幾張便利貼',
     cap: '下午又來了六通。小安打開會員網站的登入紀錄，捲軸又縮成一條細線。', capAt: 'max-width:46%' },
 
   { img: 'img/comics/l501-p3.webp', pos: 'center bottom', alt: '小安驚訝地指著筆電上的長條圖，深夜時段有一根特別高的紅色尖峰',
     says: [{ t: '昨晚十一點到兩點，四萬多次登入，來自幾千個不同的 IP。大部分失敗，可是有 37 個成功了。', at: 'left:6px;top:6px;max-width:92%', tail: 'dr' }] },
 
-  { img: 'img/comics/l501-p4.webp', pos: 'center bottom', alt: '小柔睜大眼睛，雙手摀著嘴，非常驚訝',
+  { img: 'img/comics/l501-p4.webp?v=2', pos: 'center bottom', alt: '小柔睜大眼睛，雙手摀著嘴，非常驚訝',
     says: [{ t: '有人猜中 37 個會員的密碼？', at: 'left:8px;top:10px;max-width:56%', tail: 'dr' }] },
 
   { img: 'img/comics/l501-p5.webp?v=2', pos: 'center bottom', alt: '阿哲一手推眼鏡，表情認真，另一手指著螢幕上一排排打了紅色叉叉的紀錄',
     says: [{ t: '不是猜的。你看失敗的那些，每個帳號只試一次。這是拿別的網站外洩的帳號密碼，來我們這裡碰碰運氣。', at: 'left:6px;top:6px;max-width:92%', tail: 'dr' }] },
 
-  { img: 'img/comics/l501-p6.webp', pos: 'center bottom', alt: '娟姐皺著眉頭，一手扶著臉頰，不敢相信',
-    says: [{ t: '那些會員在別的網站也用同一組密碼？', at: 'left:8px;top:10px;max-width:60%', tail: 'dr' }] },
+  { img: 'img/comics/l501-p6.webp?v=2', pos: 'center bottom', alt: '娟姐皺著眉頭，一手扶著額頭、一手按著桌面，不敢相信',
+    says: [{ t: '那些會員在別的網站也用同一組密碼？', at: 'left:8px;top:10px;max-width:52%', tail: 'dr' }] },
 
   { img: 'img/comics/l501-p7.webp', pos: 'center bottom', span: 3, alt: '阿哲指向想像泡泡，泡泡裡同一把鑰匙插在紅、藍、綠三扇門上，娟姐、小柔、小安表情凝重地看著',
     says: [{ t: '很多人都這樣。所以光靠密碼，已經不夠了。', at: 'left:54%;top:6%;max-width:30%', tail: 'dr' }] }
