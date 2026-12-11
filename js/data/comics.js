@@ -326,9 +326,9 @@ window.COMICS[102] = { panels: [
   { img: 'img/comics/l102-p5.webp?v=2', pos: 'right bottom', alt: '阿哲舉起一把金色大鑰匙苦笑，旁邊的想像泡泡裡有個蒙面人在偷打鑰匙',
     says: [{ t: 'UID 0 就是房東。有人偷偷打了一把房東鑰匙，還取了一個看起來很無聊的名字。', at: 'left:8px;top:8px;max-width:62%', tail: 'dr' }] },
 
-  { img: 'img/comics/l102-p6.webp?v=2', pos: 'right bottom', span: 3, alt: '小安緊張地轉頭發問，阿哲指著螢幕上一長串紀錄',
-    says: [{ t: '那它是什麼時候進來的？', at: 'left:2%;top:12px;max-width:28%', tail: 'dr' },
-           { t: '主機都有記下來。去翻登入紀錄。', at: 'left:33%;top:12px;max-width:30%', tail: 'dr' }] }
+  { img: 'img/comics/l102-p6.webp?v=3', pos: 'right bottom', span: 3, alt: '小安坐在筆電前緊張地轉頭發問，阿哲彎腰指著螢幕上一長串登入紀錄',
+    says: [{ t: '那它是什麼時候進來的？', at: 'left:18%;top:12px;max-width:24%', tail: 'dr' },
+           { t: '主機都有記下來。去翻登入紀錄。', at: 'left:42%;top:12px;max-width:24%', tail: 'dr' }] }
 ] };
 
 window.COMICS[103] = { panels: [
@@ -387,8 +387,8 @@ window.COMICS[201] = { panels: [
   { img: 'img/comics/l201-p4.webp', pos: 'right bottom', alt: '小安眼睛變成螺旋圈圈，一圈信封繞著他的頭轉',
     cap: '小安點開第一封：防火牆擋掉一次掃描。第二封，一樣。第三封，還是一樣。開到第四十封，眼睛已經花了。', capAt: 'max-width:56%' },
 
-  { img: 'img/comics/l201-p5.webp', pos: 'right bottom', alt: '阿哲指著筆電螢幕，信件列表最下面那一列發出紅光',
-    says: [{ t: '你要是一封一封看，看到明天也看不完。真正要命的那一封，可能就排在第 287 封。', at: 'left:8px;top:8px;max-width:66%', tail: 'dr' }] },
+  { img: 'img/comics/l201-p5.webp?v=3', pos: 'right bottom', alt: '阿哲指著筆電螢幕，信件列表最下面那一列發出紅光',
+    says: [{ t: '你要是一封一封看，看到明天也看不完。真正要命的那一封，可能就排在第 287 封。', at: 'left:8px;top:8px;max-width:90%', tail: 'dr' }] },
 
   { img: 'img/comics/l201-p6.webp', pos: 'right bottom', alt: '小安轉過身攤開雙手聳肩，一臉迷惘',
     says: [{ t: '那……要從哪一封開始？', at: 'left:8px;top:8px;max-width:54%', tail: 'dr' }] },
@@ -416,8 +416,8 @@ window.COMICS[202] = { panels: [
   { img: 'img/comics/l202-p6.webp', pos: 'right bottom', alt: '小柔雙手抱頭，一臉沮喪',
     says: [{ t: '被刪光了……那不就查不到了？', at: 'left:8px;top:8px;max-width:54%', tail: 'dr' }] },
 
-  { img: 'img/comics/l202-p7.webp', pos: 'center bottom', span: 3, alt: '阿哲拿著咖啡站在後面，指向遠處閃著燈的伺服器機櫃，小安和小柔回頭看他',
-    says: [{ t: '電腦上的被刪了，SIEM 那份還在。去 soc01 查。', at: 'left:36%;top:10px;max-width:32%', tail: 'dr' }] }
+  { img: 'img/comics/l202-p7.webp?v=2', pos: 'center bottom', span: 3, alt: '阿哲拿著咖啡出現在會計部門口，用拇指比向走廊，小安和小柔在美玲的辦公桌旁回頭看他',
+    says: [{ t: '電腦上的被刪了，SIEM 那份還在。去 soc01 查。', at: 'left:14%;top:10px;max-width:30%', tail: 'dl' }] }
 ] };
 
 window.COMICS[203] = { panels: [
@@ -499,7 +499,7 @@ window.COMICS[301] = { panels: [
   { img: 'img/comics/l301-p6.webp', pos: 'right bottom', alt: '阿哲坐在紙箱上，筆電放在膝上，一手掌心向前示意先別急，一手指向畫面外',
     says: [{ t: '看得到。先別急著找壞人，我們先看一個正常的：小魚，用你的手機打開我們官網。', at: 'left:6px;top:6px;max-width:66%', tail: 'dr' }] },
 
-  { img: 'img/comics/l301-p7.webp', pos: 'center bottom', span: 3, alt: '紙箱上的筆電畫面有幾行被淡藍色標起來，小魚舉著手機，小安彎腰湊近螢幕一臉驚訝',
+  { img: 'img/comics/l301-p7.webp?v=2', pos: 'center bottom', span: 3, alt: '紙箱上的筆電畫面有幾行被淡藍色標起來，小安彎腰湊近螢幕一臉驚訝，小魚在旁邊低頭看手機',
     cap: '畫面上跳出了八行。', capAt: 'max-width:30%',
     says: [{ t: '才打開一個網頁，就八個封包？', at: 'left:auto;right:4%;top:10px;max-width:30%', tail: 'dl' }] }
 ] };
@@ -508,8 +508,8 @@ window.COMICS[302] = { panels: [
   { img: 'img/comics/l302-p1.webp', pos: 'right bottom', span: 2, alt: '紙箱上的筆電畫面只剩幾行，灰色和淡藍色的色條一來一回交錯，阿哲的手放在觸控板上',
     cap: '阿哲把清單過濾成只看 10.0.9.66。畫面一下子乾淨了：一個 SYN、一個回應、一個 SYN、一個回應……', capAt: 'max-width:52%' },
 
-  { img: 'img/comics/l302-p2.webp', pos: 'right bottom', alt: '小安彎腰湊近筆電，用食指沿著螢幕一行一行往下數',
-    says: [{ t: '它每次都換一個目的 port。21、22、23、80……', at: 'left:8px;top:8px;max-width:58%', tail: 'dr' }] },
+  { img: 'img/comics/l302-p2.webp?v=3', pos: 'right bottom', alt: '小安彎腰湊近筆電，用食指沿著螢幕一行一行往下數',
+    says: [{ t: '它每次都換一個目的 port。21、22、23、80……', at: 'left:8px;top:8px;max-width:80%', tail: 'dr' }] },
 
   { img: 'img/comics/l302-p3.webp', pos: 'right bottom', alt: '阿哲豎起食指，想像泡泡裡一個黑色人影沿著走廊一扇一扇敲門，其中一扇門開了一條縫透出光',
     says: [{ t: '這是在掃描。一扇門一扇門敲，看哪一扇有人應門。', at: 'left:8px;top:8px;max-width:62%', tail: 'dr' }] },
@@ -549,8 +549,8 @@ window.COMICS[303] = { panels: [
 ] };
 
 window.COMICS[304] = { panels: [
-  { img: 'img/comics/l304-p1.webp', pos: 'center bottom', span: 3, alt: '倉庫紙箱上的筆電畫面排滿黃色的紀錄，阿哲操作筆電，小柔彎腰湊過來看',
-    cap: '客人的手機是 10.0.9.42。阿哲過濾它的封包，看到一大串黃色的 ARP。', capAt: 'max-width:44%' },
+  { img: 'img/comics/l304-p1.webp?v=2', pos: 'center bottom', span: 3, alt: '倉庫紙箱上的筆電畫面排滿黃色的紀錄，阿哲背對我們操作筆電，小柔彎腰從他肩膀旁湊過來看',
+    cap: '客人的手機是 10.0.9.42。阿哲過濾它的封包，看到一大串黃色的 ARP。', capAt: 'left:auto;right:0;max-width:36%' },
 
   { img: 'img/comics/l304-p2.webp', pos: 'center bottom', span: 2, alt: '小柔舉手歪頭發問，小安站在中間，阿哲抱著筆電轉頭微笑',
     says: [{ t: 'ARP 是什麼？', at: 'left:22%;top:10px;max-width:30%', tail: 'dl' }] },
@@ -612,8 +612,8 @@ window.COMICS[402] = { panels: [
 ] };
 
 window.COMICS[403] = { panels: [
-  { img: 'img/comics/l403-p1.webp', pos: 'center bottom', span: 3, alt: '小柔坐在辦公桌前按下寄出，螢幕飛出一架紙飛機信件，桌上放著中秋禮盒樣品',
-    cap: '上個月中秋節前，小柔要把會員名單寄給印刷廠印禮盒卡片。信箱自動帶出的收件人，卻是另一家同名的廣告公司。', capAt: 'max-width:44%' },
+  { img: 'img/comics/l403-p1.webp?v=2', pos: 'center bottom', span: 3, alt: '小柔坐在辦公桌前按下寄出，螢幕飛出一架紙飛機信件，桌上放著中秋禮盒樣品',
+    cap: '上個月中秋節前，小柔要把會員名單寄給印刷廠印禮盒卡片。信箱自動帶出的收件人，卻是另一家同名的廣告公司。', capAt: 'max-width:30%' },
 
   { img: 'img/comics/l403-p2.webp', pos: 'center bottom', span: 2, alt: '小柔低頭握著手機，一臉愧疚，娟姐、阿哲、小安在旁邊擔心地看著她',
     says: [{ t: '我隔天就發現了，有打電話請對方刪掉……對方說好。我以為這樣就沒事了。', at: 'left:6px;top:6px;max-width:44%', tail: 'dr' }] },
@@ -655,10 +655,10 @@ window.COMICS[404] = { panels: [
 ] };
 
 window.COMICS[501] = { panels: [
-  { img: 'img/comics/l501-p1.webp?v=2', pos: 'center bottom', span: 3, alt: '小柔坐在辦公桌前戴著耳麥接客服電話，一手按著耳麥，困擾地皺眉，螢幕上是會員點數頁面',
-    cap: '內部稽核的第一天還沒到，客服先接到電話：「我的會員點數怎麼不見了？我昨天根本沒登入！」', capAt: 'max-width:44%' },
+  { img: 'img/comics/l501-p1.webp?v=3', pos: 'center bottom', span: 3, alt: '小柔坐在辦公桌前戴著耳麥接客服電話，一手扶著麥克風，困擾地皺眉看著螢幕上的會員點數頁面',
+    cap: '內部稽核的第一天還沒到，客服先接到電話：「我的會員點數怎麼不見了？我昨天根本沒登入！」', capAt: 'left:auto;right:0;max-width:40%' },
 
-  { img: 'img/comics/l501-p2.webp?v=2', pos: 'center bottom', span: 2, alt: '小安坐在筆電前表情凝重，螢幕上是密密麻麻的紀錄列表，捲軸細得像一條線，桌上貼著好幾張便利貼',
+  { img: 'img/comics/l501-p2.webp?v=3', pos: 'center bottom', span: 2, alt: '小安坐在筆電前表情凝重，螢幕上是密密麻麻的紀錄列表，捲軸細得像一條線，桌上貼著好幾張便利貼',
     cap: '下午又來了六通。小安打開會員網站的登入紀錄，捲軸又縮成一條細線。', capAt: 'max-width:46%' },
 
   { img: 'img/comics/l501-p3.webp', pos: 'center bottom', alt: '小安驚訝地指著筆電上的長條圖，深夜時段有一根特別高的紅色尖峰',
@@ -667,7 +667,7 @@ window.COMICS[501] = { panels: [
   { img: 'img/comics/l501-p4.webp?v=2', pos: 'center bottom', alt: '小柔睜大眼睛，雙手摀著嘴，非常驚訝',
     says: [{ t: '有人猜中 37 個會員的密碼？', at: 'left:8px;top:10px;max-width:56%', tail: 'dr' }] },
 
-  { img: 'img/comics/l501-p5.webp?v=2', pos: 'center bottom', alt: '阿哲一手推眼鏡，表情認真，另一手指著螢幕上一排排打了紅色叉叉的紀錄',
+  { img: 'img/comics/l501-p5.webp?v=5', pos: 'center bottom', alt: '阿哲一手推眼鏡，表情認真，另一手指著螢幕上一排排打了紅色叉叉的紀錄',
     says: [{ t: '不是猜的。你看失敗的那些，每個帳號只試一次。這是拿別的網站外洩的帳號密碼，來我們這裡碰碰運氣。', at: 'left:6px;top:6px;max-width:92%', tail: 'dr' }] },
 
   { img: 'img/comics/l501-p6.webp?v=2', pos: 'center bottom', alt: '娟姐皺著眉頭，一手扶著額頭、一手按著桌面，不敢相信',

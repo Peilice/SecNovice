@@ -5,7 +5,7 @@
    沒收進去的字會用 --round 後面的備用字型。授權：SIL OFL 1.1（css/fonts/OFL.txt） */
 @font-face {
   font-family: "Huninn";
-  src: url("fonts/huninn-sub.woff2?v=5") format("woff2");
+  src: url("fonts/huninn-sub.woff2?v=6") format("woff2");
   font-display: swap;
 }
 
