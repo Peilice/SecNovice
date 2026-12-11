@@ -782,6 +782,17 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
   .quiz-intro .btn { grid-area: btn; }
   .quiz-intro .btns { grid-area: btn; flex-direction: column-reverse; align-items: stretch; gap: 10px; margin: 0; }
 }
+/* 平板直放（761～1023）：左側分頁會把漫畫擠得太窄（對話框一行只剩兩三個字），
+   改成單欄，分頁變橫向放在標題下面、黏在頂端，漫畫和上課卡片用滿整個寬度（v168） */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .lesson { grid-template-columns: minmax(0, 1fr); }
+  .lesson > .lesson-title { grid-column: 1; grid-row: 2; }
+  .lesson > .flow { grid-column: 1; grid-row: 3; justify-self: start; position: sticky; top: 72px; margin-top: 14px; width: max-content; max-width: 100%; flex-direction: row; align-items: center; gap: 6px; padding: 6px; border-radius: var(--r-pill); }
+  .lesson > .flow a { padding: 6px 16px 6px 6px; }
+  .lesson > .flow .flow-terms { margin: 0 0 0 6px; padding: 8px 14px; border-top: 0; border-left: 1.5px solid var(--line); border-radius: var(--r-pill); }
+  .lesson > .sec { grid-column: 1; grid-row: 4; }
+  .lesson .player, .lesson .quiz-box { scroll-margin-top: 140px; }
+}
 @media (min-width: 1200px) {
   .lesson[data-sec="core"], .lesson[data-sec="quiz"] { grid-template-columns: 172px minmax(0, 1fr) 280px; }
   .lesson[data-sec="core"] > .notes, .lesson[data-sec="quiz"] > .notes { display: block; grid-column: 3; grid-row: 2 / span 2; position: sticky; top: 90px; margin-top: 14px; max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; padding: 18px 18px 20px; border: 2px solid var(--line); border-radius: var(--r-sheet); background: var(--paper); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
