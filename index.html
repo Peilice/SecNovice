@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="img/logo/favicon.png">
   <!-- Huninn 字型是網站自帶的精簡版（css/fonts/，只含網站用到的字，產生方式見 tools/font/make_font.py）；
        font-display: swap：先用系統字型顯示，字型到了再換上，不擋第一次繪製 -->
-  <link rel="stylesheet" href="css/style.css?v=153">
+  <link rel="stylesheet" href="css/style.css?v=154">
   <!-- 首頁的地圖主視覺要等全部 JS 跑完才會插進畫面，先提早下載（只在首頁） -->
   <script>if (!location.hash || location.hash === '#/' || location.hash === '#') { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'img/map/world.webp'; l.fetchPriority = 'high'; document.head.appendChild(l); }</script>
 </head>
@@ -38,12 +38,24 @@
       <p><strong>資安新手村 SecNovice</strong>　用白話打好初級資安工程師的基本功。故事中的公司、人物與網域皆為虛構。</p>
       <p class="muted">學習進度只存在你這台裝置的瀏覽器裡，不需註冊登入。
         <button type="button" class="link-btn" id="reset-btn">重設進度</button></p>
+      <details class="proj-about">
+        <summary>關於這個專案</summary>
+        <div class="about-body">
+          <p>作者：<a href="https://github.com/Peilice" rel="noopener">Peilice</a>．原始碼：<a href="https://github.com/Peilice/SecNovice" rel="noopener">github.com/Peilice/SecNovice</a></p>
+          <ul>
+            <li><b>為什麼用漫畫</b>先有情境再有定義。每個觀念都從山貓烘焙當天發生的一件事開始，看完漫畫再上課，名詞就有地方掛。</li>
+            <li><b>為什麼一次一步</b>上課播放器一次只講一件事，馬上用一個小互動確認懂了沒有，隨時可以回上一步；整頁文字對零基礎的人太重。</li>
+            <li><b>為什麼每個術語都能點</b>看到英文縮寫就卡住，是初學者最常放棄的地方，所以每個術語都附中文說法、一句白話和生活比喻。</li>
+            <li><b>技術</b>純 HTML、CSS、JavaScript，不用框架、不需建置，放在 GitHub Pages。進度只存在瀏覽器裡；終端機和封包都是前端模擬；漫畫用 Gemini 生成後逐格檢查。</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </footer>
 
   <div class="term-pop" id="term-pop" role="dialog" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/boot.js?v=164"></script>
+  <script src="js/boot.js?v=165"></script>
 </body>
 </html>

@@ -289,7 +289,7 @@
   function fixCast() { const cw = $('#cast-wrap'); if (!cw) return; cw.classList.toggle('fixed', WIDE.matches); if (WIDE.matches) cw.open = true; }
   WIDE.addEventListener('change', () => { fixCast(); if ($('#gl-results')) renderGlossaryResults(); });
   /* 手機（≤760px）的辭典卡片模式改成可收合清單 */
-  const NARROW = window.matchMedia('(max-width: 760px)');
+  const NARROW = window.matchMedia('(max-width: 1023px)'); /* 手機和平板直放：辭典用可收合清單（≥1024 是左清單＋右詳細） */
   NARROW.addEventListener('change', () => { if ($('#gl-results')) renderGlossaryResults(); });
   function bindHome() {
     if (EXT.worldMap) EXT.worldMap.bind(H);
@@ -1161,7 +1161,7 @@
         <tbody>${list.map(([k, g]) => `<tr id="term-${k}"><td>${hl(g.term, qq)}</td><td>${hl(g.zh, qq)}</td><td>${hl(g.plain, qq)}</td><td>${hl(g.analogy, qq)}</td><td class="where">${whereLinks(k)}</td></tr>`).join('')}</tbody>
       </table></div>`;
     } else if (NARROW.matches) {
-      /* 手機：預設只列「術語＋中文」，點開才看解釋、比喻和出現關卡；搜尋結果只剩幾個時直接展開 */
+      /* 手機、平板直放：預設只列「術語＋中文」，點開才看解釋、比喻和出現關卡；搜尋結果只剩幾個時直接展開 */
       const openAll = !!qq && list.length <= 3;
       box.innerHTML = `<ul class="gl-acc">${list.map(([k, g]) => `
         <li class="gl-item" id="term-${k}" data-cat="${esc(g.cat)}"><details${openAll ? ' open' : ''}>

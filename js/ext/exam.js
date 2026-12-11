@@ -308,7 +308,7 @@
             <p class="es-p">${res[view] === undefined ? '答完這題就會顯示出處，先專心作答。' : (srcOf(it, true) || '這題沒有對應的關卡。')}</p>
           </section>
           <section class="es-sec">
-            <p class="es-note">鍵盤：<kbd>1</kbd>–<kbd>4</kbd> 選擇、<kbd>Enter</kbd> 送出／繼續、<kbd>←</kbd> 上一題。交卷前離開這一頁，會先問你要不要離開。</p>
+            <p class="es-note"><span class="kb-only">鍵盤：<kbd>1</kbd>–<kbd>4</kbd> 選擇、<kbd>Enter</kbd> 送出／繼續、<kbd>←</kbd> 上一題。</span>交卷前離開這一頁，會先問你要不要離開。</p>
           </section>`;
       }
 

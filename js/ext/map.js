@@ -129,12 +129,13 @@
     const nr = next && rows.find((r) => same(r.m.id, next.module));
     /* 依進度說明：故事照順序走，霧會跟著散開（其他地方點得進去，但不鼓勵跳著上） */
     const ft = firstTime(H);
-    const sub = ft ? '故事開始前，先熱身一下：老闆寄信要你匯 80 萬，你會匯嗎？'
+    const sub = ft ? '故事開始前，先熱身一下：老闆寄信要你匯 80 萬，你會匯嗎？<br>地圖上還沒去過的地方被霧蓋住了，上完課霧就會散開。'
       : !next ? `${total} 關全部過關！每個地方都可以回去複習。`
       : !o.started ? `熱身完成！故事從 01 ${H.esc(rows[0].m.area)}開始，一關一關往下走，霧會一路散開。`
       : `已過關 ${done} / ${total} 關．目前在 ${no2(nr.i)} ${H.esc(nr.m.area)}<br>照故事順序往下走，霧會一路散開。`;
     /* 「接著上」：右欄最上方，首頁唯一用主色橘的地方 */
-    const cta = ft ? '<button type="button" class="mp-next" data-warm><small>先熱身 1 分鐘</small>00 熱身：找出詐騙信的破綻</button>'
+    /* 第一次來：主按鈕是熱身，下面給不想熱身的人一條直接上第 1 關的路 */
+    const cta = ft ? `<button type="button" class="mp-next" data-warm><small>先熱身 1 分鐘</small>00 熱身：找出詐騙信的破綻</button><a class="mp-skip" href="#/lesson/${encodeURIComponent(H.lessons[0].id)}">跳過熱身，直接從第 ${H.lessons[0].no} 關開始</a>`
       : next ? `<a class="mp-next" href="#/lesson/${encodeURIComponent(next.id)}"><small>${o.started ? '接著上' : '故事從這裡開始'}．第 ${next.no} 關</small>${H.esc(next.title)}</a>`
       : '<a class="mp-next" href="#/exam"><small>全部過關</small>到模擬考檢查一次</a>';
     /* 給第一次來的人（也給看作品集的人）：一句話說清楚這是什麼、規模多大 */
