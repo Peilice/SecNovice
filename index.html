@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="img/logo/favicon.png">
   <!-- Huninn 字型是網站自帶的精簡版（css/fonts/，只含網站用到的字，產生方式見 tools/font/make_font.py）；
        font-display: swap：先用系統字型顯示，字型到了再換上，不擋第一次繪製 -->
-  <link rel="stylesheet" href="css/style.css?v=154">
+  <link rel="stylesheet" href="css/style.css?v=155">
   <!-- 首頁的地圖主視覺要等全部 JS 跑完才會插進畫面，先提早下載（只在首頁） -->
   <script>if (!location.hash || location.hash === '#/' || location.hash === '#') { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'img/map/world.webp'; l.fetchPriority = 'high'; document.head.appendChild(l); }</script>
 </head>
@@ -35,8 +35,8 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p><strong>資安新手村 SecNovice</strong>　用白話打好初級資安工程師的基本功。故事中的公司、人物與網域皆為虛構。</p>
-      <p class="muted">學習進度只存在你這台裝置的瀏覽器裡，不需註冊登入。
+      <p><strong>資安新手村 SecNovice</strong>　<span class="ph">用白話打好初級資安工程師的基本功。</span><span class="ph">故事中的公司、人物與網域皆為虛構。</span></p>
+      <p class="muted"><span class="ph">學習進度只存在你這台裝置的瀏覽器裡，</span><span class="ph">不需註冊登入。</span>
         <button type="button" class="link-btn" id="reset-btn">重設進度</button></p>
       <details class="proj-about">
         <summary>關於這個專案</summary>
