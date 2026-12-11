@@ -456,8 +456,8 @@ window.STEPS[101] = [
   { kind: 'choice', q: '提示字元變成 `an@web01:/var/log$`，代表什麼？',
     opts: [
       { t: '你現在站在 /var/log 資料夾', ok: true, why: '對！冒號後面就是你現在的位置。' },
-      { t: '你變成 root 了', why: '結尾還是 `$`。root 的結尾會是 `#`。' },
-      { t: '主機名稱改成 /var/log', why: '主機名稱是 @ 後面的 web01，沒有變。' }
+      { t: '你已經變成 root，可以改任何東西了', why: '結尾還是 `$`。root 的結尾會是 `#`。' },
+      { t: '主機名稱被改成了 /var/log', why: '主機名稱是 @ 後面的 web01，沒有變。' }
     ] },
   { kind: 'terminal', machine: 'web01', coach: 'zhe-smile',
     say: '換你打。打完按 Enter。這幾個指令都只看不改，打錯也不會怎樣。',
@@ -525,9 +525,9 @@ window.STEPS[102] = [
     good: '名冊看完了，接下來看登記簿。' },
   { kind: 'choice', q: '一般使用者 `cat /etc/shadow` 出現 Permission denied，代表什麼？',
     opts: [
-      { t: '正常，shadow 本來就只有 root 能讀', ok: true, why: '對，這是刻意的設計。要讀就加 sudo，而且會留下紀錄。' },
-      { t: '主機被駭了，檔案被鎖住', why: '這是正常的權限設定，不是被駭。' },
-      { t: '檔案不見了', why: '檔案不見會顯示 No such file or directory。' }
+      { t: '正常，這個檔案本來就只有 root 能讀', ok: true, why: '對，這是刻意的設計。要讀就加 sudo，而且會留下紀錄。' },
+      { t: '主機可能被駭了，駭客把這個檔案整個加密鎖住', why: '這是正常的權限設定，不是被駭。' },
+      { t: '這個檔案不見了，可能被別人刪掉了', why: '檔案不見會顯示 No such file or directory。' }
     ] },
   { kind: 'terminal', machine: 'web01', coach: 'zhe-calm',
     say: '來翻登記簿。`last` 看登入紀錄，`auth.log` 看每一次嘗試。',
@@ -624,7 +624,7 @@ window.STEPS[104] = [
   { kind: 'choice', q: '後路都找到了，阿哲說：「要一次清乾淨。」為什麼不能一個一個慢慢清？',
     opts: [
       { t: '只清一半，攻擊者會發現，然後換個地方藏', ok: true, why: '對。攻擊者還連得進來，發現你在清，就會趕快多留幾條路。' },
-      { t: '因為 Linux 一次只能刪一個檔案', why: 'Linux 沒有這種限制。' },
+      { t: '因為 Linux 一次只能刪一個檔案，要排隊', why: 'Linux 沒有這種限制。' },
       { t: '因為清太慢，CPU 會燒壞', why: '重點不是硬體，是不要給攻擊者反應的時間。' }
     ] },
   { kind: 'terminal', machine: 'web01-day2', coach: 'zhe-calm',

@@ -474,24 +474,25 @@
       render: (s, c) => `${s.pre || ''}${s.say ? c.coach(s.coach || 'zhe-calm', mdSay(s.say)) : ''}${s.figure || ''}${s.html || ''}`
     },
     choice: {
-      render: (s) => `<p class="q">${md(s.q)}</p><div class="opts">${s.opts.map((o, k) => `<button type="button" class="opt ${s.mono ? 'mono' : ''}" aria-pressed="false" data-k="${k}">${mdi(o.t)}</button>`).join('')}</div>`,
+      /* 選項每次隨機排列（資料裡正解多半寫在第一個）；data-k 保留原本的位置，判斷對錯用 */
+      render: (s) => `<p class="q">${md(s.q)}</p><div class="opts">${shuffle([...s.opts.keys()]).map((k) => `<button type="button" class="opt ${s.mono ? 'mono' : ''}" aria-pressed="false" data-k="${k}">${mdi(s.opts[k].t)}</button>`).join('')}</div>`,
       wait: () => '先選一個答案',
       pick: (s, b, c) => { $$('[aria-pressed]', c.stage).forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); return true; },
       check: (s, c) => {
         const sel = $('[aria-pressed="true"]', c.stage), o = s.opts[+sel.dataset.k], right = s.opts.find((x) => x.ok);
         const ok = !!o.ok; sel.classList.add(ok ? 'right' : 'wrong');
-        if (!ok) $$('.opt', c.stage)[s.opts.indexOf(right)].classList.add('right');
+        if (!ok) $(`.opt[data-k="${s.opts.indexOf(right)}"]`, c.stage).classList.add('right');
         return { ok, why: ok ? md(o.why || '') + (s.good ? PBR + md(s.good) : '') : `${md(o.why || '')}${PBR}答案是「${mdi(right.t)}」。` };
       }
     },
     multi: {
-      render: (s) => `<p class="q">${md(s.q)}</p>${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ''}<div class="opts chips">${s.opts.map((o, k) => `<button type="button" class="opt" aria-pressed="false" data-k="${k}">${mdi(o.t)}</button>`).join('')}</div>`,
+      render: (s) => `<p class="q">${md(s.q)}</p>${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ''}<div class="opts chips">${shuffle([...s.opts.keys()]).map((k) => `<button type="button" class="opt" aria-pressed="false" data-k="${k}">${mdi(s.opts[k].t)}</button>`).join('')}</div>`,
       wait: () => '先選答案（可以選好幾個）',
       pick: (s, b, c) => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); return !!$('[aria-pressed="true"]', c.stage); },
       check: (s, c) => {
         const btns = $$('.opt', c.stage);
-        const ok = btns.every((x, k) => (x.getAttribute('aria-pressed') === 'true') === !!s.opts[k].ok);
-        btns.forEach((x, k) => { if (s.opts[k].ok) x.classList.add('right'); else if (x.getAttribute('aria-pressed') === 'true') x.classList.add('wrong'); });
+        const ok = btns.every((x) => (x.getAttribute('aria-pressed') === 'true') === !!s.opts[+x.dataset.k].ok);
+        btns.forEach((x) => { if (s.opts[+x.dataset.k].ok) x.classList.add('right'); else if (x.getAttribute('aria-pressed') === 'true') x.classList.add('wrong'); });
         return { ok, why: md(ok ? s.good : s.bad) };
       }
     },
