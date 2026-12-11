@@ -545,7 +545,7 @@
     /* ≥1200px 右欄「本關筆記」已經列出學習目標，第一步改成一句開場，不逐字重複 */
     const sideGoals = window.matchMedia('(min-width: 1200px)').matches;
     const goalStep = !l.goals ? [] : sideGoals
-      ? [{ kind: 'info', coach: 'zhe-calm', say: `這一關要學會**${zhNum(l.goals.length)}**件事，寫在右邊的「這一關要學會」。\n${l.goalAt && STEPS[l.id] ? '等一下會一件一件教，教完一件就打勾一件。' : '整關上完，這幾件事就會打勾。'}` }]
+      ? [{ kind: 'info', coach: 'zhe-calm', say: `這一關要學會${zhNum(l.goals.length)}件事，寫在右邊的「這一關要學會」。\n${l.goalAt && STEPS[l.id] ? '等一下會一件一件教，教完一件就打勾一件。' : '整關上完，這幾件事就會打勾。'}` }]
       : [{ kind: 'info', coach: 'zhe-calm', say: '這一關要學會的事：\n' + l.goals.map((g, k) => `${NUM[k] || (k + 1) + '.'} ${g}`).join('\n') }];
     const steps = goalStep.concat(STEPS[l.id] ? STEPS[l.id].slice() : autoSteps(l), [{ kind: 'versus' }, { kind: 'done' }]);
     root.innerHTML = `
