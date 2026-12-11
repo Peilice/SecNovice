@@ -68,7 +68,7 @@ window.LESSONS.push(
   terms: ['CIA', 'Confidentiality', 'Integrity', 'Availability', 'DDoS', 'Ransomware', 'MFA'],
   quiz: [
     { type: 'match', ref: 'core',
-      q: '幫小安做投影片：這三件事，各自傷到 CIA 的哪一個？',
+      q: '幫小安做投影片：這三件事，分別破壞了 CIA 的哪一項？',
       pairs: [['同事把薪資表寄給全公司', 'C 機密性'], ['駭客改了網路銀行的轉帳金額', 'I 完整性'], ['網站被大量流量灌爆，連不上', 'A 可用性']],
       explain: '被不該看的人看到是 C，資料被改是 I，想用卻用不了是 A。' },
     { type: 'choice', ref: 'core',
