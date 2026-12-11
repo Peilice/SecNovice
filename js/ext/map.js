@@ -129,7 +129,7 @@
     const nr = next && rows.find((r) => same(r.m.id, next.module));
     /* 依進度說明：故事照順序走，霧會跟著散開（其他地方點得進去，但不鼓勵跳著上） */
     const ft = firstTime(H);
-    const sub = ft ? '故事開始前，先熱身一下：老闆寄信要你匯 80 萬，你會匯嗎？<br>地圖上還沒去過的地方被霧蓋住了，上完課霧就會散開。'
+    const sub = ft ? '故事開始前，先熱身一下：老闆寄信要你匯 80 萬，你會匯嗎？'
       : !next ? `${total} 關全部過關！每個地方都可以回去複習。`
       : !o.started ? `熱身完成！故事從 01 ${H.esc(rows[0].m.area)}開始，一關一關往下走，霧會一路散開。`
       : `已過關 ${done} / ${total} 關．目前在 ${no2(nr.i)} ${H.esc(nr.m.area)}<br>照故事順序往下走，霧會一路散開。`;
@@ -224,7 +224,7 @@
       return `<section class="map-sec" aria-labelledby="routes-h">
         <div class="mp-stage"><div class="mp-scroll"><div class="mp-map" id="mp-map"></div></div>
           <button type="button" class="mp-more" tabindex="-1" aria-hidden="true">往右滑，看第二季 →</button>
-          <p class="mp-note"><span class="mn-wide">點地圖上的地方或旁邊的清單，看每條路線有哪些關卡。</span><span class="mn-narrow">地圖可以左右滑，點地方看關卡；路線清單在地圖下面。</span></p></div>
+          <p class="mp-note">${firstTime(H) ? '地圖上還沒去過的地方被霧蓋住了，上完課霧就會散開。' : ''}<span class="mn-wide">點地圖上的地方或旁邊的清單，看每條路線有哪些關卡。</span><span class="mn-narrow">地圖可以左右滑，點地方看關卡；路線清單在地圖下面。</span></p></div>
         <aside class="mp-panel" id="mp-panel" aria-live="polite"></aside>
       </section>`;
     },

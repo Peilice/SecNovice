@@ -1036,7 +1036,7 @@
           ${ART.bust('阿哲', correct === n ? 'happy' : 'calm', 'res-bust')}
           <div class="score">${correct}<small> / ${n} 題答對</small></div>
           <p>${correct === n ? '進階題也全對，這一關你是真的懂了。' : '進階題比較難，答錯很正常。看一下下面的回顧，想通了就是你的。'}</p>
-          <p class="xp-gain">進階挑戰不算分，這一關的成績不受影響</p>
+          <p class="muted">進階挑戰不算分，這一關的成績不受影響。</p>
           ${wrong.length ? `<div class="review"><h3 class="rv-h">錯題回顧<small>點開看答案</small></h3><ul class="rv-list">${wrong.map(({ q, k }) =>
             `<li><details><summary><strong>第 ${k + 1} 題：</strong>${esc(plain(q.q))}</summary>
               <div class="rv-body">${det[k] || ''}${q.explain ? `<p class="rv-ex"><strong>阿哲補一句：</strong>${md(q.explain)}</p>` : ''}</div></details></li>`).join('')}</ul></div>` : ''}

@@ -1464,13 +1464,16 @@ h1[tabindex="-1"]:focus { outline: none; }
 .about-body { display: grid; gap: 10px; padding: 4px 0 6px; line-height: 1.7; }
 .about-body ul { list-style: none; padding: 0; display: grid; gap: 8px; }
 .about-body li b { display: block; color: var(--ink); }
+@media (min-width: 1024px) { .about-body ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 48px; } }
 
 /* 首頁右欄：框裡還有內容時，底部淡出＋「還有 N 條路線 ↓」（v169） */
-.mp-fade { position: sticky; bottom: -22px; z-index: 2; margin: 0 -20px -22px; padding: 30px 20px 12px; text-align: center; background: linear-gradient(rgba(255,251,244,0), var(--panel-warm) 60%); pointer-events: none; }
-.mp-down { pointer-events: auto; font: inherit; font-size: var(--fs-sm); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r-pill); padding: 8px 16px; min-height: 40px; cursor: pointer; }
+.mp-fade { position: sticky; bottom: -22px; z-index: 2; margin: 0 -20px -22px; padding: 16px 20px 10px; text-align: center; background: linear-gradient(rgba(255,251,244,0), var(--panel-warm) 60%); pointer-events: none; }
+.mp-down { pointer-events: auto; font: inherit; font-size: var(--fs-sm); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r-pill); padding: 5px 14px; min-height: 34px; cursor: pointer; }
+@media (pointer: coarse) { .mp-down { min-height: 40px; } }
 .mp-down:hover { border-color: var(--ink); }
 
 /* 上課第一步：給已經會的人直接去測驗（v169） */
-.p-skip { margin: 14px 0 0; font-size: var(--fs-sm); }
+.p-skip { margin: 14px 0 0 96px; font-size: var(--fs-sm); }
+@media (max-width: 760px) { .p-skip { margin-left: 76px; } }
 .p-skip a { display: inline-block; padding: 10px 0; margin: -10px 0; color: var(--soft); }
 .p-skip a:hover { color: var(--ink); }
