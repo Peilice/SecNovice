@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="img/logo/favicon.png">
   <!-- Huninn 字型是網站自帶的精簡版（css/fonts/，只含網站用到的字，產生方式見 tools/font/make_font.py）；
        font-display: swap：先用系統字型顯示，字型到了再換上，不擋第一次繪製 -->
-  <link rel="stylesheet" href="css/style.css?v=149">
+  <link rel="stylesheet" href="css/style.css?v=150">
   <!-- 首頁的地圖主視覺要等全部 JS 跑完才會插進畫面，先提早下載（只在首頁） -->
   <script>if (!location.hash || location.hash === '#/' || location.hash === '#') { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'img/map/world.webp'; l.fetchPriority = 'high'; document.head.appendChild(l); }</script>
 </head>
@@ -44,6 +44,6 @@
   <div class="term-pop" id="term-pop" role="dialog" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/boot.js?v=161"></script>
+  <script src="js/boot.js?v=162"></script>
 </body>
 </html>

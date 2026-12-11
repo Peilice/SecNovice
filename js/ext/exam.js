@@ -93,7 +93,17 @@
       const chip = (name, val, label, on, extra = '') => `<button type="button" class="fchip${extra ? ' ' + extra : ''}" data-${name}="${val}" aria-pressed="${on}">${label}</button>`;
       const n = (id) => all.filter((x) => String(x.module) === String(id)).length;
       const touched = (m) => H.lessons.some((l) => String(l.module) === String(m.id) && H.Store.status(l.id) !== 'new');
-      const rchip = (m) => chip('scope', m.id, `${H.esc(m.area)}<span class="n">${n(m.id)}</span>${touched(m) ? '' : '<span class="fc-new">還沒上</span>'}`, String(st.scope) === String(m.id));
+      /* 路線用封面小卡：封面、題數、上過幾關 */
+      const rcard = (m) => {
+        const ls = H.lessons.filter((l) => String(l.module) === String(m.id)), dn = ls.filter((l) => H.Store.status(l.id) !== 'new').length;
+        return `<button type="button" class="ex-route" data-scope="${H.esc(m.id)}" aria-pressed="${String(st.scope) === String(m.id)}">
+          ${m.img ? `<img src="${H.esc(m.img)}" alt="" width="960" height="390" loading="lazy" decoding="async">` : ''}
+          <span class="ex-rt"><b>${H.esc(m.area)}</b><small>${n(m.id)} 題</small></span>
+          <span class="ex-rs">${dn ? `上過 ${dn} / ${ls.length} 關` : '還沒上'}</span>
+          <span class="ex-rp" aria-hidden="true"><i style="width:${ls.length ? Math.round(dn / ls.length * 100) : 0}%"></i></span>
+        </button>`;
+      };
+      const doneN = H.lessons.filter((l) => H.Store.status(l.id) !== 'new').length;
       /* 範圍裡有還沒上過的路線：提醒會考到還沒教的內容 */
       const unseen = pool.length - pool.filter(seen).length;
       box.innerHTML = `
@@ -104,16 +114,27 @@
               ${seenN ? chip('scope', 'seen', `上過的關卡<span class="n">${seenN}</span>`, st.scope === 'seen') : ''}
               ${chip('scope', 'all', `全部路線＋iPAS<span class="n">${all.length}</span>`, st.scope === 'all')}
             </div>
-            ${tiers.map((t, k) => `<div class="exam-grp"><span class="exam-gk">${['第一季', '第二季', '第三季', '第四季'][k] || ''}${t ? '．' + H.esc(t) : ''}</span><div class="filter-row">${routes.filter((m) => (m.tier || '') === t).map(rchip).join('')}</div></div>`).join('')}
+            ${tiers.map((t, k) => `<div class="exam-grp"><span class="exam-gk">${['第一季', '第二季', '第三季', '第四季'][k] || ''}${t ? '．' + H.esc(t) : ''}</span><div class="ex-routes">${routes.filter((m) => (m.tier || '') === t).map(rcard).join('')}</div></div>`).join('')}
             ${sets().some((m) => n(m.id)) ? `<div class="exam-grp"><span class="exam-gk">iPAS 初級練習題（自己寫的，不是官方試題）</span><div class="filter-row">${sets().filter((m) => n(m.id)).map((m) => chip('scope', m.id, `${H.esc(m.area)}<span class="n">${n(m.id)}</span>`, String(st.scope) === String(m.id))).join('')}</div></div>` : ''}
           </div></div>
-          ${unseen && st.scope !== 'seen' ? `<p class="exam-hint">${seenN ? `這個範圍有 ${unseen} 題出自還沒上過的關卡。想先考學過的，選「上過的關卡」。` : '你還沒上過課，題目會有還沒教到的內容。可以先考 10 題試試手感，或先去上第 1 關。'}</p>` : ''}
+
           <div class="exam-row"><span class="exam-k" id="ek-size">題數</span><div class="filter-row" role="group" aria-labelledby="ek-size">
             ${SIZES.map((n) => chip('size', n, n ? `${n} 題` : '全部', st.size === n)).join('')}
           </div></div>
           <div class="exam-row"><span class="exam-k" id="ek-time">計時</span><div class="filter-row" role="group" aria-labelledby="ek-time">
             ${chip('timed', 0, '不計時', !st.timed)}${chip('timed', 1, `計時（每題 ${SEC_PER_Q / 60} 分鐘）`, st.timed)}
           </div></div>
+          ${(() => {
+            /* 阿哲依進度和目前的選擇給一句話 */
+            let face = 'calm', say;
+            if (!seenN) { face = 'worry'; say = '你還沒上過課，題目會有還沒教到的內容。可以先考 10 題試試手感，或先去上第 1 關。'; }
+            else if (unseen && st.scope !== 'seen') say = `這個範圍有 ${unseen} 題出自還沒上過的關卡。想先考學過的，選「上過的關卡」。`;
+            else if (doneN === H.lessons.length) { face = 'happy'; say = '每一關你都上過了。選「全部路線＋iPAS」考全部，看看哪裡還不熟。'; }
+            else if (st.scope === 'seen') { face = 'happy'; say = `你上過 ${doneN} 關，這次只考學過的內容，剛好檢查有沒有記住。`; }
+            else say = '準備好就開始吧，每題答完都會馬上看到解析。';
+            if (wrongN && face !== 'worry') say += `錯題本裡還有 ${wrongN} 題，右邊可以單獨練。`;
+            return `<div class="coach ex-coach" role="status">${H.ART.bust('阿哲', face, 'coach-bust')}<p class="say">${H.esc(say)}</p></div>`;
+          })()}
           <div class="exam-go">
             <button type="button" class="btn primary" data-act="go" data-key="enter" ${pool.length ? '' : 'disabled'}>開始考試</button>
             <span class="exam-sum">${summary(pool.length)}</span>
@@ -309,12 +330,20 @@
         box.innerHTML = `
           <div class="result exam-result">
             <div class="er-head">
-              ${H.ART.bust('小安', ratio >= 0.6 ? 'happy' : 'worry', 'res-bust')}
+              ${(() => {
+                /* 依分數換角色和表情：全對阿哲出來誇獎，其他是小安的反應 */
+                const [who, face, title, line] = ratio === 1 ? ['阿哲', 'happy', '滿分', '全對！這個範圍你已經很熟了。']
+                  : ratio >= 0.8 ? ['小安', 'happy', '很穩', '很穩，錯的那幾題翻回去看一下就好。']
+                  : ratio >= 0.6 ? ['小安', 'calm', '及格', '不錯喔，把錯的那幾關再翻一下就穩了。']
+                  : ['小安', 'worry', '再加油', '沒關係，先回去複習下面這幾關，再來考一次。'];
+                return `${H.ART.bust(who, face, 'res-bust')}
               <div>
                 ${timeout ? '<p class="exam-timeout">時間到！</p>' : ''}
+                <span class="er-title${ratio < 0.6 ? ' low' : ''}">${title}</span>
                 <div class="score">${correct}<small> / ${n} 題答對</small></div>
-                <p>${ratio === 1 ? '全對，這個範圍你已經很熟了。' : ratio >= 0.6 ? '不錯喔，把錯的那幾關再翻一下就穩了。' : '沒關係，先回去複習下面這幾關，再來考一次。'}</p>
-              </div>
+                <p>${line}</p>
+              </div>`;
+              })()}
             </div>
             ${wrong.length ? `<div class="review"><h3 class="er-h">錯題回顧</h3><ol class="er-list">${wrong.map(({ it, k }) =>
               `<li><span class="er-no">第 ${k + 1} 題${res[k] === undefined ? '．沒作答' : ''}</span><span class="er-q">${H.esc(H.plain(it.q.q))}</span>

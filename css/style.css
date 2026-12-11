@@ -1338,3 +1338,81 @@ h1[tabindex="-1"]:focus { outline: none; }
   .cast { grid-template-columns: minmax(0, 1fr); }
   .cast-card { min-width: 0; overflow-wrap: anywhere; grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ===== 辭典分類色（v162）：每個分類一個淡底色＋深色線條圖示，套在篩選鈕、清單小標、詳細內容和手機清單 ===== */
+[data-cat="net"] { --cat-bg: #DCE3F5; --cat-fg: #3A55A0; }
+[data-cat="sys"] { --cat-bg: #D8EEE3; --cat-fg: #2C6A4D; }
+[data-cat="crypto"] { --cat-bg: #FFF0C7; --cat-fg: #85600F; }
+[data-cat="web"] { --cat-bg: #F8E0D6; --cat-fg: #A2401E; }
+[data-cat="defense"] { --cat-bg: #E7E1F6; --cat-fg: #5A479B; }
+[data-cat="inv"] { --cat-bg: #D9EEF2; --cat-fg: #1F6775; }
+[data-cat="mgmt"] { --cat-bg: #EDE8DC; --cat-fg: #675A40; }
+.cat-i { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
+.cat-chip { display: inline-flex; align-items: center; gap: 6px; }
+.cat-chip .cat-i { color: var(--cat-fg); }
+.cat-chip[aria-pressed="true"] { background: var(--cat-bg); border-color: var(--cat-fg); color: var(--ink); }
+.cat-chip[aria-pressed="true"] .n { color: var(--soft); }
+.gl-gh .cat-i { color: var(--cat-fg); align-self: center; }
+.gd-cat { display: inline-flex; align-items: center; gap: 6px; background: var(--cat-bg); color: var(--cat-fg); border-radius: var(--r-pill); padding: 3px 12px; font-weight: 600; }
+.gd-cat .gl-tag { margin-left: 4px; }
+.gl-card { border-top: 6px solid var(--cat-bg, var(--line)); }
+.gl-card .where .cat { display: inline-flex; align-items: center; gap: 4px; background: var(--cat-bg); color: var(--cat-fg); }
+/* 學過 */
+.gl-tag { display: inline-block; flex: none; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; color: var(--ok-d); background: var(--ok-bg); border-radius: var(--r-pill); padding: 1px 8px; margin-left: 8px; vertical-align: .25em; }
+.gl-ok { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); align-self: center; }
+.gl-li.on .gl-ok { background: var(--tty-ok); }
+.gl-known { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 12px; font-size: var(--fs-label); }
+.gl-known-n { font-family: var(--round); font-size: var(--fs-lead); color: var(--ok-d); }
+.gl-known-t { color: var(--soft); }
+.gl-known-bar { width: 160px; height: 8px; border-radius: var(--r-pill); background: var(--track); overflow: hidden; }
+.gl-known-bar i { display: block; height: 100%; background: var(--ok); border-radius: var(--r-pill); }
+.gl-known-tip { color: var(--soft); font-size: var(--fs-sm); }
+/* 生活比喻改成阿哲講 */
+.gd-ana { background: none; padding: 0; }
+.gd-coach, .gl-coach { margin: 6px 0 0; }
+.gd-coach .say, .gl-coach .say { background: var(--cream); border-color: var(--cream); font-size: inherit; line-height: 1.7; }
+.gd-coach .say::before, .gl-coach .say::before { background: var(--cream); border-color: var(--cream); }
+.gd-coach .bust { width: 76px; }
+/* 手機：可收合清單 */
+.gl-acc { list-style: none; padding: 0; display: grid; gap: 8px; }
+.gl-item { border: 1.5px solid var(--line); border-left: 6px solid var(--cat-bg); border-radius: var(--r-inset); background: var(--paper); scroll-margin-top: 90px; }
+.gl-item summary { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 56px; cursor: pointer; list-style: none; }
+.gl-item summary::-webkit-details-marker { display: none; }
+.gl-item summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-left: 4px; border-right: 2px solid var(--soft); border-bottom: 2px solid var(--soft); transform: rotate(45deg); transition: transform .2s; }
+.gl-item details[open] summary::after { transform: rotate(-135deg); }
+.gl-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cat-bg); color: var(--cat-fg); }
+.gl-ic .cat-i { width: 19px; height: 19px; }
+.gl-t { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.gl-t b { font-family: var(--round); font-weight: 400; font-size: var(--fs-lead); line-height: 1.3; overflow-wrap: anywhere; }
+.gl-t small { color: var(--soft); font-size: var(--fs-sm); }
+.gl-item summary .gl-tag { margin-left: 0; }
+.gl-body { padding: 0 14px 14px; display: grid; gap: 8px; font-size: var(--fs-label); line-height: 1.65; }
+.gl-coach .bust { width: 56px; }
+.gl-coach .say { padding: 10px 14px; }
+.gl-item.flash { animation: flash 2.2s; }
+@media (prefers-reduced-motion: reduce) { .gl-item.flash { box-shadow: 0 0 0 4px var(--mark); } }
+
+/* ===== 模擬考：路線封面小卡、阿哲提示、結果稱號（v162） ===== */
+.ex-routes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(158px, 100%), 1fr)); gap: 10px; }
+.ex-route { position: relative; display: flex; flex-direction: column; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: var(--r-inset); padding: 0 0 10px; overflow: hidden; cursor: pointer; }
+.ex-route:hover { border-color: var(--ink); }
+.ex-route img { display: block; width: 100%; height: auto; aspect-ratio: 960 / 390; object-fit: cover; }
+.ex-rt { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 8px 12px 0; }
+.ex-rt b { font-family: var(--round); font-weight: 400; font-size: var(--fs-label); }
+.ex-rt small { color: var(--faint); font-size: var(--fs-xs); white-space: nowrap; }
+.ex-rs { padding: 2px 12px 0; color: var(--soft); font-size: var(--fs-xs); }
+.ex-rp { display: block; height: 5px; margin: 6px 12px 0; border-radius: var(--r-pill); background: var(--track); overflow: hidden; }
+.ex-rp i { display: block; height: 100%; background: var(--ok); }
+.ex-route[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.ex-route[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--on-fill); font-size: var(--fs-sm); font-weight: 700; }
+.exam-grp .ex-routes { margin-top: 6px; }
+.ex-coach { margin: 22px 0 0; align-items: center; }
+.ex-coach .bust { width: 64px; }
+.ex-coach .say { font-size: var(--fs-label); line-height: 1.65; padding: 10px 14px; }
+.ex-coach .say::before { top: 50%; margin-top: -7px; }
+.er-title { display: inline-block; font-family: var(--round); font-size: var(--fs-label); color: var(--ok-d); background: var(--ok-bg); border-radius: var(--r-pill); padding: 2px 12px; }
+.er-title.low { color: var(--xp-fg); background: var(--cream); }
+@media (max-width: 760px) {
+  .ex-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ex-rt { flex-direction: column; gap: 0; }
+}

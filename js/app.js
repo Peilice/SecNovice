@@ -279,6 +279,9 @@
   const WIDE = window.matchMedia('(min-width: 1024px)');
   function fixCast() { const cw = $('#cast-wrap'); if (!cw) return; cw.classList.toggle('fixed', WIDE.matches); if (WIDE.matches) cw.open = true; }
   WIDE.addEventListener('change', () => { fixCast(); if ($('#gl-results')) renderGlossaryResults(); });
+  /* 手機（≤760px）的辭典卡片模式改成可收合清單 */
+  const NARROW = window.matchMedia('(max-width: 760px)');
+  NARROW.addEventListener('change', () => { if ($('#gl-results')) renderGlossaryResults(); });
   function bindHome() {
     if (EXT.worldMap) EXT.worldMap.bind(H);
     /* 登場人物：寬螢幕直接攤開、不能收起（summary 變成小標題）；手機維持可以點開的折疊面板 */
@@ -994,6 +997,20 @@
 
   /* ---------- 名詞辭典 ---------- */
   const glState = { q: '', cat: 'all', view: 'card', sel: null };
+  /* 分類的線條圖示：顏色由 CSS 依 [data-cat] 決定（style.css「辭典分類色」） */
+  const CAT_ICON = {
+    net: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+    sys: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    crypto: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    web: '<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7a3 3 0 0 1 6 0M12 11v9M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 20l3-2M20 20l-3-2"/>',
+    defense: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    inv: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+    mgmt: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/>'
+  };
+  const catIcon = (c) => CAT_ICON[c] ? `<svg class="cat-i" viewBox="0 0 24 24" aria-hidden="true">${CAT_ICON[c]}</svg>` : '';
+  /* 學過：這個詞出現的關卡，至少有一關上完課 */
+  const learned = (k) => (TERM_LESSONS[k] || []).some((id) => Store.status(id) !== 'new');
+  const knownTag = (k) => learned(k) ? '<span class="gl-tag">學過</span>' : '';
 
   function renderGlossaryShell() {
     const counts = {}; Object.values(G).forEach((g) => { counts[g.cat] = (counts[g.cat] || 0) + 1; });
@@ -1002,6 +1019,7 @@
       <header class="gl-head">
         <h1>資安名詞辭典</h1>
         <p class="muted">全站 ${Object.keys(G).length} 個專業術語，每個都附「中文說法、一句話白話解釋、生活比喻」，並標出出現在哪幾關，方便複習。</p>
+        ${(() => { const t = Object.keys(G).length, n = Object.keys(G).filter(learned).length; return `<p class="gl-known"><span class="gl-known-n">已認識 ${n}</span><span class="gl-known-t">/ ${t} 個</span><span class="gl-known-bar" aria-hidden="true"><i style="width:${Math.round(n / t * 100)}%"></i></span><span class="gl-known-tip">${n ? '上完課的關卡，裡面的術語會標成「學過」' : '上完一關的課，那一關的術語就會標成「學過」'}</span></p>`; })()}
       </header>
       <div class="gl-tools">
         <div class="gl-top">
@@ -1014,7 +1032,7 @@
         </div>
         <div class="filter-row" role="group" aria-label="分類篩選">
           <button type="button" class="fchip" data-cat="all" aria-pressed="${glState.cat === 'all'}">全部<span class="n">${Object.keys(G).length}</span></button>
-          ${Object.entries(CATS).map(([k, c]) => `<button type="button" class="fchip" data-cat="${k}" aria-pressed="${glState.cat === k}">${c.name}<span class="n">${counts[k] || 0}</span></button>`).join('')}
+          ${Object.entries(CATS).map(([k, c]) => `<button type="button" class="fchip cat-chip" data-cat="${k}" aria-pressed="${glState.cat === k}">${catIcon(k)}${c.name}<span class="n">${counts[k] || 0}</span></button>`).join('')}
         </div>
       </div>
       ${glState.miss ? `<p class="gl-miss" role="status">${glMiss(glState.miss)}</p>` : ''}
@@ -1051,12 +1069,12 @@
   function glDetail(k) {
     const g = G[k]; if (!g) return '';
     const ids = TERM_LESSONS[k] || [], rel = relatedTerms(k);
-    return `<p class="gd-cat">${esc(CATS[g.cat] ? CATS[g.cat].name : '')}</p>
+    return `<p class="gd-cat" data-cat="${esc(g.cat)}">${catIcon(g.cat)}${esc(CATS[g.cat] ? CATS[g.cat].name : '')}${knownTag(k)}</p>
       <h2 class="gd-term" id="gd-h" tabindex="-1">${esc(g.term)}</h2>
       <p class="gd-zh">${esc(g.zh)}</p>
       <dl class="gd-body">
         <div><dt>一句話白話解釋</dt><dd>${esc(g.plain)}</dd></div>
-        <div class="gd-ana"><dt>生活比喻</dt><dd>${esc(g.analogy)}</dd></div>
+        <div class="gd-ana"><dt>阿哲的生活比喻</dt><dd class="coach gd-coach">${ART.bust('阿哲', 'calm', 'coach-bust')}<p class="say">${esc(g.analogy)}</p></dd></div>
       </dl>
       <section class="gd-sec"><h3>出現在哪幾關</h3>
         ${ids.length ? `<ul class="gd-where">${ids.map((id) => { const l = lessonById(id); return `<li><a href="#/lesson/${encodeURIComponent(id)}"><b>第 ${l.no} 關</b>${esc(l.title)}</a></li>`; }).join('')}</ul>`
@@ -1091,8 +1109,8 @@
       const groups = Object.keys(CATS).map((c) => [c, list.filter(([, g]) => g.cat === c)]).filter(([, xs]) => xs.length);
       box.innerHTML = `<div class="gl-split">
         <nav class="gl-list" aria-label="術語清單">${groups.map(([c, xs]) => `
-          <section class="gl-grp"><h2 class="gl-gh">${esc(CATS[c].name)}<span>${xs.length}</span></h2>
-          <ul>${xs.map(([k, g]) => `<li><a class="gl-li" data-k="${esc(k)}" href="#/glossary/${encodeURIComponent(k)}"><b>${hl(g.term, qq)}</b><small>${hl(g.zh, qq)}</small></a></li>`).join('')}</ul></section>`).join('')}
+          <section class="gl-grp"><h2 class="gl-gh" data-cat="${esc(c)}">${catIcon(c)}${esc(CATS[c].name)}<span>${xs.length}</span></h2>
+          <ul>${xs.map(([k, g]) => `<li><a class="gl-li" data-k="${esc(k)}" href="#/glossary/${encodeURIComponent(k)}"><b>${hl(g.term, qq)}</b>${learned(k) ? '<span class="gl-ok" title="學過"><span class="sr">（學過）</span></span>' : ''}<small>${hl(g.zh, qq)}</small></a></li>`).join('')}</ul></section>`).join('')}
         </nav>
         <article class="gl-detail" id="gl-detail" aria-live="polite"></article>
       </div>`;
@@ -1104,14 +1122,25 @@
         <thead><tr><th scope="col">專業術語</th><th scope="col">中文說法</th><th scope="col">一句話白話解釋</th><th scope="col">生活比喻</th><th scope="col">出現關卡</th></tr></thead>
         <tbody>${list.map(([k, g]) => `<tr id="term-${k}"><td>${hl(g.term, qq)}</td><td>${hl(g.zh, qq)}</td><td>${hl(g.plain, qq)}</td><td>${hl(g.analogy, qq)}</td><td class="where">${whereLinks(k)}</td></tr>`).join('')}</tbody>
       </table></div>`;
+    } else if (NARROW.matches) {
+      /* 手機：預設只列「術語＋中文」，點開才看解釋、比喻和出現關卡；搜尋結果只剩幾個時直接展開 */
+      const openAll = !!qq && list.length <= 3;
+      box.innerHTML = `<ul class="gl-acc">${list.map(([k, g]) => `
+        <li class="gl-item" id="term-${k}" data-cat="${esc(g.cat)}"><details${openAll ? ' open' : ''}>
+          <summary><span class="gl-ic">${catIcon(g.cat)}</span><span class="gl-t"><b>${hl(g.term, qq)}</b><small>${hl(g.zh, qq)}</small></span>${knownTag(k)}</summary>
+          <div class="gl-body">
+            <p>${hl(g.plain, qq)}</p>
+            <div class="coach gl-coach">${ART.bust('阿哲', 'calm', 'coach-bust')}<p class="say">${hl(g.analogy, qq)}</p></div>
+            <div class="where"><span class="cat">${CATS[g.cat].name}</span>${whereLinks(k)}</div>
+          </div></details></li>`).join('')}</ul>`;
     } else {
       box.innerHTML = `<div class="gl-grid">${list.map(([k, g]) => `
-        <article class="gl-card" id="term-${k}">
-          <h2>${hl(g.term, qq)}</h2>
+        <article class="gl-card" id="term-${k}" data-cat="${esc(g.cat)}">
+          <h2>${hl(g.term, qq)}${knownTag(k)}</h2>
           <div class="zh">${hl(g.zh, qq)}</div>
           <p>${hl(g.plain, qq)}</p>
           <p class="ana"><span class="ana-k">比喻</span>${hl(g.analogy, qq)}</p>
-          <div class="where"><span class="cat">${CATS[g.cat].name}</span>${whereLinks(k)}</div>
+          <div class="where"><span class="cat">${catIcon(g.cat)}${CATS[g.cat].name}</span>${whereLinks(k)}</div>
         </article>`).join('')}</div>`;
     }
   }
@@ -1119,6 +1148,7 @@
     const card = document.getElementById('term-' + key);
     if (!card) return;
     $$('.gl-card.target').forEach((c) => c.classList.remove('target'));
+    const det = card.querySelector('details'); if (det) det.open = true;
     if (card.matches('.gl-card')) {
       card.classList.add('target');
       const rel = relatedTerms(key, 4);
