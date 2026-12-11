@@ -159,8 +159,8 @@ window.COMICS[5] = { panels: [
 ] };
 
 window.COMICS[6] = { panels: [
-  { img: 'img/comics/l06-p1.webp?v=2', pos: 'right center', span: 2, alt: '小安冒著冷汗，螢幕上的資料表有一整欄被紅框圈起來',
-    says: [{ t: '阿哲……你過來一下。', at: 'left:22%;top:22%;max-width:30%', tail: 'dr' }] },
+  { img: 'img/comics/l06-p1.webp?v=3', pos: 'right center', span: 2, alt: '從小安背後看過去，他冒著冷汗盯著螢幕，資料表有一整欄被紅框圈起來',
+    says: [{ t: '阿哲……你過來一下。', at: 'left:6%;top:18%;max-width:28%', tail: 'dr' }] },
 
   { img: 'img/comics/l06-p2.webp?v=2', pos: 'right center', alt: '阿哲表情凝重地拉著椅子過來',
     cap: '阿哲看了一眼螢幕，深深吸了一口氣，把椅子拉過來坐下。' },
