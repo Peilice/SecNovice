@@ -67,7 +67,7 @@ window.LESSONS.push(
   terms: ['SQL', 'SQLi', 'ParamQuery', 'InputValidation', 'WAF', 'LeastPrivilege'],
   quiz: [
     { type: 'spot', ref: 'core', mono: true,
-      q: 'WAF 記下了登入頁「帳號欄位」收到的東西。找出所有 **SQL 注入的嘗試**：',
+      q: 'WAF 記下了登入頁「帳號欄位」收到的東西。找出所有 **SQL 隱碼攻擊的嘗試**：',
       lines: [
         { t: 'alice', why: '普通的英文帳號。' },
         { t: 'bob_2024', why: '底線加數字，很常見的帳號格式。' },
@@ -165,7 +165,7 @@ window.LESSONS.push(
       options: [
         { t: '儲存型 XSS', ok: true, why: '程式碼被存進網站，每個看到的人都會執行。' },
         { t: '反射型 XSS', why: '反射型要點特製的連結，這裡是看到文章就中。' },
-        { t: 'SQL 注入', why: 'SQLi 打的是資料庫，這裡是在使用者的瀏覽器上跑程式。' },
+        { t: 'SQL 隱碼攻擊', why: 'SQLi 打的是資料庫，這裡是在使用者的瀏覽器上跑程式。' },
         { t: 'DDoS', why: 'DDoS 是灌流量，跟塞程式碼無關。' }
       ],
       explain: '「存起來」加上「大家都中」，就是儲存型。' },

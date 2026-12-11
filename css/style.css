@@ -5,7 +5,7 @@
    沒收進去的字會用 --round 後面的備用字型。授權：SIL OFL 1.1（css/fonts/OFL.txt） */
 @font-face {
   font-family: "Huninn";
-  src: url("fonts/huninn-sub.woff2?v=4") format("woff2");
+  src: url("fonts/huninn-sub.woff2?v=5") format("woff2");
   font-display: swap;
 }
 
@@ -388,6 +388,8 @@ tr:last-child td { border-bottom: 0; }
 .codebox { background: var(--ink); color: var(--code-bg); border-radius: var(--r-inset); padding: 14px 16px; overflow-x: auto; }
 .codebox pre { font-family: var(--mono); font-size: var(--fs-sm); line-height: 1.6; }
 .codebox code { background: none; padding: 0; color: inherit; }
+/* 上課步驟裡表格、程式碼框下面的說明文字，和上面隔開一點 */
+.tbl-wrap + p, .codebox + p { margin-top: 12px; }
 .code-cap { font-size: var(--fs-sm); color: var(--soft); margin-top: 6px; }
 .tip { background: var(--cream); border-radius: var(--r-inset); padding: 12px 16px; }
 

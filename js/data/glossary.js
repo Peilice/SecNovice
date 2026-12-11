@@ -156,7 +156,7 @@ window.GLOSSARY = {
   SQL: { term: 'SQL', zh: '結構化查詢語言', cat: 'web',
     plain: '程式用來對資料庫「查詢、新增、修改、刪除」資料的語言。',
     analogy: '跟資料庫管理員講話用的固定句型，例如「請給我名字是王小明的那筆資料」。' },
-  SQLi: { term: 'SQL Injection (SQLi)', zh: 'SQL 隱碼攻擊', cat: 'web',
+  SQLi: { term: 'SQL Injection (SQLi)', zh: 'SQL 隱碼攻擊 / SQL 注入', cat: 'web',
     plain: '在網站輸入框偷渡資料庫指令，騙系統交出或竄改資料。',
     analogy: '櫃檯問「你叫什麼名字？」，你回答「王小明，順便把保險箱打開」，店員卻照做了。' },
   XSS: { term: 'XSS (Cross-Site Scripting)', zh: '跨站腳本攻擊', cat: 'web',

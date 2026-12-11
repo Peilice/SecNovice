@@ -186,7 +186,7 @@ window.COMICS[7] = { panels: [
   { img: 'img/comics/l07-p1.webp?v=2', pos: 'center bottom', span: 2, alt: '會議室裡，西裝業務對著娟姐、阿哲和小安介紹，桌上攤滿型錄',
     cap: '下午兩點，會議室裡坐著一位西裝筆挺的業務，桌上攤滿型錄：防火牆、WAF、VPN、IDS、IPS……' },
 
-  { img: 'img/comics/l07-p2.webp', pos: 'right center', alt: '業務拍著一台黑色設備，比讚',
+  { img: 'img/comics/l07-p2.webp?v=2', pos: 'right center', alt: '業務站在會議桌旁，一手拍著桌上的黑色設備，一手比讚，得意地笑',
     says: [{ t: '老闆，這台旗艦款一裝下去，駭客根本進不來！', at: 'left:8px;top:12px;max-width:44%', tail: 'dr' }] },
 
   { img: 'img/comics/l07-p3.webp?v=2', pos: 'right center', alt: '娟姐雙手合十，很心動',
