@@ -136,6 +136,15 @@
       if (a.includes(k)) return false;
       a.push(k); this.save(); return true;
     },
+    /* 中途離開後接著上：at[關卡 id] = { sec: 上次停在哪一部分, step: 上課第幾步, q: { i: 下一題, res, det } }；測驗做完就清掉 */
+    atOf(id) { return (this.data.at && this.data.at[id]) || {}; },
+    setAt(id, patch) {
+      const a = this.data.at = this.data.at || {}, v = Object.assign({}, a[id], patch);
+      Object.keys(v).forEach((k) => { if (v[k] == null) delete v[k]; });
+      if (Object.keys(v).length) a[id] = v; else delete a[id];
+      this.save();
+    },
+    clearAt(id) { if (this.data.at && this.data.at[id]) { delete this.data.at[id]; this.save(); } },
     saveQuiz(id, correct, total) {
       const prev = this.data.quiz[id];
       const best = Math.max(prev ? prev.best : 0, correct);
@@ -562,7 +571,10 @@
         <button type="button" class="btn primary p-act" id="p-act">檢查</button>
       </div>`;
     const stage = $('#stage', root), bottom = $('#p-bottom', root), act = $('#p-act', root), back = $('#p-back', root);
-    let i = 0, phase = 'answer';
+    /* 上次上到第幾步（停在最後的「上課完成」就從頭） */
+    const saved = Store.atOf(l.id).step;
+    let i = Number.isInteger(saved) && saved > 0 && saved < steps.length - 1 ? saved : 0, phase = 'answer';
+    let resumed = i > 0;
 
     const ctx = {
       l, stage, root, state: {},
@@ -617,6 +629,12 @@
       else if (!K) { console.warn('[SecNovice] 沒有這種上課步驟：', s.kind); h = ''; ctx.ready(); }
       else { h = K.render(s, ctx, H); if (K.auto) ctx.ready(); }
       stage.innerHTML = h; reflow(stage, 'enter');
+      if (resumed) {
+        resumed = false;
+        stage.insertAdjacentHTML('afterbegin', `<p class="p-resume" role="status">接著上次的進度，從第 ${i + 1} 步繼續。<button type="button" class="link-btn" data-act="restart">從頭開始</button></p>`);
+        $('[data-act="restart"]', stage).onclick = () => { i = 0; render(true); };
+      }
+      Store.setAt(l.id, { step: s.kind === 'done' ? null : i });
       ctx.sync();
       const again = $('.again', stage); if (again) again.onclick = () => { i = 0; render(true); };
       if (focus) {
@@ -885,6 +903,24 @@
     function intro() {
       const rec = Store.data.quiz[lesson.id];
       const types = [...new Set(qs.map((q) => qLabel(q.type)))];
+      /* 上次測驗做到一半：可以接著作答，也可以重新開始 */
+      const sv = Store.atOf(lesson.id).q;
+      if (sv && sv.i > 0 && sv.i < n && Array.isArray(sv.res)) {
+        root.innerHTML = `
+        <div class="quiz-intro">
+          ${ART.bust('阿哲', 'calm', 'qi-bust')}
+          <h2>上次做到第 ${sv.i + 1} 題</h2>
+          <p class="muted">前面 ${sv.i} 題答對 ${sv.res.filter(Boolean).length} 題。要接著做，還是重新開始？</p>
+          <div class="btns">
+            <button type="button" class="btn ghost" data-act="fresh">重新開始</button>
+            <button type="button" class="btn primary" data-act="resume" data-key="enter">繼續作答（第 ${sv.i + 1} 題）</button>
+          </div>
+        </div>`;
+        navShow(true);
+        $('[data-act="resume"]', root).onclick = () => { i = sv.i; res = sv.res.slice(); det = Array.isArray(sv.det) ? sv.det.slice() : []; question(); };
+        $('[data-act="fresh"]', root).onclick = () => { Store.setAt(lesson.id, { q: null }); i = 0; res = []; det = []; question(); };
+        return;
+      }
       root.innerHTML = `
         <div class="quiz-intro">
           ${ART.bust('阿哲', rec ? 'happy' : 'calm', 'qi-bust')}
@@ -895,7 +931,7 @@
           <button type="button" class="btn primary" data-act="start" data-key="enter">${rec ? '重新挑戰' : '開始測驗'}</button>
         </div>`;
       navShow(true);
-      $('[data-act="start"]', root).onclick = () => { i = 0; res = []; det = []; if (Store.markRead(lesson.id)) refreshStatus(lesson.id); question(); };
+      $('[data-act="start"]', root).onclick = () => { i = 0; res = []; det = []; Store.setAt(lesson.id, { q: null }); if (Store.markRead(lesson.id)) refreshStatus(lesson.id); question(); };
     }
 
     function frame(q) {
@@ -914,6 +950,7 @@
 
     function finish(ok, ui, detail) {
       res[i] = ok; det[i] = detail;
+      if (i < n - 1) Store.setAt(lesson.id, { q: { i: i + 1, res: res.slice(), det: det.slice() } });
       const q = qs[i], last = i === n - 1;
       ui.actions.innerHTML = '';
       ui.fb.className = 'feedback ' + (ok ? 'ok' : 'no');
@@ -944,6 +981,7 @@
     function result() {
       const correct = res.filter(Boolean).length;
       const gain = Store.saveQuiz(lesson.id, correct, n);
+      Store.clearAt(lesson.id);
       const first = refreshStatus(lesson.id);
       const ratio = correct / n;
       const msg = ratio === 1 ? '全對！這一關你已經很熟了。' : ratio >= 0.6 ? '不錯喔，錯的那幾題看一下下面的回顧就穩了。' : '這一關算完成了。錯的題目點開下面的回顧看答案，弄懂了再往下走。';
@@ -970,7 +1008,7 @@
         </div>`;
       /* 結果卡片裡已經有下集預告和「下一關」按鈕，先把下方的上一關／下一關導覽藏起來，避免同一個連結出現兩次 */
       const nav = $('.lesson-nav'); if (nav) nav.hidden = true;
-      $('[data-act="retry"]', root).onclick = () => { i = 0; res = []; det = []; question(); };
+      $('[data-act="retry"]', root).onclick = () => { i = 0; res = []; det = []; Store.setAt(lesson.id, { q: null }); question(); };
     }
 
     intro();
@@ -1243,6 +1281,8 @@
     const el = document.getElementById('sec-' + sec); if (!el) return;
     $$('.sec[data-sec]').forEach((x) => { x.hidden = x !== el; });
     const wrap = el.closest('.lesson'); if (wrap) wrap.dataset.sec = sec;
+    /* 已經過關、也沒有做到一半的紀錄時不記（下次從漫畫開始） */
+    if (current.page === 'lesson' && (Store.status(current.id) !== 'done' || Store.atOf(current.id).sec)) Store.setAt(current.id, { sec });
     $$('#flow a').forEach((a) => {
       const on = a.dataset.sec === sec;
       a.classList.toggle('active', on);
@@ -1325,7 +1365,10 @@
       dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
       window.addEventListener('scroll', onReadScroll, { passive: true });
       window.scrollTo(0, 0);
-      showSec(sec || 'hook', false);
+      /* 網址沒指定哪一部分：打開上次停的地方，並把網址補上，重新整理也會停在同一處 */
+      const last = !sec && Store.atOf(l.id).sec;
+      if (last && last !== 'hook' && $('#sec-' + last)) { history.replaceState(null, '', `#/lesson/${encodeURIComponent(l.id)}/${last}`); lastHash = location.hash; }
+      showSec(sec || last || 'hook', !sec && !!last && last !== 'hook');
       focusPage();
       return;
     }

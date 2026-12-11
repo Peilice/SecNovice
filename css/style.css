@@ -767,6 +767,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
   .quiz-intro > p { grid-area: p; }
   .quiz-intro .chips { grid-area: c; justify-content: flex-start; margin: 10px 0 0; }
   .quiz-intro .btn { grid-area: btn; }
+  .quiz-intro .btns { grid-area: btn; flex-direction: column-reverse; align-items: stretch; gap: 10px; margin: 0; }
 }
 @media (min-width: 1200px) {
   .lesson[data-sec="core"], .lesson[data-sec="quiz"] { grid-template-columns: 172px minmax(0, 1fr) 280px; }
@@ -1415,3 +1416,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   .ex-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .ex-rt { flex-direction: column; gap: 0; }
 }
+
+/* 上課接著上次的進度（v163） */
+.p-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 14px; padding: 8px 14px; background: var(--sel-bg); border-radius: var(--r-chip); font-size: var(--fs-label); color: var(--ink); }
+.p-resume .link-btn { font-size: var(--fs-label); padding: 4px 0; }
