@@ -319,7 +319,7 @@ window.COMICS[102] = { panels: [
   { img: 'img/comics/l102-p3.webp?v=2', pos: 'right bottom', alt: '小安轉過身聳肩攤手，一臉不以為意',
     says: [{ t: '會不會是上一家廠商留下來的？名字叫 backup，看起來很正常啊。', at: 'left:8px;top:8px;max-width:60%', tail: 'dr' }] },
 
-  { img: 'img/comics/l102-p4.webp?v=2', pos: 'right bottom', alt: '螢幕特寫：一欄裡有兩個 0 被紅圈圈起來，阿哲的手指指著',
+  { img: 'img/comics/l102-p4.webp?v=3', pos: 'right bottom', alt: '筆電螢幕特寫：一欄裡有兩個 0 被紅圈圈起來，阿哲的手指指著',
     cap: '那一格寫著 0。小安往上翻，整個檔案裡第三格是 0 的只有兩行：root，還有 backup2。',
     says: [{ t: '你看它第三格。', at: 'left:8px;bottom:12px;max-width:44%', tail: 'dr' }] },
 
@@ -378,8 +378,8 @@ window.COMICS[201] = { panels: [
   { img: 'img/comics/l201-p1.webp', pos: 'center bottom', span: 3, alt: '小安坐在筆電前張大嘴巴，螢幕上的信件列表捲不完，桌上和地上的信封堆成小山',
     cap: '星期一早上，小安打開信箱，捲軸一路縮成一條細線。外包 SOC 上線第一個晚上，送來 300 封告警。', capAt: 'max-width:46%' },
 
-  { img: 'img/comics/l201-p2.webp', pos: 'center 30%', span: 2, alt: '娟姐從門口走進來，攤手介紹身旁抱著筆記本的小柔，小安坐在信封堆裡轉頭看她們',
-    says: [{ t: '這是信義門市的小柔。上次收銀機被勒索之後，她說想學資安，我就把她調來總部了。', at: 'left:38%;top:8px;max-width:40%', tail: 'dl' }] },
+  { img: 'img/comics/l201-p2.webp?v=3', pos: 'center 30%', span: 2, alt: '娟姐從窗邊的門口走進來，攤手介紹身旁抱著筆記本的小柔，小安坐在信封堆裡的筆電前轉頭看她們',
+    says: [{ t: '這是信義門市的小柔。上次收銀機被勒索之後，她說想學資安，我就把她調來總部了。', at: 'left:30%;top:8px;max-width:56%', tail: 'dl' }] },
 
   { img: 'img/comics/l201-p3.webp', pos: 'right bottom', alt: '小柔抱著筆記本，靦腆地笑著揮手打招呼',
     says: [{ t: '學長好！聽說你半年前也是什麼都不懂？', at: 'left:8px;top:8px;max-width:58%', tail: 'dr' }] },
@@ -421,11 +421,11 @@ window.COMICS[202] = { panels: [
 ] };
 
 window.COMICS[203] = { panels: [
-  { img: 'img/comics/l203-p1.webp', pos: 'center bottom', span: 2, alt: '麵包店門市，收銀台的結帳電腦跳出藍色盾牌通知，小魚嚇得雙手舉起往後縮',
+  { img: 'img/comics/l203-p1.webp?v=2', pos: 'center bottom', span: 2, alt: '從收銀台內側看：結帳電腦跳出藍色盾牌通知，小魚嚇得雙手舉起往後縮',
     cap: '小魚的結帳電腦上，EDR 跳出通知：已隔離可疑檔案 setup.exe。', capAt: 'max-width:50%' },
 
-  { img: 'img/comics/l203-p2.webp', pos: 'right bottom', alt: '小魚一臉委屈，把手機上的信轉過來給大家看',
-    says: [{ t: '我只是點了信裡的連結啊。信上寫『電子發票系統升級，請於今日完成更新』，看起來很正式。', at: 'left:8px;top:8px;max-width:62%', tail: 'dr' }] },
+  { img: 'img/comics/l203-p2.webp?v=3', pos: 'right bottom', alt: '小魚站在收銀台後面一臉委屈，把手機上的信轉過來給大家看',
+    says: [{ t: '我只是點了信裡的連結啊。信上寫『電子發票系統升級，請於今日完成更新』，看起來很正式。', at: 'left:8px;top:8px;max-width:90%', tail: 'dr' }] },
 
   { img: 'img/comics/l203-p3.webp?v=2', pos: 'right bottom', alt: '小柔雙手抓著識別證掛繩，緊張地發問',
     says: [{ t: '是病毒嗎？', at: 'left:12%;top:16%;max-width:50%', tail: 'dr' }] },
@@ -505,7 +505,7 @@ window.COMICS[301] = { panels: [
 ] };
 
 window.COMICS[302] = { panels: [
-  { img: 'img/comics/l302-p1.webp', pos: 'right bottom', span: 2, alt: '紙箱上的筆電畫面只剩幾行，灰色和淡藍色的色條一來一回交錯，阿哲的手放在觸控板上',
+  { img: 'img/comics/l302-p1.webp?v=2', pos: 'right bottom', span: 2, alt: '阿哲坐在紙箱前背對我們操作筆電，畫面只剩幾行，灰色和淡藍色的色條一來一回交錯',
     cap: '阿哲把清單過濾成只看 10.0.9.66。畫面一下子乾淨了：一個 SYN、一個回應、一個 SYN、一個回應……', capAt: 'max-width:52%' },
 
   { img: 'img/comics/l302-p2.webp?v=3', pos: 'right bottom', alt: '小安彎腰湊近筆電，用食指沿著螢幕一行一行往下數',
@@ -661,7 +661,7 @@ window.COMICS[501] = { panels: [
   { img: 'img/comics/l501-p2.webp?v=3', pos: 'center bottom', span: 2, alt: '小安坐在筆電前表情凝重，螢幕上是密密麻麻的紀錄列表，捲軸細得像一條線，桌上貼著好幾張便利貼',
     cap: '下午又來了六通。小安打開會員網站的登入紀錄，捲軸又縮成一條細線。', capAt: 'max-width:46%' },
 
-  { img: 'img/comics/l501-p3.webp', pos: 'center bottom', alt: '小安驚訝地指著筆電上的長條圖，深夜時段有一根特別高的紅色尖峰',
+  { img: 'img/comics/l501-p3.webp?v=3', pos: 'center bottom', alt: '小安驚訝地指著筆電上的長條圖，深夜時段有一根特別高的紅色尖峰',
     says: [{ t: '昨晚十一點到兩點，四萬多次登入，來自幾千個不同的 IP。大部分失敗，可是有 37 個成功了。', at: 'left:6px;top:6px;max-width:92%', tail: 'dr' }] },
 
   { img: 'img/comics/l501-p4.webp?v=2', pos: 'center bottom', alt: '小柔睜大眼睛，雙手摀著嘴，非常驚訝',
@@ -710,7 +710,7 @@ window.COMICS[503] = { panels: [
   { img: 'img/comics/l503-p4.webp?v=4', pos: 'center bottom', alt: '林小姐的背影，拿白板筆指著白板上的雲朵，雲朵下半部是機房大樓和伺服器，上半部是資料夾和鑰匙',
     cap: '林小姐：「雲端公司負責機房、硬體、他們的系統。可是資料夾要不要公開、誰拿得到鑰匙，是你們自己設定的。」', capAt: 'max-width:100%' },
 
-  { img: 'img/comics/l503-p5.webp?v=5', pos: 'center bottom', alt: '阿哲表情驚愕地往後仰，筆電螢幕上的程式碼中間有一把發光的金色鑰匙',
+  { img: 'img/comics/l503-p5.webp?v=7', pos: 'center bottom', alt: '阿哲表情驚愕地盯著筆電，螢幕上的程式碼中間有一把發光的金色鑰匙',
     cap: '阿哲在另一個視窗查到更糟的事：行銷公司的工程師，把能管理這個雲端帳號的存取金鑰，寫在程式碼裡，放上了公開的程式碼網站。', capAt: 'max-width:100%' },
 
   { img: 'img/comics/l503-p6.webp?v=2', pos: 'center bottom', span: 3, alt: '小柔抱著筆電垂頭喪氣，娟姐、小安、阿哲圍在會議桌旁看著筆電一臉凝重，前景是林小姐的背影',
