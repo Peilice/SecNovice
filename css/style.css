@@ -1355,7 +1355,6 @@ h1[tabindex="-1"]:focus { outline: none; }
 .gl-gh .cat-i { color: var(--cat-fg); align-self: center; }
 .gd-cat { display: inline-flex; align-items: center; gap: 6px; background: var(--cat-bg); color: var(--cat-fg); border-radius: var(--r-pill); padding: 3px 12px; font-weight: 600; }
 .gd-cat .gl-tag { margin-left: 4px; }
-.gl-card { border-top: 6px solid var(--cat-bg, var(--line)); }
 .gl-card .where .cat { display: inline-flex; align-items: center; gap: 4px; background: var(--cat-bg); color: var(--cat-fg); }
 /* 學過 */
 .gl-tag { display: inline-block; flex: none; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; color: var(--ok-d); background: var(--ok-bg); border-radius: var(--r-pill); padding: 1px 8px; margin-left: 8px; vertical-align: .25em; }
@@ -1375,7 +1374,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 .gd-coach .bust { width: 76px; }
 /* 手機：可收合清單 */
 .gl-acc { list-style: none; padding: 0; display: grid; gap: 8px; }
-.gl-item { border: 1.5px solid var(--line); border-left: 6px solid var(--cat-bg); border-radius: var(--r-inset); background: var(--paper); scroll-margin-top: 90px; }
+.gl-item { border: 1.5px solid var(--line); border-radius: var(--r-inset); background: var(--paper); scroll-margin-top: 90px; }
 .gl-item summary { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 56px; cursor: pointer; list-style: none; }
 .gl-item summary::-webkit-details-marker { display: none; }
 .gl-item summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-left: 4px; border-right: 2px solid var(--soft); border-bottom: 2px solid var(--soft); transform: rotate(45deg); transition: transform .2s; }
