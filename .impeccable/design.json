@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-12T00:23:01+08:00",
   "title": "Design System: 資安新手村 SecNovice",
   "extensions": {
     "colorMeta": {
@@ -457,6 +457,76 @@
           "#EFE3C3",
           "#F8F5EC"
         ]
+      },
+      "panel-warm": {
+        "role": "neutral",
+        "displayName": "暖色面板 Warm Panel",
+        "tonalRamp": [
+          "#402D0C",
+          "#7B540E",
+          "#BD7C0A",
+          "#FEA406",
+          "#F4B74D",
+          "#F1CD8E",
+          "#F3E2C3",
+          "#FAF4EB"
+        ]
+      },
+      "hover-warm": {
+        "role": "neutral",
+        "displayName": "暖色滑過 Warm Hover",
+        "tonalRamp": [
+          "#342A19",
+          "#614C29",
+          "#917035",
+          "#C29342",
+          "#CBAC76",
+          "#D9C6A6",
+          "#E8DFCF",
+          "#F6F3EE"
+        ]
+      },
+      "disabled": {
+        "role": "neutral",
+        "displayName": "停用灰 Disabled",
+        "tonalRamp": [
+          "#2A2823",
+          "#4C483E",
+          "#6F6958",
+          "#928972",
+          "#ABA596",
+          "#C5C2B9",
+          "#DEDDD8",
+          "#F3F3F1"
+        ]
+      },
+      "xp-bg": {
+        "role": "tertiary",
+        "displayName": "XP 徽章底 XP Badge",
+        "tonalRamp": [
+          "#402D0C",
+          "#7B520E",
+          "#BD790A",
+          "#FEA006",
+          "#F4B54D",
+          "#F1CB8E",
+          "#F3E1C3",
+          "#FAF4EB"
+        ]
+      },
+      "xp-fg": {
+        "role": "tertiary",
+        "displayName": "XP 徽章字 XP Text",
+        "tonalRamp": [
+          "#3C2411",
+          "#724118",
+          "#AD5D1A",
+          "#E8791C",
+          "#E59A5C",
+          "#E8BC97",
+          "#EFD9C7",
+          "#F8F2EC"
+        ]
       }
     },
     "typographyMeta": {
@@ -635,7 +705,7 @@
     {
       "name": "本關筆記 Lesson Notes",
       "kind": "card",
-      "refersTo": "notes",
+      "refersTo": "side-panel",
       "description": "課程頁右欄：學習目標與本關術語。",
       "html": "<aside class=\"ds-notes\"><h4>這一關要學會</h4><ol><li class=\"done\">分辨釣魚信的破綻</li><li>知道該向誰回報</li></ol><h4>本關術語</h4><details><summary><b>Phishing</b> 釣魚</summary><p>假冒可信對象騙你點連結或給資料。</p></details></aside>",
       "css": ".ds-notes{font-family:system-ui, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;background:#fff;border:2px solid #E4E2DC;border-radius:22px;padding:18px;max-width:280px;color:#22223B}.ds-notes h4{font-family:Huninn, 'Noto Sans TC', system-ui, sans-serif;font-weight:400;font-size:16.5px;margin:0 0 8px}.ds-notes ol{margin:0 0 16px;padding-left:20px;font-size:15px}.ds-notes li.done::marker{color:#218556}.ds-notes summary{cursor:pointer;font-size:15px;padding:6px 0}.ds-notes summary:hover{color:#B4461F}.ds-notes p{background:#F4F3EF;border-radius:12px;padding:8px 10px;font-size:13.5px;margin:4px 0}.ds-notes summary:focus-visible{outline:3px solid #F26B3A;outline-offset:2px}"
@@ -675,7 +745,7 @@
   ],
   "narrative": {
     "northStar": "連載漫畫裡的學習 app",
-    "overview": "網站有兩種畫面語言，而且刻意分開。**故事**用漫畫講：Gemini 生成的手繪感分鏡圖，加上粗墨線外框、黃色旁白框、白底黑框的對話泡泡，讀起來像一本連載。**課程**用互動學習 app 上：一次只講一個重點的播放器、厚底邊會往下沉的按鈕、答題當下變色的選項，加上從角色口中說出的回饋。兩者共用同一支墨色線條和同一組米白底色，所以切換時不會像換了一個網站。\n\n整體密度偏寬鬆、溫和。畫面上永遠只有一個主要動作，主色橘只出現在那個動作上。角色（小安、阿哲等 7 人）是情緒的載體：答對時笑、答錯時擔心，取代大部分的圖示和裝飾。\n\n刻意避開的東西（使用者確認過）：軟木板、牛皮紙、膠帶、印章、打字機字體、「CASE 08｜」這類案件編號標籤、歪斜的卡片、制式的行銷文案、裝飾性 emoji 圖示。這些都會讓畫面有很重的 AI 感。",
+    "overview": "**Creative North Star: \"連載漫畫裡的學習 app\"**\n\n網站有兩種畫面語言，而且刻意分開。**故事**用漫畫講：Gemini 生成的手繪感分鏡圖，加上粗墨線外框、黃色旁白框、白底黑框的對話泡泡，讀起來像一本連載。**課程**用互動學習 app 上：一次只講一個重點的播放器、厚底邊會往下沉的按鈕、答題當下變色的選項，加上從角色口中說出的回饋。兩者共用同一支墨色線條和同一組米白底色，所以切換時不會像換了一個網站。\n\n整體密度偏寬鬆、溫和。畫面上永遠只有一個主要動作，主色橘只出現在那個動作上。角色（小安、阿哲等 7 人）是情緒的載體：答對時笑、答錯時擔心，取代大部分的圖示和裝飾。\n\n刻意避開的東西（使用者確認過）：軟木板、牛皮紙、膠帶、印章、打字機字體、「CASE 08｜」這類案件編號標籤、歪斜的卡片、制式的行銷文案、裝飾性 emoji 圖示。這些都會讓畫面有很重的 AI 感。",
     "keyCharacteristics": [
       "粗墨線（ink #22223B）是唯一的強調線條：漫畫格框、播放器外框、對話泡泡都用它。",
       "厚底邊「實體按鈕」：零模糊的下緣色塊，按下時往下沉。",
@@ -723,7 +793,8 @@
       "Do 桌機寬螢幕把多出來的空間拿來放有用的資訊，例如本關筆記、模擬考的作答進度、辭典的詳細內容。",
       "Do 寬內容頁的頂端列、內容、頁尾對齊同一條左邊緣（1360px 容器）。",
       "Do 用文字標籤（「怎麼開始」「注意」）或角色頭像取代裝飾性 emoji。",
-      "Do 角色外型照設定圖：淺膚色、鼻子只畫線條。"
+      "Do 角色外型照設定圖：淺膚色、鼻子只畫線條。",
+      "Do 觸控裝置（`pointer: coarse`）上所有可點的東西至少 40px 高：小連結用 padding 撐大、等量負 margin 抵銷，看起來的大小和位置不變。"
     ],
     "donts": [
       "Don't 加紙張、材質、膠帶、印章、打字機字體這類道具感裝飾，也不要歪斜的卡片。",
@@ -732,7 +803,9 @@
       "Don't 對 Huninn 設粗體。",
       "Don't 讓漫畫的對話框或旁白蓋住角色的臉。",
       "Don't 在卡片裡再套一層卡片（播放器裡不再加灰框）。",
-      "Don't 把白字放在 crust（#F26B3A）上：對比只有 3.0:1。橘底白字一律用 action。"
+      "Don't 把白字放在 crust（#F26B3A）上：對比只有 3.0:1。橘底白字一律用 action。",
+      "Don't 用 crust 當文字色或 focus 外框（白底和米色底都不到 3:1）；要橘色字用 crust-t，外框用 action。",
+      "Don't 用浮動 toast 報告結果：手機上會蓋住按鈕，結果寫在卡片裡。"
     ]
   }
 }
