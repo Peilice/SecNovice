@@ -112,6 +112,7 @@
       ['title', 'teaser', 'story', 'core', 'versus', 'takeaways', 'cliff', 'terms', 'quiz'].forEach((f) => { if (l[f] == null) warn(`關卡 ${k} 少了 ${f}`); });
       (l.terms || []).forEach((t) => { if (!G[t]) warn(`關卡 ${k} 的術語「${t}」不在 glossary.js 裡`); });
       (l.quiz || []).forEach((q, i) => { if (!QUIZ[q.type] && !LZ.kinds[q.type]) warn(`關卡 ${k} 第 ${i + 1} 題的題型「${q.type}」沒有對應的程式`); });
+      (l.challenge || []).forEach((q, i) => { if (!QUIZ[q.type] && !LZ.kinds[q.type]) warn(`關卡 ${k} 進階挑戰第 ${i + 1} 題的題型「${q.type}」沒有對應的程式`); });
       if (l.goalAt && (!l.goals || l.goalAt.length !== l.goals.length)) warn(`關卡 ${k} 的 goalAt 有 ${l.goalAt.length} 個，goals 有 ${(l.goals || []).length} 個，要一樣多`);
       (l.goalAt || []).forEach((n, g) => { if (!(Number.isInteger(n) && n >= 0 && n < (STEPS[l.id] || []).length)) warn(`關卡 ${k} 的 goalAt 第 ${g + 1} 個（${n}）不在上課步驟的範圍內（共 ${(STEPS[l.id] || []).length} 步，從 0 數）`); });
       (STEPS[l.id] || []).forEach((s, i) => { if (!STEP_KINDS[s.kind] && !LZ.kinds[s.kind]) warn(`關卡 ${k} 第 ${i + 1} 個上課步驟的 kind「${s.kind}」沒有對應的程式`); });
@@ -560,6 +561,8 @@
     const goalStep = !l.goals ? [] : sideGoals
       ? [{ kind: 'info', coach: 'zhe-calm', say: `這一關要學會${zhNum(l.goals.length)}件事，寫在右邊的「這一關要學會」。\n${l.goalAt && STEPS[l.id] ? '等一下會一件一件教，教完一件就打勾一件。' : '整關上完，這幾件事就會打勾。'}` }]
       : [{ kind: 'info', coach: 'zhe-calm', say: '這一關要學會的事：\n' + l.goals.map((g, k) => `${NUM[k] || (k + 1) + '.'} ${g}`).join('\n') }];
+    /* 已經會的人可以直接跳到測驗（#15：上面的分頁本來就能跳，但不容易注意到） */
+    if (goalStep.length && l.quiz && l.quiz.length) goalStep[0].html = `<p class="p-skip"><a href="#/lesson/${encodeURIComponent(l.id)}/quiz">這些都會了？直接去測驗 →</a></p>`;
     const steps = goalStep.concat(STEPS[l.id] ? STEPS[l.id].slice() : autoSteps(l), [{ kind: 'versus' }, { kind: 'done' }]);
     root.innerHTML = `
       <div class="p-top"><span class="p-count" id="p-count"></span><div class="pbar" aria-hidden="true"><i id="pb"></i></div></div>
@@ -886,8 +889,13 @@
   H.quiz = QUIZ; H.qLabel = qLabel;
 
   function Quiz(lesson, root) {
-    const qs = lesson.quiz, n = qs.length;
+    /* 進階挑戰（lesson.challenge）：沿用同一套作答畫面，但不存進度、不算分、不加 XP */
+    const MAIN = lesson.quiz, CH = lesson.challenge || [];
+    let qs = MAIN, n = qs.length, ch = false;
     let i = 0, res = [], det = [];
+    const useMain = () => { ch = false; qs = MAIN; n = qs.length; };
+    const chBtn = (cls) => CH.length ? `<button type="button" class="btn ${cls}" data-act="ch">進階挑戰 ${CH.length} 題（不算分）</button>` : '';
+    const bindCh = () => { const b = $('[data-act="ch"]', root); if (b) b.onclick = () => { ch = true; qs = CH; n = qs.length; i = 0; res = []; det = []; question(); }; };
     /* 作答中把下方的「上一關／下一關」藏起來，只在開始畫面顯示 */
     const navShow = (on) => { const nav = $('.lesson-nav'); if (nav) nav.hidden = !on; };
     /* 鍵盤：數字鍵選選項、Enter 按這個畫面的主要按鈕（只在測驗分頁顯示時生效） */
@@ -929,16 +937,20 @@
           <p class="muted">${rec ? '這一關已經過了，重玩會保留最好的那次成績。' : '一題一個畫面，答錯沒關係，玩完就過關。'}</p>
           <ul class="chips"><li>${n} 題</li><li>約 2 分鐘</li>${types.map((t) => `<li>${t}</li>`).join('')}
             ${rec ? `<li>最佳紀錄 ${rec.best}/${rec.total}</li>` : ''}</ul>
-          <button type="button" class="btn primary" data-act="start" data-key="enter">${rec ? '重新挑戰' : '開始測驗'}</button>
+          <div class="btns">
+            ${rec ? chBtn('ghost') : ''}
+            <button type="button" class="btn primary" data-act="start" data-key="enter">${rec ? '重新挑戰' : '開始測驗'}</button>
+          </div>
         </div>`;
       navShow(true);
-      $('[data-act="start"]', root).onclick = () => { i = 0; res = []; det = []; Store.setAt(lesson.id, { q: null }); if (Store.markRead(lesson.id)) refreshStatus(lesson.id); question(); };
+      bindCh();
+      $('[data-act="start"]', root).onclick = () => { useMain(); i = 0; res = []; det = []; Store.setAt(lesson.id, { q: null }); if (Store.markRead(lesson.id)) refreshStatus(lesson.id); question(); };
     }
 
     function frame(q) {
       root.innerHTML = `
         <div class="quiz-top">
-          <span class="qtype">${qLabel(q.type)}</span>
+          <span class="qtype">${ch ? '進階挑戰・' : ''}${qLabel(q.type)}</span>
           <div class="dots" aria-hidden="true">${qs.map((_, k) => `<i class="${k < i ? (res[k] ? 'ok' : 'no') : k === i ? 'cur' : ''}"></i>`).join('')}</div>
           <span class="qnum">第 ${i + 1} / ${n} 題</span>
         </div>
@@ -951,7 +963,7 @@
 
     function finish(ok, ui, detail) {
       res[i] = ok; det[i] = detail;
-      if (i < n - 1) Store.setAt(lesson.id, { q: { i: i + 1, res: res.slice(), det: det.slice() } });
+      if (!ch && i < n - 1) Store.setAt(lesson.id, { q: { i: i + 1, res: res.slice(), det: det.slice() } });
       const q = qs[i], last = i === n - 1;
       ui.actions.innerHTML = '';
       ui.fb.className = 'feedback ' + (ok ? 'ok' : 'no');
@@ -964,7 +976,7 @@
           <button type="button" class="btn primary" data-act="next" data-key="enter">${last ? '看結果' : '下一題 →'}</button>
         </div>`;
       const btn = $('[data-act="next"]', ui.fb);
-      btn.onclick = () => { if (last) result(); else { i++; question(); } };
+      btn.onclick = () => { if (last) (ch ? chResult() : result()); else { i++; question(); } };
       btn.focus({ preventScroll: true });
       ui.fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
@@ -1004,12 +1016,39 @@
           </aside>
           <div class="btns">
             <button type="button" class="btn ghost" data-act="retry">再挑戰一次</button>
+            ${chBtn('ghost')}
             ${next ? `<a class="btn primary" href="#/lesson/${encodeURIComponent(next.id)}">下一關：${esc(next.title)} →</a>` : '<a class="btn primary" href="#/">回首頁看成果</a>'}
           </div>
         </div>`;
       /* 結果卡片裡已經有下集預告和「下一關」按鈕，先把下方的上一關／下一關導覽藏起來，避免同一個連結出現兩次 */
       const nav = $('.lesson-nav'); if (nav) nav.hidden = true;
-      $('[data-act="retry"]', root).onclick = () => { i = 0; res = []; det = []; Store.setAt(lesson.id, { q: null }); question(); };
+      $('[data-act="retry"]', root).onclick = () => { useMain(); i = 0; res = []; det = []; Store.setAt(lesson.id, { q: null }); question(); };
+      bindCh();
+    }
+
+    /* 進階挑戰的結果：只顯示分數和錯題，不存紀錄 */
+    function chResult() {
+      const correct = res.filter(Boolean).length;
+      const wrong = qs.map((q, k) => ({ q, k })).filter((x) => !res[x.k]);
+      const next = LESSONS[lesson.no];
+      root.innerHTML = `
+        <div class="result">
+          ${ART.bust('阿哲', correct === n ? 'happy' : 'calm', 'res-bust')}
+          <div class="score">${correct}<small> / ${n} 題答對</small></div>
+          <p>${correct === n ? '進階題也全對，這一關你是真的懂了。' : '進階題比較難，答錯很正常。看一下下面的回顧，想通了就是你的。'}</p>
+          <p class="xp-gain">進階挑戰不算分，這一關的成績不受影響</p>
+          ${wrong.length ? `<div class="review"><h3 class="rv-h">錯題回顧<small>點開看答案</small></h3><ul class="rv-list">${wrong.map(({ q, k }) =>
+            `<li><details><summary><strong>第 ${k + 1} 題：</strong>${esc(plain(q.q))}</summary>
+              <div class="rv-body">${det[k] || ''}${q.explain ? `<p class="rv-ex"><strong>阿哲補一句：</strong>${md(q.explain)}</p>` : ''}</div></details></li>`).join('')}</ul></div>` : ''}
+          <div class="btns">
+            <button type="button" class="btn ghost" data-act="ch">再挑戰進階題</button>
+            <button type="button" class="btn ghost" data-act="main">回到這關的測驗</button>
+            ${next ? `<a class="btn primary" href="#/lesson/${encodeURIComponent(next.id)}">下一關：${esc(next.title)} →</a>` : '<a class="btn primary" href="#/">回首頁看成果</a>'}
+          </div>
+        </div>`;
+      const nav = $('.lesson-nav'); if (nav) nav.hidden = true;
+      bindCh();
+      $('[data-act="main"]', root).onclick = () => { useMain(); intro(); };
     }
 
     intro();

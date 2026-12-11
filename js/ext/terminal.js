@@ -671,12 +671,22 @@
     return hit.map((n) => prefix + n);
   }
 
+  /* 找不到指令時的提示（#16）：打到大寫、全形字的人最常卡在這裡（手機輸入法會自動變大寫） */
+  function notFoundTip(cmd) {
+    if (/[\uFF01-\uFF5E\u3000]/.test(cmd)) {
+      const half = cmd.replace(/[\uFF01-\uFF5E]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\u3000/g, ' ');
+      return `\n（打到全形字了。請把輸入法切成半形再打一次，例如 ${half}）`;
+    }
+    if (cmd !== cmd.toLowerCase() && CMDS[cmd.toLowerCase()]) return `\n（Linux 的指令要分大小寫，試試小寫的 ${cmd.toLowerCase()}）`;
+    if (/[\u4e00-\u9fff]/.test(cmd)) return '\n（指令都是英文的。打 help 看看有哪些指令可以用）';
+    return /^[a-z]+$/.test(cmd) ? '\n（模擬終端機只認得常用指令，打 help 看看有哪些）' : '';
+  }
   function exec(argv, io, m) {
     if (!argv.length) return R();
     const [cmd, ...args] = argv;
     if (args.includes('--help') && cmd !== 'sudo') return R(HELP[cmd] || `${cmd}：模擬環境沒有這個指令的說明。`);
     const fn = CMDS[cmd];
-    if (!fn) return ERR(`${cmd}: command not found${/^[a-z]+$/.test(cmd) ? '\n（模擬終端機只認得常用指令，打 help 看看有哪些）' : ''}`, 127);
+    if (!fn) return ERR(`${cmd}: command not found${notFoundTip(cmd)}`, 127);
     return fn(args, io, m);
   }
 

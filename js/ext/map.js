@@ -197,12 +197,24 @@
     }
     const sel = rows.find((r) => same(r.m.id, st.sel));
     panel.innerHTML = sel ? detailView(sel, rows, H) : indexView(rows, H, opts);
-    if (sel) { panel.scrollTop = 0; return; }
+    /* 面板在框裡捲動時，底部提示「還有幾條路線」（#14：清單後半段不容易發現） */
+    panel.insertAdjacentHTML('beforeend', '<div class="mp-fade" hidden><button type="button" class="mp-down" data-down></button></div>');
+    if (sel) { panel.scrollTop = 0; fade(); return; }
     const here = H.$('.mp-list .here', panel);
     if (here && panel.scrollHeight > panel.clientHeight) {
       const pr = panel.getBoundingClientRect(), hr = here.getBoundingClientRect();
       if (hr.bottom > pr.bottom - 12) panel.scrollTop += hr.bottom - pr.bottom + pr.height / 3;
     }
+    fade();
+  }
+  function fade() {
+    const panel = document.getElementById('mp-panel'), f = panel && panel.querySelector('.mp-fade'); if (!f) return;
+    const rest = panel.scrollHeight - panel.clientHeight - panel.scrollTop;
+    f.hidden = rest < 24;
+    if (f.hidden) return;
+    const edge = panel.getBoundingClientRect().bottom - 56;
+    const n = [...panel.querySelectorAll('.mp-list:not(.links) > li')].filter((li) => li.getBoundingClientRect().bottom > edge).length;
+    f.firstChild.textContent = n ? `還有 ${n} 條路線 ↓` : '往下還有內容 ↓';
   }
 
   SN.worldMap = {
@@ -227,6 +239,7 @@
       root.addEventListener('click', (e) => {
         const t = e.target.closest('button'); if (!t) return;
         if ('warm' in t.dataset) { if (H.openWarmup) H.openWarmup(); return; }
+        if ('down' in t.dataset) { panel.scrollBy({ top: panel.clientHeight * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
         if (t.dataset.tab) { st.tab = t.dataset.tab; draw(H); return; }
         if ('back' in t.dataset) { st.sel = null; draw(H); return; }
         if (t.dataset.mod) {
@@ -239,6 +252,8 @@
       const edge = () => stg.classList.toggle('more', sc.scrollWidth - sc.clientWidth - sc.scrollLeft > 40);
       sc.addEventListener('scroll', edge, { passive: true });
       new ResizeObserver(edge).observe(sc);
+      panel.addEventListener('scroll', fade, { passive: true });
+      new ResizeObserver(fade).observe(panel);
       more.addEventListener('click', () => sc.scrollBy({ left: sc.clientWidth * 0.8, behavior: 'smooth' }));
       root.addEventListener('mouseover', (e) => {
         const m = e.target.closest('.mp-list [data-mod]'); if (m) hi(m.dataset.mod, true);
