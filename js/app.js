@@ -34,6 +34,22 @@
 
   /* ---------- 工具 ---------- */
   const $ = (s, r = document) => r.querySelector(s);
+  /* 回饋出現後把它捲進畫面：底部要讓出底部分頁列，但最多只捲到 keep（題目）頂到頂端列下方，題目不會被頂端列切掉（critique 12-13 F3） */
+  /* 對錯不能只靠紅綠框（色弱、螢幕閱讀器）：按鈕後面加 ✓／✗ 和一段唸得出來的字（critique 12-13 F7） */
+  function mark(el, good, sr) {
+    el.classList.add(good ? 'right' : 'wrong');
+    if (!$('.mk', el)) el.insertAdjacentHTML('beforeend', `<span class="mk" aria-hidden="true">${good ? '✓' : '✗'}</span><span class="sr">（${sr || (good ? '正確答案' : '你選的，不對')}）</span>`);
+  }
+  function reveal(el, keep) {
+    const hdr = document.querySelector('.site-header'), nav = document.querySelector('.main-nav');
+    const top = (hdr ? hdr.getBoundingClientRect().bottom : 0) + 12;
+    const nr = nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect() : null;
+    const bottom = (nr && nr.top > innerHeight / 2 ? nr.top : innerHeight) - 12;
+    let dy = el.getBoundingClientRect().bottom - bottom;
+    if (dy <= 0) return;
+    if (keep) dy = Math.min(dy, Math.max(0, keep.getBoundingClientRect().top - top));
+    if (dy > 0) window.scrollBy({ top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonById = (id) => LESSONS.find((l) => sameId(l.id, id));
@@ -244,7 +260,7 @@
         <button type="button" class="wu-x" data-wu-close aria-label="關閉熱身">✕</button>
         <p class="wu-kicker">00．熱身</p>
         <h2 class="wu-h" id="wu-h">老闆寄信要你匯 80 萬，你會匯嗎？</h2>
-        <p class="sub">在信上點出你覺得怪的地方，找到三個就過關（信裡一共藏了四個）。</p>
+        <p class="sub">在信上點出你覺得怪的地方，找到三個就過關（信裡一共藏了五個）。</p>
         <div class="play">
           <div class="scene" id="scene">
             <div class="talk" id="talk" aria-live="polite"><img class="talk-face" id="talk-face" src="${ART.src('阿哲', 'calm')}" alt="" width="320" height="320"><b>阿哲</b><span id="say">先別急著匯。<br>這封信從寄件人開始，一行一行看。</span></div>
@@ -263,7 +279,7 @@
               <p><button type="button" class="t" data-no="稱呼很正常。詐騙信通常也寫得很客氣。">美玲你好，</button></p>
               <p>我們跟新的麵粉廠商簽約了，第一筆貨款 80 萬，<button type="button" class="t" data-k="account">請匯到下面這個新帳戶，之前那個不要再用了</button>：</p>
               <span class="acct">○○銀行 0000-000-000000（示意）</span>
-              <p><button type="button" class="t" data-k="secret">這件事還在談，先不要跟其他人說</button>，匯完回信給我就好。<button type="button" class="t" data-no="說在開會很常見。不過你可以想想：為什麼不能打電話確認？">我在開會，不方便接電話。辛苦了</button></p>
+              <p><button type="button" class="t" data-k="secret">這件事還在談，先不要跟其他人說</button>，匯完回信給我就好。<button type="button" class="t" data-k="phone">我在開會，不方便接電話</button>。辛苦了</p>
             </div>
             <div class="hook-foot"><span>山貓烘焙是虛構的公司</span><button type="button" class="link-btn" id="give">直接看答案</button></div>
             <div class="hook-result">
@@ -310,39 +326,41 @@
       domain: '對！真的網域是 .com.tw，這封是 .co。只差一點，就是別人的信箱。',
       urgent: '沒錯，「急」是這種信最愛用的字。人一急就不會停下來查。',
       account: '這個最關鍵。突然要你匯到新帳戶，是這類詐騙最常見的特徵。',
-      secret: '對。正常付款不會叫你瞞著別人。叫你保密，就是不想讓你找人確認。'
+      secret: '對。正常付款不會叫你瞞著別人。叫你保密，就是不想讓你找人確認。',
+      phone: '對。先說好「不能打電話」，你就沒辦法用電話跟本人確認。這招和叫你保密是同一個目的。'
     };
     /* 過關畫面列出沒找到的破綻時用的說明（信會被收起來，所以要把原文和原因寫出來） */
     const WHY = {
       domain: '寄件人的網域是 .co，公司真正的網域是 .com.tw。只差一點，就是別人的信箱。',
       urgent: '標題寫「急」、限今天付款。人一急，就不會停下來查。',
       account: '突然要你匯到新帳戶，是這類詐騙最常見的特徵。',
-      secret: '正常付款不會叫你瞞著別人。叫你保密，就是不想讓你找人確認。'
+      secret: '正常付款不會叫你瞞著別人。叫你保密，就是不想讓你找人確認。',
+      phone: '先說「不方便接電話」，是要擋掉你打電話跟本人確認。遇到要匯款，一定要用你原本知道的電話打過去問。'
     };
     const scene = $('#scene'), say = $('#say'), talk = $('#talk');
     const bars = $$('#segbar i'), cnt = $('#hook-cnt');
     let n = 0, t0 = 0, over = false;
     /* 一句一行：句號、驚嘆號、問號後面換行 */
     const speak = (txt, face) => { say.innerHTML = mdSay(txt); $('#talk-face').src = ART.src('阿哲', face.replace(/^zhe-/, '')); reflow(talk, 'pop'); };
-    const hit = (el) => { el.classList.add('hit'); el.setAttribute('aria-disabled', 'true'); n++; bars.forEach((b, i) => b.classList.toggle('on', i < n)); cnt.textContent = n > 3 ? '4 個全部找到' : `已找到 ${n} / 3`; };
+    const hit = (el) => { el.classList.add('hit'); el.setAttribute('aria-disabled', 'true'); n++; bars.forEach((b, i) => b.classList.toggle('on', i < n)); cnt.textContent = n > 3 ? `找到 ${n} 個` : `已找到 ${n} / 3`; };
     const finish = (gave) => {
       if (over) return;
       over = true;
       const found = n;
       const missed = $$('.t[data-k]:not(.hit)', hook);
       missed.forEach(hit);
-      cnt.textContent = gave ? '四個破綻都列在下面' : found >= 4 ? '四個全部找到' : `你找到 ${found} 個，${missed.length > 1 ? '其他的' : `第 ${found + 1} 個`}列在下面`;
+      cnt.textContent = gave ? '五個破綻都列在下面' : found >= 5 ? '五個全部找到' : `你找到 ${found} 個，${missed.length > 1 ? '其他的' : `第 ${found + 1} 個`}列在下面`;
       /* 信會被收起來換成過關畫面，所以把沒找到的破綻（看答案時是全部）列在過關畫面上 */
       const list = gave ? $$('.t[data-k]', hook) : missed, box = $('#wu-miss');
       if (list.length) {
-        box.innerHTML = `<p class="wu-miss-h">${gave ? '這封信的四個破綻' : missed.length > 1 ? `你漏掉的 ${missed.length} 個破綻` : '你漏掉的那一個破綻'}</p>
+        box.innerHTML = `<p class="wu-miss-h">${gave ? '這封信的五個破綻' : missed.length > 1 ? `你漏掉的 ${missed.length} 個破綻` : '你漏掉的那一個破綻'}</p>
           <ul>${list.map((el) => `<li><b>「${esc(el.textContent.trim())}」</b>${esc(WHY[el.dataset.k] || '')}</li>`).join('')}</ul>`;
         box.hidden = false;
       }
       if (gave) {
         $('#r-big').textContent = '答案在這裡';
         $('#r-txt').textContent = `這種手法叫做「社交工程」，${lessonLabel(HOOK_LESSON) || '後面的關卡'}會講完整的招數，還有收到時第一步該做什麼。`;
-        speak('沒關係，第一次看很正常。記住這四個地方，下次就不會上當。', 'zhe-calm');
+        speak('沒關係，第一次看很正常。記住這五個地方，下次就不會上當。', 'zhe-calm');
       } else {
         scene.classList.add('happy');
         const s = Math.max(1, Math.round((performance.now() - t0) / 1000));
@@ -362,7 +380,7 @@
   }
 
   /* ---------- 給擴充用的工具箱：擴充的題型、步驟、區塊、頁面都會拿到這個物件 ---------- */
-  const H = { $, $$, esc, md, mdSay, mdi, plain, shuffle, shuffleIdx, reflow, ART, G, CATS, Store, lessons: LESSONS, modules: MODULES,
+  const H = { $, $$, reveal, esc, md, mdSay, mdi, plain, shuffle, shuffleIdx, reflow, ART, G, CATS, Store, lessons: LESSONS, modules: MODULES,
     lessonById, lessonLabel, modOf, toast: (m) => toast(m), openWarmup: () => openWarmup() };
 
   /* ---------- 課程內容區塊（core 和上課步驟裡使用）----------
@@ -495,8 +513,8 @@
       pick: (s, b, c) => { $$('[aria-pressed]', c.stage).forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); return true; },
       check: (s, c) => {
         const sel = $('[aria-pressed="true"]', c.stage), o = s.opts[+sel.dataset.k], right = s.opts.find((x) => x.ok);
-        const ok = !!o.ok; sel.classList.add(ok ? 'right' : 'wrong');
-        if (!ok) $(`.opt[data-k="${s.opts.indexOf(right)}"]`, c.stage).classList.add('right');
+        const ok = !!o.ok; mark(sel, ok, ok ? '你選的，答對了' : '');
+        if (!ok) mark($(`.opt[data-k="${s.opts.indexOf(right)}"]`, c.stage), true);
         return { ok, why: ok ? md(o.why || '') + (s.good ? PBR + md(s.good) : '') : `${md(o.why || '')}${PBR}答案是「${mdi(right.t)}」。` };
       }
     },
@@ -507,13 +525,17 @@
       check: (s, c) => {
         const btns = $$('.opt', c.stage);
         const ok = btns.every((x) => (x.getAttribute('aria-pressed') === 'true') === !!s.opts[+x.dataset.k].ok);
-        btns.forEach((x) => { if (s.opts[+x.dataset.k].ok) x.classList.add('right'); else if (x.getAttribute('aria-pressed') === 'true') x.classList.add('wrong'); });
-        return { ok, why: md(ok ? s.good : s.bad) };
+        const on = (x) => x.getAttribute('aria-pressed') === 'true';
+        btns.forEach((x) => { if (s.opts[+x.dataset.k].ok) mark(x, true, on(x) ? '該選，你選了' : '該選，你漏選了'); else if (on(x)) mark(x, false, '不該選，你選了'); });
+        const miss = btns.filter((x) => s.opts[+x.dataset.k].ok && !on(x)), extra = btns.filter((x) => !s.opts[+x.dataset.k].ok && on(x));
+        const list = (a) => a.map((x) => `「${mdi(s.opts[+x.dataset.k].t)}」`).join('');
+        const tell = ok ? '' : PBR + [miss.length ? `漏選了${list(miss)}` : '', extra.length ? `多選了${list(extra)}` : ''].filter(Boolean).join('；') + '。';
+        return { ok, why: md(ok ? s.good : s.bad) + tell };
       }
     },
     flip: {
       actLabel: '繼續',
-      render: (s) => `${s.pre || ''}<p class="q">${md(s.q)}</p>${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ''}<div class="flips">${s.cards.map((cd, k) =>
+      render: (s) => `${s.pre || ''}<p class="q">${md(s.q)}</p>${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ''}<p class="flip-all"><button type="button" class="link-btn" data-flip-all>全部翻開</button></p><div class="flips">${s.cards.map((cd, k) =>
         `<div class="flip" role="button" tabindex="0" aria-expanded="false" data-k="${k}"><div class="in">
           <div class="f"><span class="n">${k + 1}</span><span class="ft">${mdi(cd.t)}</span><small>點我翻面</small></div>
           <div class="b"><strong>${mdi(cd.t)}</strong><span>${md(cd.d)}</span></div></div></div>`).join('')}</div>`,
@@ -525,7 +547,8 @@
         if (seen.size === s.cards.length) { c.setBottom('good', '都翻過了', md(s.good || '這幾個重點記起來，測驗會用到。')); c.ready(); }
       },
       wait: (s, c) => `還有 ${s.cards.length - (c.state.flipped ? c.state.flipped.size : 0)} 張沒翻`,
-      click(s, e, c) { this.open(s, e.target.closest('.flip'), c); },
+      /* 已經懂的人不用一張一張點：「全部翻開」（critique 12-13 F17） */
+      click(s, e, c) { if (e.target.closest('[data-flip-all]')) { $$('.flip', c.stage).forEach((cd) => this.open(s, cd, c)); e.target.closest('.flip-all').remove(); return; } this.open(s, e.target.closest('.flip'), c); },
       keydown(s, e, c) { const cd = e.target.closest('.flip'); if (cd && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this.open(s, cd, c); } }
     },
     url: {
@@ -534,8 +557,8 @@
       pick: (s, b, c) => { $$('[aria-pressed]', c.stage).forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); return true; },
       check: (s, c) => {
         const sel = $('[aria-pressed="true"]', c.stage), k = +sel.dataset.k;
-        const ok = !!s.segs[k].ok; sel.classList.add(ok ? 'right' : 'wrong');
-        if (!ok) $(`.seg[data-k="${s.segs.findIndex((g) => g.ok)}"]`, c.stage).classList.add('right');
+        const ok = !!s.segs[k].ok; mark(sel, ok, ok ? '你選的，答對了' : '');
+        if (!ok) mark($(`.seg[data-k="${s.segs.findIndex((g) => g.ok)}"]`, c.stage), true);
         return { ok, why: md(ok ? s.good : s.bad) };
       }
     },
@@ -549,14 +572,14 @@
         return !$$('.bin-row', c.stage).some((r) => !$('[aria-pressed="true"]', r));
       },
       check: (s, c) => {
-        let ok = true;
+        const bad = [];
         $$('.bin-row', c.stage).forEach((r) => {
           const it = s.items[+r.dataset.k], sel = $('[aria-pressed="true"]', r), good = +sel.dataset.b === it.bin;
-          if (!good) ok = false;
-          sel.classList.add(good ? 'right' : 'wrong');
-          if (!good) $(`[data-b="${it.bin}"]`, r).classList.add('right');
+          mark(sel, good, good ? '你選的，答對了' : '');
+          if (!good) { mark($(`[data-b="${it.bin}"]`, r), true); bad.push(it); }
         });
-        return { ok, why: md(ok ? s.good : s.bad) };
+        const ok = !bad.length;
+        return { ok, why: md(ok ? s.good : s.bad) + (ok ? '' : `${PBR}選錯的是：${bad.map((it) => `「${mdi(it.t)}」應該選「${esc(s.bins[it.bin])}」`).join('；')}。`) };
       }
     },
     versus: {
@@ -898,7 +921,7 @@
       const cards = $$('.ocard', slots);
       let ok = true;
       cards.forEach((b, pos) => { const good = +b.dataset.k === pos; if (!good) ok = false; b.classList.add(good ? 'ok' : 'no'); b.disabled = true; const x = $('.x', b); if (x) x.textContent = good ? '✓' : '✗'; });
-      done(ok, (ok ? '<p>順序完全正確。</p>' : '<p>標成紅色的那幾張放錯位置了。正確的順序是：</p>')
+      done(ok, (ok ? '<p>順序完全正確。</p>' : '<p>標 ✗ 的那幾張放錯位置了。正確的順序是：</p>')
         + (ok ? '' : `<ol>${q.items.map((t) => `<li>${md(t)}</li>`).join('')}</ol>`));
     };
   }
@@ -954,17 +977,21 @@
         $('[data-act="fresh"]', root).onclick = () => { Store.setAt(lesson.id, { q: null }); i = 0; res = []; det = []; question(); };
         return;
       }
+      /* 已完成的關卡：大多數人回來是要往下走，主按鈕給「下一關」，重玩和進階挑戰降成文字連結（同結果頁，critique 12-13 F16） */
+      const nextL = LESSONS[lesson.no];
       root.innerHTML = `
         <div class="quiz-intro">
           ${ART.bust('阿哲', rec ? 'happy' : 'calm', 'qi-bust')}
-          <h2>${rec ? '要再挑戰一次嗎？' : '來，換你試試看'}</h2>
-          <p class="muted">${rec ? '這一關已經完成了，重玩會保留最好的那次成績。' : '一題一個畫面，答錯沒關係，做完就算完成這一關。'}</p>
+          <h2>${rec ? (nextL ? '這一關已經完成了' : '要再挑戰一次嗎？') : '來，換你試試看'}</h2>
+          <p class="muted">${rec ? (nextL ? '可以往下一關走；想重玩也可以，會保留最好的那次成績。' : '這一關已經完成了，重玩會保留最好的那次成績。') : '一題一個畫面，答錯沒關係，做完就算完成這一關。'}</p>
           <ul class="chips"><li>${n} 題</li><li>約 2 分鐘</li>${types.map((t) => `<li>${t}</li>`).join('')}
             ${rec ? `<li>最佳紀錄 ${rec.best}/${rec.total}</li>` : ''}</ul>
-          <div class="btns">
+          ${rec && nextL ? `<div class="btns"><a class="btn primary" href="#/lesson/${encodeURIComponent(nextL.id)}" data-key="enter">下一關：${esc(nextL.title)} →</a></div>
+          <p class="res-more"><button type="button" class="link-btn" data-act="start">重新挑戰</button>${chBtn('link')}</p>`
+          : `<div class="btns">
             ${rec ? chBtn('ghost') : ''}
             <button type="button" class="btn primary" data-act="start" data-key="enter">${rec ? '重新挑戰' : '開始測驗'}</button>
-          </div>
+          </div>`}
         </div>`;
       navShow(true);
       bindCh();
@@ -992,7 +1019,7 @@
       ui.actions.innerHTML = '';
       ui.fb.className = 'feedback ' + (ok ? 'ok' : 'no');
       ui.fb.innerHTML = `
-        <h4>${ok ? '答對了！' : '可惜，差一點'}</h4>
+        <h4>${ok ? '答對了！' : '沒關係，記起來就好'}</h4>
         ${detail}
         <div class="concept">${ART.bust('阿哲', ok ? 'happy' : 'calm', 'mini')}<p><strong>阿哲補一句：</strong>${md(q.explain)}</p></div>
         <div class="q-actions">
@@ -1002,7 +1029,7 @@
       const btn = $('[data-act="next"]', ui.fb);
       btn.onclick = () => { if (last) (ch ? chResult() : result()); else { i++; question(); } };
       btn.focus({ preventScroll: true });
-      ui.fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      reveal(ui.fb, $('#qtext', root));
     }
 
     function question() {
@@ -1030,10 +1057,6 @@
           <div class="score">${correct}<small> / ${n} 題答對</small></div>
           <p>${msg}</p>
           <p class="xp-gain">${first ? `第 ${lesson.no} 關完成${ratio >= 0.6 ? '！' : ''}` : '這一關之前就完成了'}${gain > 0 ? `　+${gain} XP` : first ? '' : '，最佳紀錄已保留'}</p>
-          ${wrong.length ? `<div class="review"><h3 class="rv-h">錯題回顧<small>點開看答案</small></h3><ul class="rv-list">${wrong.map(({ q, k }) =>
-            `<li><details><summary><strong>第 ${k + 1} 題：</strong>${esc(plain(q.q))}</summary>
-              <div class="rv-body">${det[k] || ''}${q.explain ? `<p class="rv-ex"><strong>阿哲補一句：</strong>${md(q.explain)}</p>` : ''}</div></details></li>`).join('')}</ul>
-            <a class="back-link" href="#/lesson/${encodeURIComponent(lesson.id)}/core">回去上課複習</a></div>` : ''}
           <aside class="cliff res-cliff" aria-labelledby="cliff-h">
             <h2 id="cliff-h">${next ? '下集預告' : '尾聲'}</h2>
             <p>${md(lesson.cliff)}</p>
@@ -1042,6 +1065,10 @@
             ${next ? `<a class="btn primary" href="#/lesson/${encodeURIComponent(next.id)}">下一關：${esc(next.title)} →</a>` : '<a class="btn primary" href="#/">回首頁看成果</a>'}
           </div>
           <p class="res-more"><button type="button" class="link-btn" data-act="retry">再挑戰一次</button>${chBtn('link')}</p>
+          ${wrong.length ? `<div class="review"><h3 class="rv-h">錯題回顧<small>點開看答案</small></h3><ul class="rv-list">${wrong.map(({ q, k }) =>
+            `<li><details><summary><strong>第 ${k + 1} 題：</strong>${esc(plain(q.q))}</summary>
+              <div class="rv-body">${det[k] || ''}${q.explain ? `<p class="rv-ex"><strong>阿哲補一句：</strong>${md(q.explain)}</p>` : ''}</div></details></li>`).join('')}</ul>
+            <a class="back-link" href="#/lesson/${encodeURIComponent(lesson.id)}/core">回去上課複習</a></div>` : ''}
         </div>`;
       /* 結果卡片裡已經有下集預告和「下一關」按鈕，先把下方的上一關／下一關導覽藏起來，避免同一個連結出現兩次 */
       const nav = $('.lesson-nav'); if (nav) nav.hidden = true;
@@ -1205,6 +1232,14 @@
     const list = Object.entries(G).filter(([k, g]) => (glState.cat === 'all' || g.cat === glState.cat)
       && (!q || [k, g.term, g.zh, g.plain, g.analogy].join(' ').toLowerCase().includes(q)));
     $('#gl-count').textContent = `找到 ${list.length} 個術語`;
+    /* 分類膠囊的數字跟著搜尋字變：有搜尋時顯示符合的筆數，0 筆的淡化（critique 12-13 F19） */
+    const hitQ = ([k, g]) => !q || [k, g.term, g.zh, g.plain, g.analogy].join(' ').toLowerCase().includes(q);
+    const all = Object.entries(G).filter(hitQ);
+    $$('.fchip').forEach((b) => {
+      const c = b.dataset.cat, n = c === 'all' ? all.length : all.filter(([, g]) => g.cat === c).length, el = $('.n', b);
+      if (el) el.textContent = n;
+      b.classList.toggle('zero', !n);
+    });
     const box = $('#gl-results'), qq = glState.q.trim();
     if (!list.length) { box.innerHTML = `<div class="gl-empty">${ART.bust('阿哲', 'wow', 'mini')}<p>找不到「${esc(glState.q)}」相關的術語，換個關鍵字試試？</p></div>`; return; }
     if (glSplit()) {
@@ -1322,6 +1357,8 @@
   const app = $('#app');
   let current = { page: null, id: null };
   let lastHash = location.hash, firstRoute = true;
+  /* 打開不存在的關卡或頁面：回到首頁，並在上方說一聲為什麼（critique 12-13 F11） */
+  let lostMsg = null;
   /* 換頁後把焦點放到這一頁的 h1（第一次載入不搶焦點），螢幕閱讀器才知道換頁了 */
   function focusPage() {
     if (firstRoute) { firstRoute = false; return; }
@@ -1413,7 +1450,7 @@
 
     if (page === 'lesson') {
       const l = lessonById(parts[1]);
-      if (!l) { location.hash = '#/'; return; }
+      if (!l) { lostMsg = `找不到「${parts[1] || ''}」這一關，先帶你回到地圖。`; location.hash = '#/'; return; }
       const sec = parts[2];
       if (current.page === 'lesson' && sameId(current.id, l.id)) { showSec(sec || 'hook'); return; } // 同頁切換分頁：不重繪，保留上課與測驗狀態
       if (waitFor(lessonGroups(l))) return;
@@ -1475,7 +1512,9 @@
       focusPage();
       return;
     }
+    if (page !== 'home') { lostMsg = '找不到這個頁面，先帶你回到地圖。'; history.replaceState(null, '', '#/'); lastHash = location.hash; document.body.dataset.page = 'home'; $$('.main-nav a').forEach((a) => a.classList.toggle('active', a.dataset.nav === 'home')); }
     app.innerHTML = renderHome();
+    if (lostMsg) { app.insertAdjacentHTML('afterbegin', `<div class="wrap"><p class="lost-note" role="status">${esc(lostMsg)}</p></div>`); lostMsg = null; }
     document.title = '資安新手村 SecNovice｜從零看懂資安';
     bindHome();
     window.scrollTo(0, 0);

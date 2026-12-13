@@ -129,7 +129,8 @@
     const nr = next && rows.find((r) => same(r.m.id, next.module));
     /* 依進度說明：故事照順序走，霧會跟著散開（其他地方點得進去，但不鼓勵跳著上） */
     const ft = firstTime(H);
-    const sub = ft ? '故事開始前，先熱身一下：老闆寄信要你匯 80 萬，你會匯嗎？'
+    /* 第一次來：熱身按鈕本身已經寫了要做什麼，不再重複一行（critique 12-13 F1：右欄讓給路線清單） */
+    const sub = ft ? ''
       : !next ? `${total} 關全部完成！每個地方都可以回去複習。`
       : !o.started ? `熱身完成！故事從 01 ${H.esc(rows[0].m.area)}開始，一關一關往下走，霧會一路散開。`
       : `已完成 ${done} / ${total} 關．目前在 ${no2(nr.i)} ${H.esc(nr.m.area)}<br>照故事順序往下走，霧會一路散開。`;
@@ -145,7 +146,7 @@
     return `<div class="mp-head${back ? ' back' : ''}">${cta}
       <h2 class="mp-h${back ? ' sr' : ''}" id="routes-h">一關一關，把資安連起來。</h2>
       ${back ? '' : `<p class="mp-pitch">給零基礎的資安漫畫課：每關先看漫畫、再互動上課、最後測驗。<span>${H.lessons.length} 關．${Object.keys(H.G).length} 個術語．${nQ} 題模擬考</span></p>`}
-      <p class="mp-sub">${sub}</p></div>
+      ${sub ? `<p class="mp-sub">${sub}</p>` : ''}</div>
       <div class="mp-body"><div class="mp-tabs" role="tablist" aria-label="索引">
         <button type="button" role="tab" data-tab="routes" aria-selected="${st.tab === 'routes'}">路線</button>
         <button type="button" role="tab" data-tab="links" aria-selected="${st.tab === 'links'}">路線之間的關係</button>
@@ -254,7 +255,8 @@
       });
       /* 手機：地圖比畫面寬時，右邊提示還有第二季；滑到底就收起來 */
       const sc = H.$('.mp-scroll', root), stg = H.$('.mp-stage', root), more = H.$('.mp-more', root);
-      const edge = () => stg.classList.toggle('more', sc.scrollWidth - sc.clientWidth - sc.scrollLeft > 40);
+      /* 說明文字「地圖可以左右滑」只在地圖真的能左右捲時出現（critique 12-13 F14：820～1023 觸控地圖放得下，不能捲） */
+      const edge = () => { stg.classList.toggle('more', sc.scrollWidth - sc.clientWidth - sc.scrollLeft > 40); root.classList.toggle('mp-scrolls', sc.scrollWidth > sc.clientWidth + 4); };
       sc.addEventListener('scroll', edge, { passive: true });
       new ResizeObserver(edge).observe(sc);
       panel.addEventListener('scroll', fade, { passive: true });

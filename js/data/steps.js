@@ -40,7 +40,7 @@ window.STEPS[1] = [
   { kind: 'info', coach: 'zhe-smile',
     say: '回到寄信給牛肉麵店的例子。沒約暗號的 http，就像把訂位內容寫在**明信片**上寄出去：郵差、鄰居，誰拿到都看得到，想改也改得了。\n有約暗號的 https，則是把信裝進信封、**封好**才寄，半路被攔下來也只看得到一堆亂碼。',
     figure: '<div class="flowfig"><span class="node">📮 http＝明信片</span><span class="arrow">加上 TLS</span><span class="node hl">🔒 https＝封好的信封</span></div>' },
-  { kind: 'bins', q: '這些說法，比較像明信片還是封好的信封？', bins: ['HTTP 明信片', 'HTTPS 封好的信封'],
+  { kind: 'bins', q: '這些說法，比較像明信片還是封好的信封？', bins: ['http 明信片', 'https 封好的信封'],
     items: [
       { t: '寫了什麼，郵差都看得到', bin: 0 },
       { t: '半路被攔下，看到的只是一堆亂碼', bin: 1 },
@@ -48,7 +48,7 @@ window.STEPS[1] = [
       { t: '瀏覽器會標「不安全」', bin: 0 }
     ],
     good: '全對。差一個 s，就是明信片和封好的信封的差別。',
-    bad: '有幾張放錯了。記法很簡單：http 是明信片，誰都看得到；https 是封好的信封。' },
+    bad: '有幾列選錯了。記法很簡單：http 是明信片，誰都看得到；https 是封好的信封。' },
   { kind: 'choice', q: '網址旁邊有小鎖頭，代表這個網站一定是好人開的？',
     opts: [
       { t: '對，有鎖頭代表網站經過檢查，可以放心輸入資料', why: '詐騙網站一樣申請得到鎖頭。' },
