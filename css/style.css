@@ -584,8 +584,9 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
   .cast { grid-template-columns: 1fr; }
   .gl-tools { position: static; }
 }
-@media (max-width: 420px) {
-  /* 主選單改成固定在底部的分頁列（頂端列只留 logo 和 XP）。backdrop-filter 會讓 fixed 子元素跟著頂端列跑，所以手機上拿掉 */
+/* 手機（≤420）和直放平板（≤1023 的觸控裝置，2026-12-13 使用者決定）共用 */
+@media (max-width: 420px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  /* 主選單改成固定在底部的分頁列（頂端列只留 logo 和 XP）。backdrop-filter 會讓 fixed 子元素跟著頂端列跑，所以這裡拿掉 */
   :root { --tabbar: calc(60px + env(safe-area-inset-bottom, 0px)); }
   .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper); }
   .xp-chip { margin-left: auto; }
@@ -593,13 +594,14 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
     background: var(--paper); border-top: 1.5px solid var(--line); padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 14px #22223B12; }
   .main-nav a { min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; font-size: var(--fs-sm); line-height: 1.2; text-align: center; border-radius: var(--r-chip); }
   .main-nav a .nv-i { width: 22px; height: 22px; }
+  :root .main-nav a { padding-block: 4px; } /* 蓋過後面 (pointer: coarse) 的 8px，分頁列高度才會等於 --tabbar */
   .main-nav a.active { color: var(--ink); background: var(--ground); font-weight: 700; }
   body { padding-bottom: var(--tabbar); }
   .p-bottom { bottom: var(--tabbar); }
   .toast { top: 68px; }
 }
 .nv-i { display: none; }
-@media (max-width: 420px) { .main-nav .nv-i { display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } }
+@media (max-width: 420px), (max-width: 1023px) and (hover: none) and (pointer: coarse) { .main-nav .nv-i { display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } }
 /* 很窄（約 390 寬放大 200%）：logo 只留圖示，避免文字直排撐破頂端列 */
 @media (max-width: 340px) {
   .logo-text { display: none; }
