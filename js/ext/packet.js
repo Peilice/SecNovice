@@ -26,7 +26,7 @@
           ${opt.mark ? `<span role="cell"><button type="button" class="pk-mark" aria-pressed="false" aria-label="標記第 ${i + 1} 筆">☐</button></span>` : ''}
           <span role="cell"><button type="button" class="pk-open" aria-label="展開第 ${i + 1} 筆">${i + 1}</button></span><span role="cell">${esc(p.t)}</span><span role="cell">${esc(p.src)}</span><span role="cell">${esc(p.dst)}</span><span role="cell">${esc(p.proto)}</span><span role="cell" class="pk-info">${esc(p.info)}</span></div>`).join('')}
       </div>
-      <div class="pk-detail" aria-live="polite"><p class="pk-empty">👆 點一下上面任何一筆的編號（或整列），這裡會展開它的每一層。</p></div>
+      <div class="pk-detail" aria-live="polite"><p class="pk-empty">點一下上面任何一筆的編號（或整列），這裡會展開它的每一層。</p></div>
     </div>`;
   }
   function detailHTML(p, n) {

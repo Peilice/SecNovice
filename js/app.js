@@ -270,6 +270,7 @@
               <div class="big" id="r-big">過關！</div>
               <p id="r-txt">你找出了這封信的破綻。這種手法叫做「社交工程」，${hookRef}會講完整的招數，還有收到時第一步該做什麼。</p>
               <div class="wu-miss" id="wu-miss" hidden></div>
+              <p class="wu-note">熱身不算分，也不加 XP；地圖上的「00 熱身」會打勾，之後隨時可以回來再玩。</p>
               <a class="btn primary block" href="#/lesson/${encodeURIComponent(started ? nid : firstId)}">${started ? `繼續上第 ${nl.no} 關` : '從第 1 關開始上課'}</a>
               <p class="hook-alt">${hookL ? `想先看詐騙這一關也可以：<a href="#/lesson/${encodeURIComponent(hookL.id)}">直接看${hookRef}</a>．` : ''}<button type="button" class="link-btn" data-wu-close>回到地圖</button></p>
             </div>
@@ -391,6 +392,20 @@
   function bubble(s) {
     return `<p class="sb tail-${s.tail || 'dl'} ${s.think ? 'think' : ''}" style="${s.at || ''}">${mdSay(s.t)}</p>`;
   }
+  /* 平板直放（761～860）漫畫改兩欄：連續的單格（span 1）兩兩一列；連續單格是奇數時，最後一格標 lone，自己一列置中（F16） */
+  function markLone(ps) {
+    let run = [];
+    const flush = () => { if (run.length % 2) run[run.length - 1].lone = true; run = []; };
+    return ps.map((p) => Object.assign({}, p)).map((p, k, a) => { if (p.narr || (p.span || 1) > 1) flush(); else run.push(p); if (k === a.length - 1) flush(); return p; });
+  }
+  /* 直接開後面季別的關卡、但前一季一關都還沒碰過：提醒會用到前面的觀念，給一個回第 1 關的連結（F17） */
+  function preHint(l) {
+    const tiers = [...new Set(MODULES.map((m) => m.tier || ''))], m = modOf(l.module), k = tiers.indexOf(m ? m.tier || '' : '');
+    if (k < 1 || Store.status(l.id) !== 'new') return '';
+    const before = LESSONS.filter((x) => { const mm = modOf(x.module); return tiers.indexOf(mm ? mm.tier || '' : '') < k; });
+    if (before.some((x) => Store.status(x.id) !== 'new')) return '';
+    return `<p class="pre-hint">這是${['第一季', '第二季', '第三季', '第四季'][k] || '後面'}的內容，會用到第一季教過的觀念（網路、CIA、常見漏洞）。還沒上過的話，建議<a href="#/lesson/${encodeURIComponent(LESSONS[0].id)}">從第 ${LESSONS[0].no} 關開始</a>；想直接看也沒問題。</p>`;
+  }
   function authoredPanel(p) {
     /* 只有旁白的整列橫條，樣式和自動分鏡的旁白列相同 */
     if (p.narr) return `<div class="pn auto narr s3"><p class="cap">${md(p.narr)}</p></div>`;
@@ -401,7 +416,7 @@
       : p.img
       ? `<img src="${p.img}" alt="" decoding="async"${p.lazy ? ' loading="lazy"' : ''} style="object-position:${p.pos || 'center'}">`
       : /preserveAspectRatio/.test(p.svg) ? p.svg : p.svg.replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ');
-    return `<div class="pn s${p.span || 1}${p.img ? ' pic' : ''}">
+    return `<div class="pn s${p.span || 1}${p.img ? ' pic' : ''}${p.lone ? ' lone' : ''}">
       <div class="pn-art" role="img" aria-label="${esc(p.alt || '')}">${art}
         ${/* 狀聲詞放在插畫裡、相對插畫定位：手機版對話框移到圖下方時，狀聲詞才不會跟著跑到對話框上 */ ''}
         ${(p.sfx || []).map((x) => `<span class="sfx" style="${x.at}" aria-hidden="true">${esc(x.t)}</span>`).join('')}
@@ -441,7 +456,7 @@
   }
   function renderComic(l) {
     const c = comicOf(l.id);
-    return `<div class="comic ${c ? 'authored' : 'auto'}">${(c ? c.panels.map((p, k) => authoredPanel(k > 1 ? Object.assign({ lazy: true }, p) : p)) : autoPanels(l.story.lines)).join('')}</div>`;
+    return `<div class="comic ${c ? 'authored' : 'auto'}">${(c ? markLone(c.panels).map((p, k) => authoredPanel(k > 1 ? Object.assign({ lazy: true }, p) : p)) : autoPanels(l.story.lines)).join('')}</div>`;
   }
 
   /* ---------- 上課（一次一步的互動播放器） ---------- */
@@ -715,6 +730,7 @@
 
       <section class="sec" id="sec-hook" data-sec="hook" aria-labelledby="h-hook" hidden>
         <h2 class="sec-h" id="h-hook"><span>連載第 ${l.no} 集</span>${esc(l.story.title)}</h2>
+        ${preHint(l)}
         ${renderComic(l)}
         <div class="bridge">
           <p>${md(l.story.bridge)}</p>
@@ -784,6 +800,10 @@
         if (o.ok) { x.classList.add('right'); x.insertAdjacentHTML('beforeend', `<span class="why">${md(o.why)}</span>`); }
         else if (x === b) { x.classList.add('wrong'); x.insertAdjacentHTML('beforeend', `<span class="why">${md(o.why)}</span>`); }
       });
+      /* 沒選的錯誤選項：收在一個可展開的區塊，想知道為什麼錯的人自己點開（F18） */
+      const others = $$('.opt', ui.body).map((x) => q.options[+x.dataset.i]).filter((o) => !o.ok && o !== pick && o.why);
+      if (others.length) $('.opts', ui.body).insertAdjacentHTML('afterend', `<details class="opt-others"><summary>其他選項為什麼不對（${others.length}）</summary>
+        <ul>${others.map((o) => `<li><b>${mdi(o.t)}</b><span>${md(o.why)}</span></li>`).join('')}</ul></details>`);
       /* 每個選項的解釋已經寫在選項裡，回饋區只講結果（錯題回顧也用這段，所以附上答案） */
       done(ok, ok ? `<p>你選了「${mdi(pick.t)}」，原因寫在上面的選項裡。</p>`
         : `<p>你選了「${mdi(pick.t)}」，答案是「<strong>${mdi(right.t)}</strong>」。</p><p class="rv-why">${md(right.why)}</p>`);
@@ -1196,7 +1216,7 @@
           <section class="gl-grp"><h2 class="gl-gh" data-cat="${esc(c)}">${catIcon(c)}${esc(CATS[c].name)}<span>${xs.length}</span></h2>
           <ul>${xs.map(([k, g]) => `<li><a class="gl-li" data-k="${esc(k)}" href="#/glossary/${encodeURIComponent(k)}"><b>${hl(g.term, qq)}</b>${learned(k) ? '<span class="gl-ok" title="學過"><span class="sr">（學過）</span></span>' : ''}<small>${hl(g.zh, qq)}</small></a></li>`).join('')}</ul></section>`).join('')}
         </nav>
-        <article class="gl-detail" id="gl-detail" aria-live="polite"></article>
+        <article class="gl-detail" id="gl-detail"></article>
       </div>`;
       glSelect(glState.sel);
       return;
@@ -1446,7 +1466,7 @@
       const key = parts[1];
       /* 從別的頁面進來：清掉上次的搜尋和分類，免得結果和網址對不上 */
       glState.q = ''; glState.cat = 'all'; glState.miss = key && !G[key] ? key : null;
-      if (key && G[key]) glState.sel = key;
+      if (key && G[key]) glState.sel = key; else if (key) glState.sel = null;  /* 找不到的術語：不要留著上一個（F11） */
       app.innerHTML = renderGlossaryShell();
       document.title = '資安名詞辭典｜資安新手村';
       bindGlossary();

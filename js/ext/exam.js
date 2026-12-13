@@ -109,7 +109,7 @@
       box.innerHTML = `
         <div class="exam-set">
           <h2 class="sr">考試設定</h2>
-          <div class="exam-row"><span class="exam-k" id="ek-scope">範圍</span><div class="exam-scopes" role="group" aria-labelledby="ek-scope">
+          <div class="exam-row"><span class="exam-k" id="ek-scope">範圍<small class="exam-kh">選一個</small></span><div class="exam-scopes" role="group" aria-labelledby="ek-scope">
             <div class="filter-row">
               ${seenN ? chip('scope', 'seen', `上過的關卡<span class="n">${seenN}</span>`, st.scope === 'seen') : ''}
               ${chip('scope', 'all', `全部路線＋iPAS<span class="n">${all.length}</span>`, st.scope === 'all')}
@@ -172,7 +172,7 @@
     function seen(x) { return !!x.lesson && H.Store.status(x.lesson.id) !== 'new'; }
     function poolOf(all) { return st.scope === 'all' ? all : st.scope === 'seen' ? all.filter(seen) : all.filter((x) => String(x.module) === String(st.scope)); }
     function pick(pool) { const s = H.shuffle(pool); return st.size ? s.slice(0, st.size) : s; }
-    function scopeLabel() { if (st.scope === 'seen') return '上過的關卡'; const m = modOf(st.scope); return m ? m.area : '全部路線'; }
+    function scopeLabel() { if (st.scope === 'seen') return '上過的關卡'; const m = modOf(st.scope); return m ? m.area : '全部路線＋iPAS'; }  /* 和範圍膠囊同名（F13） */
     /* iPAS 題庫的分科（js/data/exam-*.js 的 window.EXAM_SETS），在範圍裡排在路線前面 */
     function sets() { return (window.EXAM_SETS || []).map((x) => ({ id: x.id, area: x.name })); }
     function modOf(id) { return sets().find((x) => x.id === String(id)) || H.modOf(id); }

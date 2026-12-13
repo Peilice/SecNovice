@@ -166,7 +166,7 @@
       .map(([p, q]) => rows.find((x) => same(x.m.id, same(p, r.m.id) ? q : p))).filter(Boolean);
     return `<button type="button" class="mp-back" data-back>← 全部路線</button>
       <div class="mp-dcover">${r.m.img ? `<img src="${r.m.img}" alt="" width="960" height="390">` : (r.m.cover || FALLBACK)}</div>
-      <h3 class="mp-h2"><span class="mp-no">${no2(r.i)}</span>${H.esc(r.m.area)}</h3>
+      <h3 class="mp-h2" tabindex="-1"><span class="mp-no">${no2(r.i)}</span>${H.esc(r.m.area)}</h3>
       <p class="mp-sub">${r.m.tier ? H.esc(r.m.tier) + '．' : ''}${H.esc(r.m.name)}．${H.esc(r.m.sub || '')}</p>
       ${r.soon ? '<p class="mp-sub">這條路線還在準備中，先把前面的關卡練熟吧。</p>' : `
       <div class="mp-bar" aria-hidden="true"><i style="width:${Math.round(r.d / r.ls.length * 100)}%"></i></div>
@@ -216,7 +216,7 @@
     f.hidden = rest < 24;
     if (f.hidden) return;
     const edge = panel.getBoundingClientRect().bottom - 56;
-    const n = [...panel.querySelectorAll('.mp-list:not(.links) > li')].filter((li) => li.getBoundingClientRect().bottom > edge).length;
+    const n = [...panel.querySelectorAll('.mp-list:not(.links) > li')].filter((li) => { const r = li.getBoundingClientRect(); return r.top + r.height / 2 > edge; }).length;  /* 一半以上被蓋住才算「還有」（F6） */
     f.firstChild.textContent = n ? `還有 ${n} 條路線 ↓` : '往下還有內容 ↓';
   }
 
@@ -228,7 +228,7 @@
         <div class="mp-stage"><div class="mp-scroll"><div class="mp-map" id="mp-map"></div></div>
           <button type="button" class="mp-more" tabindex="-1" aria-hidden="true">往右滑，看第二季 →</button>
           <p class="mp-note">${firstTime(H) ? '地圖上還沒去過的地方被霧蓋住了，上完課霧就會散開。' : ''}<span class="mn-wide">點地圖上的地方或路線清單，看每條路線有哪些關卡。</span><span class="mn-narrow">地圖可以左右滑，點地方看關卡；路線清單在地圖下面。</span></p></div>
-        <aside class="mp-panel" id="mp-panel" aria-live="polite"></aside>
+        <aside class="mp-panel" id="mp-panel"></aside>
       </section>`;
     },
     bind(H) {
@@ -244,9 +244,11 @@
         if ('warm' in t.dataset) { if (H.openWarmup) H.openWarmup(); return; }
         if ('down' in t.dataset) { panel.scrollBy({ top: panel.clientHeight * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
         if (t.dataset.tab) { st.tab = t.dataset.tab; draw(H); return; }
-        if ('back' in t.dataset) { st.sel = null; draw(H); return; }
+        /* 換內容時不用 aria-live 整塊重念（F20），改成把焦點移到新內容的標題／剛才那條路線 */
+        if ('back' in t.dataset) { const was = st.sel; st.sel = null; draw(H); const b = H.$(`.mp-list [data-mod="${was}"]`, panel); if (b) b.focus({ preventScroll: true }); return; }
         if (t.dataset.mod) {
           st.sel = t.dataset.mod; draw(H);
+          const h2 = H.$('.mp-h2', panel); if (h2) h2.focus({ preventScroll: true });
           if (panel.getBoundingClientRect().top > innerHeight - 120 || panel.getBoundingClientRect().bottom < 0) panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
         }
       });
