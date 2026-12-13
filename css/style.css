@@ -5,7 +5,7 @@
    沒收進去的字會用 --round 後面的備用字型。授權：SIL OFL 1.1（css/fonts/OFL.txt） */
 @font-face {
   font-family: "Huninn";
-  src: url("fonts/huninn-sub.woff2?v=7") format("woff2");
+  src: url("fonts/huninn-sub.woff2?v=8") format("woff2");
   font-display: swap;
 }
 
@@ -462,6 +462,9 @@ tr:last-child td { border-bottom: 0; }
 @keyframes bounce { from { transform: translateY(30px) scale(.8); opacity: 0; } }
 .score { font-family: var(--round); font-size: var(--fs-score); line-height: 1.1; margin-top: 6px; }
 .score small { font-size: var(--fs-lead); color: var(--soft); }
+/* 測驗結果：主按鈕「下一關」自己一行，次要動作降成文字連結（F14） */
+.res-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin-top: 14px; font-size: var(--fs-label); }
+.res-more .link-btn { padding-block: 8px; }
 .xp-gain { font-family: var(--round); color: var(--crust-t); font-size: var(--fs-h4); margin-top: 4px; }
 .review { text-align: left; background: var(--ground); border-radius: var(--r-control); padding: 14px 18px; margin-top: 16px; }
 .review h4 { font-family: var(--round); font-size: var(--fs-lead); }
@@ -740,7 +743,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
 .nt-goals li::before { content: counter(g); width: 26px; height: 26px; border-radius: 50%; background: var(--ground); display: grid; place-items: center; font-family: var(--round); font-size: var(--fs-sm); color: var(--soft); }
 /* 學習目標：上課時教完一件勾一件（li.ok，app.js 依 lesson.goalAt）；整關上完全部打勾 */
 .nt-goals li.ok::before,
-.lesson:has(#flow:not([data-st="new"])) .nt-goals li::before { content: "✓"; background: var(--ok); color: var(--on-fill); }
+.lesson:has(#flow[data-read]) .nt-goals li::before { content: "✓"; background: var(--ok); color: var(--on-fill); }
 .nt-goals li.just::before { animation: goal-pop .5s ease-out; }
 .nt-goals li.just > span { animation: goal-glow 1.2s ease-out; }
 @keyframes goal-pop { 0% { transform: scale(.4); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
@@ -749,7 +752,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
 /* 螢幕閱讀器的「（已學會）」只在打勾時念 */
 .nt-goals .ok-sr { display: none; }
 .nt-goals li.ok .ok-sr,
-.lesson:has(#flow:not([data-st="new"])) .nt-goals .ok-sr { display: inline; }
+.lesson:has(#flow[data-read]) .nt-goals .ok-sr { display: inline; }
 .nt-terms { display: grid; gap: 2px; }
 .nt-terms details { border-radius: var(--r-chip); }
 .nt-terms details[open] { background: var(--ground); }
@@ -1032,9 +1035,9 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
 .mp-relh { font-size: var(--fs-xs); color: var(--soft); margin: 16px 0 6px; }
 .mp-rel { display: flex; flex-wrap: wrap; gap: 6px; }
 .mp-rel button { font: inherit; font-size: var(--fs-sm); border: 2px solid var(--ink); background: var(--paper); border-radius: var(--r-pill); padding: 4px 12px; cursor: pointer; }
-@media (max-width: 900px) {
+@media (max-width: 1199px) {
   .mp-panel { position: static; max-height: none; }
-  /* 窄螢幕：地圖在上、索引在下（地圖本身可以左右捲動） */
+  /* 1199 以下：地圖在上、索引在下（900 以下地圖可以左右捲動；901～1199 地圖用滿寬度不裁切，F3、F9） */
   .map-sec { width: auto; margin: 16px 0 0; grid-template-columns: minmax(0, 1fr); }
 }
 /* 全景模式（PANO 有設定時）：底圖＋地標標籤＋霧 */
@@ -1090,12 +1093,14 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; }
 .mp-skip:hover { color: var(--ink); }
 .mp-kicker { color: var(--soft); letter-spacing: .08em; }
 @media (min-width: 901px) {
-  .map-sec { width: auto; margin: 8px 0 0; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; }
+  .map-sec { width: auto; margin: 8px 0 0; }
   .mp-h { font-size: var(--fs-headline); }
 }
-/* 右欄跟地圖一樣高，清單在欄內捲動 */
-@media (min-width: 1024px) {
-  .map-sec { align-items: stretch; }
+/* 1200 以上才分左右兩欄；右欄跟地圖一樣高，清單在欄內捲動 */
+@media (min-width: 1200px) {
+  .map-sec { grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: stretch; }
+  /* 回訪者：「接著上」和進度黏在右欄上方，清單在下面捲（F1） */
+  .mp-head.back { position: sticky; top: -22px; z-index: 3; background: var(--panel-warm); margin: -22px -20px 0; padding: 22px 20px 2px; }
   .mp-panel { position: relative; top: auto; height: 0; min-height: 100%; max-height: none; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 }
 
@@ -1327,6 +1332,14 @@ h1[tabindex="-1"]:focus { outline: none; }
 .tp-x:hover { background: var(--ground); color: var(--ink); }
 
 /* 首頁右欄：一句話定位；路線詳細的編號併進標題 */
+/* 地圖在上、索引在下的平板寬度：索引分左右兩塊（左：接著上＋說明，右：路線清單），不用一路往下滑 */
+/* 901～1199（平板橫放、小筆電）：地圖高度以畫面高度為上限，下面的「接著上」才會留在第一屏（F1） */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .mp-stage { width: min(100%, calc((100svh - 250px) * 1376 / 768)); margin-inline: auto; }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  .mp-panel:has(> .mp-head) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0 32px; align-items: start; }
+}
 .mp-pitch { font-size: var(--fs-label); line-height: 1.65; margin: 0 0 6px; }
 .mp-pitch span { display: block; font-size: var(--fs-sm); color: var(--soft); margin-top: 2px; }
 .mp-no { font-family: Georgia, "Times New Roman", serif; color: var(--crust-t); margin-right: 10px; }

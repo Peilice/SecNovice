@@ -151,7 +151,6 @@
       const best = Math.max(prev ? prev.best : 0, correct);
       const d = new Date(), at = (prev && prev.at) || `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
       this.data.quiz[id] = { best, total, done: true, last: correct, at };
-      this.data.read[id] = true;
       this.save(); updateXP();
       return (best - (prev ? prev.best : 0)) * XP_Q;
     },
@@ -164,7 +163,7 @@
     },
     reset() { this.data = { read: {}, quiz: {} }; this.save(); }
   };
-  const STATUS_TXT = { new: '還沒開始', read: '上完課了', done: '已過關' };
+  const STATUS_TXT = { new: '還沒開始', read: '上完課了', done: '已完成' };
 
   function levelOf(xp) {
     let i = 0; LEVELS.forEach((l, idx) => { if (xp >= l.xp) i = idx; });
@@ -573,7 +572,8 @@
         <div class="msg"><b id="msg-t"></b></div>
         <span class="p-kbd" aria-hidden="true"><span class="kb-opt"><kbd>1</kbd>–<kbd>4</kbd> 選擇</span><span class="kb-go"><kbd>Enter</kbd> 繼續</span></span>
         <button type="button" class="btn primary p-act" id="p-act">檢查</button>
-      </div>`;
+      </div>
+      <p class="sr" id="p-live" role="status" aria-live="polite"></p>`;
     const stage = $('#stage', root), bottom = $('#p-bottom', root), act = $('#p-act', root), back = $('#p-back', root);
     /* 上次上到第幾步（停在最後的「上課完成」就從頭） */
     const saved = Store.atOf(l.id).step;
@@ -590,6 +590,10 @@
         $('#mini-face', root).src = ART.src('阿哲', state === 'bad' ? 'worry' : 'happy');
         const old = $('.p-why', stage); if (old) old.remove();
         if (html) stage.insertAdjacentHTML('beforeend', `<div class="p-why ${state || ''}">${html}</div>`);
+        /* 對錯和解釋一起念給螢幕閱讀器（F4）；先清空再填，同樣的結果連續出現也會再念一次 */
+        const live = $('#p-live', root), why = $('.p-why', stage);
+        live.textContent = '';
+        if (title || why) setTimeout(() => { live.textContent = [title, why ? why.textContent.trim() : ''].filter(Boolean).join('。'); }, 50);
       },
       ready: (label = '繼續') => { act.disabled = false; act.textContent = label; act.classList.remove('wait'); phase = 'next'; bottom.classList.remove('has-opts'); },
       /* 按鈕停用時，把按鈕上的字換成「還差什麼」（步驟種類的 wait）；有選項可以選時才提示數字鍵 */
@@ -702,7 +706,7 @@
       <nav class="crumbs" aria-label="麵包屑"><a href="#/">首頁</a><span aria-hidden="true">／</span><span>${String(modRank(l.module) + 1).padStart(2, '0')} ${esc(m.area)}．這條路線第 ${pos} / ${inMod.length} 關</span><span aria-hidden="true">／</span><span>第 ${l.no} 關</span></nav>
       <h1 class="lesson-title"><span class="lt-no">第 ${l.no} 關</span>${esc(l.title)}</h1>
 
-      <nav class="flow" id="flow" data-st="${st}" aria-label="這一關的三個步驟">
+      <nav class="flow" id="flow" data-st="${st}"${Store.data.read[l.id] ? ' data-read' : ''} aria-label="這一關的三個步驟">
         <a href="#/lesson/${lid}/hook" data-sec="hook"><b>1</b>看漫畫</a>
         <a href="#/lesson/${lid}/core" data-sec="core"><b>2</b>上課</a>
         <a href="#/lesson/${lid}/quiz" data-sec="quiz"><b>3</b>測驗</a>
@@ -858,9 +862,9 @@
       <div><div class="order-label">步驟卡片（依序點選）</div><div class="pool" id="pool">${start.map((k) => `<button type="button" class="ocard" data-k="${k}">${mdi(q.items[k])}</button>`).join('')}</div></div>
       <p class="sr" aria-live="polite" id="ord-live"></p>
     </div>`;
-    ui.actions.innerHTML = `<button type="button" class="btn ghost small" data-act="clear">重排</button><button type="button" class="btn primary" data-act="submit" data-key="enter" disabled>送出答案</button>`;
+    ui.actions.innerHTML = `<button type="button" class="btn ghost small" data-act="clear">重排</button><button type="button" class="btn primary" data-act="submit" data-key="enter" disabled>還有 ${q.items.length} 張沒排</button>`;
     const slots = $('#slots', ui.body), pool = $('#pool', ui.body), submit = $('[data-act="submit"]', ui.actions);
-    const sync = () => { submit.disabled = pool.children.length > 0; };
+    const sync = () => { const left = pool.children.length; submit.disabled = left > 0; submit.textContent = left ? `還有 ${left} 張沒排` : '送出答案'; };  /* 停用時寫出還差什麼（F8） */
     const toSlot = (b) => { const li = document.createElement('li'); li.style.display = 'contents'; b.insertAdjacentHTML('beforeend', '<span class="x" aria-hidden="true">移回</span>'); li.appendChild(b); slots.appendChild(li); };
     ui.body.addEventListener('click', (e) => {
       const b = e.target.closest('.ocard'); if (!b || b.disabled) return;
@@ -894,7 +898,7 @@
     let qs = MAIN, n = qs.length, ch = false;
     let i = 0, res = [], det = [];
     const useMain = () => { ch = false; qs = MAIN; n = qs.length; };
-    const chBtn = (cls) => CH.length ? `<button type="button" class="btn ${cls}" data-act="ch">進階挑戰 ${CH.length} 題（不算分）</button>` : '';
+    const chBtn = (cls) => CH.length ? `<button type="button" class="${cls === 'link' ? 'link-btn' : 'btn ' + cls}" data-act="ch">進階挑戰 ${CH.length} 題（不算分）</button>` : '';
     const bindCh = () => { const b = $('[data-act="ch"]', root); if (b) b.onclick = () => { ch = true; qs = CH; n = qs.length; i = 0; res = []; det = []; question(); }; };
     /* 作答中把下方的「上一關／下一關」藏起來，只在開始畫面顯示 */
     const navShow = (on) => { const nav = $('.lesson-nav'); if (nav) nav.hidden = !on; };
@@ -934,7 +938,7 @@
         <div class="quiz-intro">
           ${ART.bust('阿哲', rec ? 'happy' : 'calm', 'qi-bust')}
           <h2>${rec ? '要再挑戰一次嗎？' : '來，換你試試看'}</h2>
-          <p class="muted">${rec ? '這一關已經過了，重玩會保留最好的那次成績。' : '一題一個畫面，答錯沒關係，玩完就過關。'}</p>
+          <p class="muted">${rec ? '這一關已經完成了，重玩會保留最好的那次成績。' : '一題一個畫面，答錯沒關係，做完就算完成這一關。'}</p>
           <ul class="chips"><li>${n} 題</li><li>約 2 分鐘</li>${types.map((t) => `<li>${t}</li>`).join('')}
             ${rec ? `<li>最佳紀錄 ${rec.best}/${rec.total}</li>` : ''}</ul>
           <div class="btns">
@@ -944,7 +948,7 @@
         </div>`;
       navShow(true);
       bindCh();
-      $('[data-act="start"]', root).onclick = () => { useMain(); i = 0; res = []; det = []; Store.setAt(lesson.id, { q: null }); if (Store.markRead(lesson.id)) refreshStatus(lesson.id); question(); };
+      $('[data-act="start"]', root).onclick = () => { useMain(); i = 0; res = []; det = []; Store.setAt(lesson.id, { q: null }); question(); };  /* 開始測驗不算上完課（F2）：XP 和學習目標只看上課本身 */
     }
 
     function frame(q) {
@@ -1005,7 +1009,7 @@
           ${ART.bust('小安', ratio >= 0.6 ? 'happy' : 'worry', 'res-bust')}
           <div class="score">${correct}<small> / ${n} 題答對</small></div>
           <p>${msg}</p>
-          <p class="xp-gain">${first ? (ratio >= 0.6 ? `第 ${lesson.no} 關過關！` : `第 ${lesson.no} 關完成`) : '這一關之前就完成了'}${gain > 0 ? `　+${gain} XP` : first ? '' : '，最佳紀錄已保留'}</p>
+          <p class="xp-gain">${first ? `第 ${lesson.no} 關完成${ratio >= 0.6 ? '！' : ''}` : '這一關之前就完成了'}${gain > 0 ? `　+${gain} XP` : first ? '' : '，最佳紀錄已保留'}</p>
           ${wrong.length ? `<div class="review"><h3 class="rv-h">錯題回顧<small>點開看答案</small></h3><ul class="rv-list">${wrong.map(({ q, k }) =>
             `<li><details><summary><strong>第 ${k + 1} 題：</strong>${esc(plain(q.q))}</summary>
               <div class="rv-body">${det[k] || ''}${q.explain ? `<p class="rv-ex"><strong>阿哲補一句：</strong>${md(q.explain)}</p>` : ''}</div></details></li>`).join('')}</ul>
@@ -1015,10 +1019,9 @@
             <p>${md(lesson.cliff)}</p>
           </aside>
           <div class="btns">
-            <button type="button" class="btn ghost" data-act="retry">再挑戰一次</button>
-            ${chBtn('ghost')}
             ${next ? `<a class="btn primary" href="#/lesson/${encodeURIComponent(next.id)}">下一關：${esc(next.title)} →</a>` : '<a class="btn primary" href="#/">回首頁看成果</a>'}
           </div>
+          <p class="res-more"><button type="button" class="link-btn" data-act="retry">再挑戰一次</button>${chBtn('link')}</p>
         </div>`;
       /* 結果卡片裡已經有下集預告和「下一關」按鈕，先把下方的上一關／下一關導覽藏起來，避免同一個連結出現兩次 */
       const nav = $('.lesson-nav'); if (nav) nav.hidden = true;
@@ -1054,7 +1057,7 @@
     intro();
   }
 
-  /* 更新課程頁上的狀態；回傳 true 代表這次是第一次過關 */
+  /* 更新課程頁上的狀態；回傳 true 代表這次是第一次完成 */
   /* 右欄「這一關要學會」：剛學會的那一件打勾，並短暫亮一下 */
   function paintGoal(k) {
     const li = $$('#nt-goals li')[k]; if (!li) return;
@@ -1065,9 +1068,12 @@
     const f = $('#flow'); if (!f) return false;
     const st = Store.status(id), prev = f.dataset.st;
     f.dataset.st = st;
+    /* 漫畫／上課打勾、學習目標全勾，都只看「上課有沒有上完」（read），直接做測驗不會順便打勾（F2） */
+    const rd = !!Store.data.read[id];
+    f.toggleAttribute('data-read', rd);
     {
-      $('[data-sec="hook"]', f).classList.toggle('ok', st !== 'new');
-      $('[data-sec="core"]', f).classList.toggle('ok', st !== 'new');
+      $('[data-sec="hook"]', f).classList.toggle('ok', rd);
+      $('[data-sec="core"]', f).classList.toggle('ok', rd);
       $('[data-sec="quiz"]', f).classList.toggle('ok', st === 'done');
     }
     return st === 'done' && prev !== 'done';
@@ -1321,7 +1327,7 @@
     const el = document.getElementById('sec-' + sec); if (!el) return;
     $$('.sec[data-sec]').forEach((x) => { x.hidden = x !== el; });
     const wrap = el.closest('.lesson'); if (wrap) wrap.dataset.sec = sec;
-    /* 已經過關、也沒有做到一半的紀錄時不記（下次從漫畫開始） */
+    /* 已經完成、也沒有做到一半的紀錄時不記（下次從漫畫開始） */
     if (current.page === 'lesson' && (Store.status(current.id) !== 'done' || Store.atOf(current.id).sec)) Store.setAt(current.id, { sec });
     $$('#flow a').forEach((a) => {
       const on = a.dataset.sec === sec;

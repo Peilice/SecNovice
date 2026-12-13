@@ -66,7 +66,7 @@
     const cls = ['mp-spot', r.all && 'done', r.here && 'here', r.soon && 'soon', fog && 'fog', same(r.m.id, st.sel) && 'sel'].filter(Boolean).join(' ');
     return `${fog ? `<span class="mp-fog" style="left:${x}%;top:${y}%" aria-hidden="true"></span>` : ''}
     <button type="button" class="${cls}" data-mod="${r.m.id}" style="left:${x}%;top:${y}%"
-        aria-label="${H.esc(r.m.area)}：${H.esc(r.m.name)}，${r.soon ? '籌備中' : `過關 ${r.d} / ${r.ls.length}`}${r.here ? '，目前上到這裡' : ''}">
+        aria-label="${H.esc(r.m.area)}：${H.esc(r.m.name)}，${r.soon ? '籌備中' : `完成 ${r.d} / ${r.ls.length}`}${r.here ? '，目前上到這裡' : ''}">
       <span class="mp-hit" aria-hidden="true"></span>
       <span class="mp-tag"><i>${no2(r.i)}</i>${H.esc(r.m.area)}<small>${r.soon ? '籌備中' : `${r.d}/${r.ls.length}`}</small></span>
       ${r.all ? '<span class="mp-flag" aria-hidden="true">✓</span>' : ''}
@@ -78,7 +78,7 @@
     const [x, y] = r.pos;
     const cls = ['mp-isle', r.all && 'done', r.here && 'here', r.soon && 'soon', same(r.m.id, st.sel) && 'sel', r.i % 2 ? 'tilt-r' : 'tilt-l'].filter(Boolean).join(' ');
     return `<button type="button" class="${cls}" data-mod="${r.m.id}" style="left:${x}%;top:${y}%;width:${W}%"
-        aria-label="${H.esc(r.m.area)}：${H.esc(r.m.name)}，${r.soon ? '籌備中' : `過關 ${r.d} / ${r.ls.length}`}${r.here ? '，目前上到這裡' : ''}">
+        aria-label="${H.esc(r.m.area)}：${H.esc(r.m.name)}，${r.soon ? '籌備中' : `完成 ${r.d} / ${r.ls.length}`}${r.here ? '，目前上到這裡' : ''}">
       <span class="mp-pic">${r.m.img ? `<img src="${r.m.img}" alt="" width="960" height="390" decoding="async">` : (r.m.cover || FALLBACK)}</span>
       <span class="mp-tag"><i>${no2(r.i)}</i>${H.esc(r.m.area)}<small>${r.soon ? '籌備中' : `${r.d}/${r.ls.length}`}</small></span>
       ${r.all ? '<span class="mp-flag" aria-hidden="true">✓</span>' : ''}
@@ -130,21 +130,23 @@
     /* 依進度說明：故事照順序走，霧會跟著散開（其他地方點得進去，但不鼓勵跳著上） */
     const ft = firstTime(H);
     const sub = ft ? '故事開始前，先熱身一下：老闆寄信要你匯 80 萬，你會匯嗎？'
-      : !next ? `${total} 關全部過關！每個地方都可以回去複習。`
+      : !next ? `${total} 關全部完成！每個地方都可以回去複習。`
       : !o.started ? `熱身完成！故事從 01 ${H.esc(rows[0].m.area)}開始，一關一關往下走，霧會一路散開。`
-      : `已過關 ${done} / ${total} 關．目前在 ${no2(nr.i)} ${H.esc(nr.m.area)}<br>照故事順序往下走，霧會一路散開。`;
+      : `已完成 ${done} / ${total} 關．目前在 ${no2(nr.i)} ${H.esc(nr.m.area)}<br>照故事順序往下走，霧會一路散開。`;
     /* 「接著上」：右欄最上方，首頁唯一用主色橘的地方 */
     /* 第一次來：主按鈕是熱身，下面給不想熱身的人一條直接上第 1 關的路 */
     const cta = ft ? `<button type="button" class="mp-next" data-warm><small>先熱身 1 分鐘</small>00 熱身：找出詐騙信的破綻</button><a class="mp-skip" href="#/lesson/${encodeURIComponent(H.lessons[0].id)}">跳過熱身，直接從第 ${H.lessons[0].no} 關開始</a>`
       : next ? `<a class="mp-next" href="#/lesson/${encodeURIComponent(next.id)}"><small>${o.started ? '接著上' : '故事從這裡開始'}．第 ${next.no} 關</small>${H.esc(next.title)}</a>`
-      : '<a class="mp-next" href="#/exam"><small>全部過關</small>到模擬考檢查一次</a>';
+      : '<a class="mp-next" href="#/exam"><small>全部完成</small>到模擬考檢查一次</a>';
     /* 給第一次來的人（也給看作品集的人）：一句話說清楚這是什麼、規模多大 */
     const nQ = H.lessons.reduce((s, l) => s + (l.quiz || []).length, 0) + (window.EXAM_BANK || []).length;
-    return `${cta}
-      <h2 class="mp-h" id="routes-h">一關一關，把資安連起來。</h2>
-      <p class="mp-pitch">給零基礎的資安漫畫課：每關先看漫畫、再互動上課、最後測驗。<span>${H.lessons.length} 關．${Object.keys(H.G).length} 個術語．${nQ} 題模擬考</span></p>
-      <p class="mp-sub">${sub}</p>
-      <div class="mp-tabs" role="tablist" aria-label="索引">
+    /* 回訪者（上過課）：介紹句收起來（標題留給螢幕閱讀器），讓「接著上」黏在右欄上方、清單多露幾條（F1、F3） */
+    const back = o.started && !ft;
+    return `<div class="mp-head${back ? ' back' : ''}">${cta}
+      <h2 class="mp-h${back ? ' sr' : ''}" id="routes-h">一關一關，把資安連起來。</h2>
+      ${back ? '' : `<p class="mp-pitch">給零基礎的資安漫畫課：每關先看漫畫、再互動上課、最後測驗。<span>${H.lessons.length} 關．${Object.keys(H.G).length} 個術語．${nQ} 題模擬考</span></p>`}
+      <p class="mp-sub">${sub}</p></div>
+      <div class="mp-body"><div class="mp-tabs" role="tablist" aria-label="索引">
         <button type="button" role="tab" data-tab="routes" aria-selected="${st.tab === 'routes'}">路線</button>
         <button type="button" role="tab" data-tab="links" aria-selected="${st.tab === 'links'}">路線之間的關係</button>
       </div>
@@ -155,7 +157,7 @@
       : `<p class="mp-sub small">前面學的觀念，後面會再用到。地圖上的橘色弧線連著相關的兩個地方。</p><ul class="mp-list links">${LINKS.map(([p, q, why], k) => {
           const a = rows.find((r) => same(r.m.id, p)), b = rows.find((r) => same(r.m.id, q));
           return a && b ? `<li><button type="button" data-link="${k}"><span>${H.esc(a.m.area)} ⇄ ${H.esc(b.m.area)}<small>${H.esc(why)}</small></span></button></li>` : '';
-        }).join('')}</ul>`}`;
+        }).join('')}</ul>`}</div>`;
   }
 
   function detailView(r, rows, H) {
@@ -168,10 +170,10 @@
       <p class="mp-sub">${r.m.tier ? H.esc(r.m.tier) + '．' : ''}${H.esc(r.m.name)}．${H.esc(r.m.sub || '')}</p>
       ${r.soon ? '<p class="mp-sub">這條路線還在準備中，先把前面的關卡練熟吧。</p>' : `
       <div class="mp-bar" aria-hidden="true"><i style="width:${Math.round(r.d / r.ls.length * 100)}%"></i></div>
-      <p class="mp-sub small">約 ${r.ls.reduce((s, l) => s + (l.minutes || 0), 0)} 分鐘．已過關 ${r.d} / ${r.ls.length}</p>
+      <p class="mp-sub small">約 ${r.ls.reduce((s, l) => s + (l.minutes || 0), 0)} 分鐘．已完成 ${r.d} / ${r.ls.length}</p>
       <ol class="mp-lessons">${r.ls.map((l) => {
         const s = H.Store.status(l.id), here = same(l.id, next.id) && !r.all && r.d > 0;
-        return `<li><a class="${s} ${here ? 'here' : ''}" href="#/lesson/${encodeURIComponent(l.id)}"><span class="dot" aria-hidden="true">${s === 'done' ? '✓' : l.no}</span><span>${H.esc(l.title)}<small>${H.esc(l.teaser || '')}</small></span><span class="sr">（第 ${l.no} 關${s === 'done' ? '，已過關' : ''}）</span></a></li>`;
+        return `<li><a class="${s} ${here ? 'here' : ''}" href="#/lesson/${encodeURIComponent(l.id)}"><span class="dot" aria-hidden="true">${s === 'done' ? '✓' : l.no}</span><span>${H.esc(l.title)}<small>${H.esc(l.teaser || '')}</small></span><span class="sr">（第 ${l.no} 關${s === 'done' ? '，已完成' : ''}）</span></a></li>`;
       }).join('')}</ol>
       <a class="btn primary block" href="#/lesson/${encodeURIComponent(next.id)}">${r.all ? '回去複習' : r.d ? `繼續第 ${next.no} 關` : `從第 ${next.no} 關開始`}</a>`}
       ${rel.length ? `<p class="mp-relh">相關的地方</p><div class="mp-rel">${rel.map((x) => `<button type="button" data-mod="${x.m.id}">${H.esc(x.m.area)}</button>`).join('')}</div>` : ''}`;
@@ -203,7 +205,8 @@
     const here = H.$('.mp-list .here', panel);
     if (here && panel.scrollHeight > panel.clientHeight) {
       const pr = panel.getBoundingClientRect(), hr = here.getBoundingClientRect();
-      if (hr.bottom > pr.bottom - 12) panel.scrollTop += hr.bottom - pr.bottom + pr.height / 3;
+      /* 只把目前路線捲進清單可見範圍；上方黏住的「接著上」不會被捲走（F1） */
+      if (hr.bottom > pr.bottom - 56) panel.scrollTop += hr.bottom - pr.bottom + 56 + hr.height;
     }
     fade();
   }
@@ -218,13 +221,13 @@
   }
 
   SN.worldMap = {
-    /* opts.started：使用者有沒有上過課（決定顯示「已過關」與「上到這裡」） */
+    /* opts.started：使用者有沒有上過課（決定顯示「已完成」與「上到這裡」） */
     html(H, o = {}) {
       opts = o; st.sel = null;
       return `<section class="map-sec" aria-labelledby="routes-h">
         <div class="mp-stage"><div class="mp-scroll"><div class="mp-map" id="mp-map"></div></div>
           <button type="button" class="mp-more" tabindex="-1" aria-hidden="true">往右滑，看第二季 →</button>
-          <p class="mp-note">${firstTime(H) ? '地圖上還沒去過的地方被霧蓋住了，上完課霧就會散開。' : ''}<span class="mn-wide">點地圖上的地方或旁邊的清單，看每條路線有哪些關卡。</span><span class="mn-narrow">地圖可以左右滑，點地方看關卡；路線清單在地圖下面。</span></p></div>
+          <p class="mp-note">${firstTime(H) ? '地圖上還沒去過的地方被霧蓋住了，上完課霧就會散開。' : ''}<span class="mn-wide">點地圖上的地方或路線清單，看每條路線有哪些關卡。</span><span class="mn-narrow">地圖可以左右滑，點地方看關卡；路線清單在地圖下面。</span></p></div>
         <aside class="mp-panel" id="mp-panel" aria-live="polite"></aside>
       </section>`;
     },
