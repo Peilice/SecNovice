@@ -387,10 +387,10 @@
    * 每種區塊是一個函式 (b, title, H) => HTML；title 是已經處理好的標題 HTML（沒有就是空字串） */
   const BLOCKS = Object.assign({
     p: (b) => `<p class="blk">${md(b.text)}</p>`,
-    steps: (b, title) => `<div class="blk">${title}<ol class="steps">${b.items.map((s) =>
-      `<li><div class="ico" aria-hidden="true">${s.icon}</div><div class="txt"><strong>${md(s.t)}</strong><p>${md(s.d)}</p></div></li>`).join('')}</ol></div>`,
+    steps: (b, title) => `<div class="blk">${title}<ol class="steps">${b.items.map((s, k) =>
+      `<li><div class="ico" aria-hidden="true">${s.icon || k + 1}</div><div class="txt"><strong>${md(s.t)}</strong><p>${md(s.d)}</p></div></li>`).join('')}</ol></div>`,
     compare: (b, title) => `<div class="blk">${title}<div class="compare" style="--n:${b.cols.length}">${b.cols.map((c) =>
-      `<div class="ccard ${c.tone || ''}"><div class="ch"><span class="e" aria-hidden="true">${c.icon}</span><div><strong>${md(c.t)}</strong><small>${md(c.sub || '')}</small></div></div>
+      `<div class="ccard ${c.tone || ''}"><div class="ch">${c.icon ? `<span class="e" aria-hidden="true">${c.icon}</span>` : ''}<div><strong>${md(c.t)}</strong><small>${md(c.sub || '')}</small></div></div>
        <ul>${c.items.map((i) => `<li>${md(i)}</li>`).join('')}</ul></div>`).join('')}</div></div>`,
     table: (b, title) => `<div class="blk">${title}<div class="tbl-wrap"><table><thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`,

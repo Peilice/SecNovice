@@ -1,12 +1,12 @@
 /* 資安名詞辭典：每個詞條包含 專業術語 / 中文說法 / 一句話白話解釋 / 生活比喻 / 分類 */
 window.CATEGORIES = {
-  net: { name: '網路類', emoji: '🌐' },
-  sys: { name: '系統與身分類', emoji: '🖥️' },
-  crypto: { name: '加密類', emoji: '🔐' },
-  web: { name: '攻擊與漏洞類', emoji: '🐛' },
-  defense: { name: '防禦類', emoji: '🛡️' },
-  inv: { name: '監控與調查類', emoji: '🔭' },
-  mgmt: { name: '管理與法規類', emoji: '📋' }
+  net: { name: '網路類' },
+  sys: { name: '系統與身分類' },
+  crypto: { name: '加密類' },
+  web: { name: '攻擊與漏洞類' },
+  defense: { name: '防禦類' },
+  inv: { name: '監控與調查類' },
+  mgmt: { name: '管理與法規類' }
 };
 
 window.GLOSSARY = {

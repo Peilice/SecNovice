@@ -12,7 +12,7 @@ const onlyTimedOut = (api, res) => { const ls = res.out.split('\n').filter((x) =
 window.LESSONS.push(
 /* ================= 101 ================= */
 {
-  id: 101, module: 'linux', emoji: '⌨️', minutes: 10,
+  id: 101, module: 'linux', minutes: 10,
   title: '黑畫面不可怕：指令基本功',
   focus: 'SSH、pwd ls cd cat、路徑、管線與 grep',
   goals: ['連上一台 Linux 主機後，怎麼知道自己在哪裡、旁邊有什麼', '用 `pwd` `ls` `cd` `cat` 四個指令走路和讀檔', '用 `grep` 從一大堆紀錄裡找出關鍵字'],
@@ -21,7 +21,6 @@ window.LESSONS.push(
   teaser: '半夜兩點，官網主機的 CPU 衝到 100%。阿哲把一個只有游標在閃的視窗推給小安。',
   story: {
     title: '這次你自己查',
-    scene: '⌨️',
     lines: [
       '凌晨兩點零五分，阿哲的手機響了。監控通知：官網主機 web01，CPU 使用率 100%。',
       '早上九點，小安一進辦公室，阿哲就把筆電推過來。螢幕上只有一行字，跟一個一閃一閃的游標。',
@@ -109,7 +108,7 @@ window.LESSONS.push(
 
 /* ================= 102 ================= */
 {
-  id: 102, module: 'linux', emoji: '🪪', minutes: 10,
+  id: 102, module: 'linux', minutes: 10,
   title: '誰進來過？帳號與登入紀錄',
   focus: '/etc/passwd 與 /etc/shadow、UID 0、sudo、last、auth.log',
   goals: ['Linux 的帳號名冊放在哪，怎麼看出誰是 root', '密碼存在哪裡，誰讀得到', '怎麼查誰登入過、誰拿得到管理員權限'],
@@ -118,7 +117,6 @@ window.LESSONS.push(
   teaser: '`/etc/passwd` 最後一行，多了一個沒人認得的帳號 backup2。',
   story: {
     title: '沒人認得的帳號',
-    scene: '🪪',
     lines: [
       '阿哲湊過來看了一眼 `/etc/passwd`，臉色變了。',
       '阿哲：「沒有。這個帳號不是我開的，也不是你。」',
@@ -145,9 +143,9 @@ window.LESSONS.push(
     ]},
     { type: 'p', text: '為什麼密碼要另外放？因為 `/etc/passwd` 大家都要讀（系統靠它把 UID 翻成名字），`/etc/shadow` 只有 root 讀得到，裡面放的是密碼的[[Hash|雜湊值]]（{{lesson:6}}）。\n所以一般使用者 `cat /etc/shadow` 會看到 Permission denied，要在前面加 [[sudo]]，跟房東借鑰匙（{{lesson:3}}）。' },
     { type: 'steps', title: '查「誰進來過」的三個地方', items: [
-      { icon: '📒', t: '`last`：進出登記簿', d: '誰、從哪個 IP、什麼時候登入、待了多久。' },
-      { icon: '📜', t: '`/var/log/auth.log`：警衛的值班日誌', d: '每一次登入嘗試都記，成功的寫 `Accepted`，失敗的寫 `Failed`，連帳號建立、密碼修改也會留下一行。' },
-      { icon: '🔑', t: '`/etc/group` 的 sudo 群組：誰能借房東鑰匙', d: '在 sudo 群組裡的人，可以用 sudo 做任何事。名單越短越好。' }
+      { t: '`last`：進出登記簿', d: '誰、從哪個 IP、什麼時候登入、待了多久。' },
+      { t: '`/var/log/auth.log`：警衛的值班日誌', d: '每一次登入嘗試都記，成功的寫 `Accepted`，失敗的寫 `Failed`，連帳號建立、密碼修改也會留下一行。' },
+      { t: '`/etc/group` 的 sudo 群組：誰能借房東鑰匙', d: '在 sudo 群組裡的人，可以用 sudo 做任何事。名單越短越好。' }
     ]},
     { type: 'p', text: '還記得 {{lesson:11}} 學過的嗎？同一個 IP 連續好幾行 `Failed password`，最後接一行 `Accepted password`，就是[[BruteForce|暴力破解]]猜中了。' },
     { type: 'code', lines: [
@@ -224,7 +222,7 @@ window.LESSONS.push(
 
 /* ================= 103 ================= */
 {
-  id: 103, module: 'linux', emoji: '⛏️', minutes: 10,
+  id: 103, module: 'linux', minutes: 10,
   title: '它在偷跑什麼？行程與網路連線',
   focus: 'ps、top、ss、挖礦程式的特徵、kill 之前先保全證據',
   goals: ['怎麼看主機上有哪些程式在跑、誰在吃資源、誰在連外面', '怎麼認出冒牌的程式，例如偷偷挖礦的程式', '為什麼停掉它之前，要先保全證據'],
@@ -233,7 +231,6 @@ window.LESSONS.push(
   teaser: '一個叫 kworkerd 的東西吃掉了 98% 的 CPU。名字看起來很像系統自己的。',
   story: {
     title: '冒牌的系統行程',
-    scene: '⛏️',
     lines: [
       '小安打開 `top`，最上面那一行幾乎沒動過：一個叫 `kworkerd` 的東西，吃掉了 98% 的 CPU。',
       '小安：「kworker 我好像看過，是系統自己的東西吧？」',
@@ -256,18 +253,18 @@ window.LESSONS.push(
     { type: 'p', text: '網路連線用 `ss` 看。`ss -tulpn` 列出在等人連進來的門（LISTEN，就是 {{lesson:2}} 的櫃台），`ss -tnp` 列出已經接通（ESTAB）的連線。\n`-p` 會顯示是哪個行程，不過別人的行程要加 sudo 才看得到。' },
     { type: 'tty', title: '它在跟誰講話？', lines: ['$ sudo ss -tnp', 'State   Local Address:Port   Peer Address:Port  Process', 'ESTAB   10.0.0.20:22         10.0.0.15:52088    users:(("sshd",pid=412,fd=4))', 'ESTAB   10.0.0.20:48812      192.0.2.66:3333    users:(("kworkerd",pid=4242,fd=9))'], caption: '第一行是小安自己的 SSH 連線。第二行：kworkerd 正連到外面一台主機的 3333 埠。' },
     { type: 'steps', title: '挖礦程式常見的五個破綻', items: [
-      { icon: '🔥', t: 'CPU 長時間接近 100%', d: '正常的服務會忙一陣、閒一陣，挖礦程式是整天全速。' },
-      { icon: '🎭', t: '名字模仿系統行程', d: 'kworkerd、systemd-update、[kthreadd]……就是要你以為它是系統的一部分。' },
-      { icon: '🗑️', t: '住在誰都能寫的地方', d: '`/tmp`、`/var/tmp`、`/dev/shm`，而且常常藏在 `.` 開頭的資料夾裡。' },
-      { icon: '📡', t: '連到礦池常用的埠', d: '3333、4444、5555、7777 這幾個號碼很常見，網址裡也常出現 pool、stratum。' },
-      { icon: '👛', t: '設定檔裡有錢包地址', d: '一長串英數字，挖到的錢就是進這個錢包。' }
+      { t: 'CPU 長時間接近 100%', d: '正常的服務會忙一陣、閒一陣，挖礦程式是整天全速。' },
+      { t: '名字模仿系統行程', d: 'kworkerd、systemd-update、[kthreadd]……就是要你以為它是系統的一部分。' },
+      { t: '住在誰都能寫的地方', d: '`/tmp`、`/var/tmp`、`/dev/shm`，而且常常藏在 `.` 開頭的資料夾裡。' },
+      { t: '連到礦池常用的埠', d: '3333、4444、5555、7777 這幾個號碼很常見，網址裡也常出現 pool、stratum。' },
+      { t: '設定檔裡有錢包地址', d: '一長串英數字，挖到的錢就是進這個錢包。' }
     ]},
     { type: 'p', text: '這種手法叫[[Cryptojacking|挖礦綁架]]：攻擊者用你的 CPU 和電費，幫自己挖虛擬貨幣。它通常不偷資料，所以很多公司是看到電費帳單或網站變慢才發現。\n不過別忘了，能裝挖礦程式，代表對方早就拿到 root，想做什麼都可以。' },
     { type: 'steps', title: '動手之前，先保全證據', items: [
-      { icon: '📸', t: '存下行程清單', d: '`ps aux > ~/evidence/ps.txt`，把現場拍下來。' },
-      { icon: '🔌', t: '存下網路連線', d: '`sudo ss -tnp > ~/evidence/ss.txt`，記下它連去哪裡。' },
-      { icon: '🧬', t: '算出檔案的雜湊值', d: '`sha256sum /tmp/.x/kworkerd`，像 {{lesson:6}} 學的指紋，之後可以拿去比對是哪一種惡意程式。' },
-      { icon: '🕒', t: '記下時間', d: '你做了什麼、幾點做的，都寫下來，之後寫報告用得到。' }
+      { t: '存下行程清單', d: '`ps aux > ~/evidence/ps.txt`，把現場拍下來。' },
+      { t: '存下網路連線', d: '`sudo ss -tnp > ~/evidence/ss.txt`，記下它連去哪裡。' },
+      { t: '算出檔案的雜湊值', d: '`sha256sum /tmp/.x/kworkerd`，像 {{lesson:6}} 學的指紋，之後可以拿去比對是哪一種惡意程式。' },
+      { t: '記下時間', d: '你做了什麼、幾點做的，都寫下來，之後寫報告用得到。' }
     ]},
     { type: 'tip', text: '[[Evidence|證據保全]]就像車禍現場先拍照再移車。直接 `kill` 掉，記憶體裡的線索就跟著消失了（{{lesson:12}} 那台收銀機也是先拔網路線，不關機）。' }
   ],
@@ -337,7 +334,7 @@ window.LESSONS.push(
 
 /* ================= 104 ================= */
 {
-  id: 104, module: 'linux', emoji: '⏰', minutes: 10,
+  id: 104, module: 'linux', minutes: 10,
   title: '砍了又回來：排程與持久化',
   focus: 'crontab、systemd 服務、authorized_keys、處理順序',
   goals: ['駭客怎麼讓惡意程式「砍了又回來」，這叫持久化', '要去哪裡找：排程、系統服務、SSH 金鑰', '清除時的正確順序'],
@@ -346,7 +343,6 @@ window.LESSONS.push(
   teaser: '行程砍掉了，隔天早上又出現。這次要把它所有的後路一次找出來。',
   story: {
     title: '每天叫它起床的鬧鐘',
-    scene: '⏰',
     lines: [
       '小安：「我明明砍掉了啊！」',
       '阿哲：「你砍掉的是它的身體。它還留著好幾把鑰匙，跟一個每天叫它起床的鬧鐘。」',
@@ -367,20 +363,20 @@ window.LESSONS.push(
       ['`@reboot`', '每次開機']
     ]},
     { type: 'steps', title: '最常見的三種[[Persistence|持久化]]', items: [
-      { icon: '⏰', t: '排程', d: 'root 的 crontab 多了 `0 4 * * * /var/tmp/.update.sh`：每天四點檢查挖礦程式還在不在，不在就重新下載。這就是它「隔天又回來」的原因。' },
-      { icon: '⚙️', t: '系統服務', d: '`/etc/systemd/system/kworkerd.service`，取名叫 Kernel Worker Daemon，每次開機自動執行。用 `systemctl status` 查。' },
-      { icon: '🔑', t: 'SSH 金鑰', d: '`/root/.ssh/authorized_keys` 多了一把不認得的公鑰。就算改了所有密碼，攻擊者還是能用這把鑰匙直接登入。這是一種[[Backdoor|後門]]。' }
+      { t: '排程', d: 'root 的 crontab 多了 `0 4 * * * /var/tmp/.update.sh`：每天四點檢查挖礦程式還在不在，不在就重新下載。這就是它「隔天又回來」的原因。' },
+      { t: '系統服務', d: '`/etc/systemd/system/kworkerd.service`，取名叫 Kernel Worker Daemon，每次開機自動執行。用 `systemctl status` 查。' },
+      { t: 'SSH 金鑰', d: '`/root/.ssh/authorized_keys` 多了一把不認得的公鑰。就算改了所有密碼，攻擊者還是能用這把鑰匙直接登入。這是一種[[Backdoor|後門]]。' }
     ]},
     { type: 'p', text: '再加上 {{lesson:102}} 找到的 UID 0 帳號 backup2，一共四條後路。少清一條，它就會回來。' },
     { type: 'p', text: '最後的謎底在 `/opt/scripts/backup.sh`：' },
     { type: 'tty', lines: ['$ ls -l /opt/scripts/backup.sh', '-rwxrwxrwx 1 root root 243 Nov 24 03:22 /opt/scripts/backup.sh'], caption: '權限 777，誰都能改；修改時間是 test 登入的那天凌晨。' },
     { type: 'p', text: '這個備份腳本每天凌晨兩點由 root 執行，權限卻是 777。test 登入後，在裡面加了一行 `useradd`；隔天兩點，root 照常執行備份，順手幫攻擊者開了 backup2。\n這就是 {{lesson:3}} 說的「在誰都能改的檔案裡加料」，也是一次[[PrivEsc|權限提升]]。' },
     { type: 'steps', title: '處理順序（照 {{lesson:12}} 的 IR 流程）', items: [
-      { icon: '📸', t: '① 保全證據', d: '排程、服務檔、金鑰、腳本的內容和雜湊值，全部先存一份。' },
-      { icon: '🧱', t: '② 圍堵', d: '用防火牆擋掉攻擊者的 IP，斷開它的連線。' },
-      { icon: '🧹', t: '③ 一次清除', d: '排程、服務、金鑰、backup2 帳號、挖礦程式，同一段時間內全部清掉，最後才 kill。只清一半，攻擊者會發現，然後換個地方藏。' },
-      { icon: '🩹', t: '④ 補好入口', d: 'backup.sh 改回 755、停用 test、改掉所有密碼、`sshd_config` 關掉密碼登入和 root 直接登入。' },
-      { icon: '👀', t: '⑤ 觀察', d: '接下來幾天盯著 CPU 和對外連線，確定沒有再回來。' }
+      { t: '① 保全證據', d: '排程、服務檔、金鑰、腳本的內容和雜湊值，全部先存一份。' },
+      { t: '② 圍堵', d: '用防火牆擋掉攻擊者的 IP，斷開它的連線。' },
+      { t: '③ 一次清除', d: '排程、服務、金鑰、backup2 帳號、挖礦程式，同一段時間內全部清掉，最後才 kill。只清一半，攻擊者會發現，然後換個地方藏。' },
+      { t: '④ 補好入口', d: 'backup.sh 改回 755、停用 test、改掉所有密碼、`sshd_config` 關掉密碼登入和 root 直接登入。' },
+      { t: '⑤ 觀察', d: '接下來幾天盯著 CPU 和對外連線，確定沒有再回來。' }
     ]},
     { type: 'tip', text: '最保險的做法其實是重建：被拿到 root 的主機，你永遠沒辦法百分之百確定清乾淨了。先用乾淨的備份重建一台，補好漏洞再上線。' }
   ],

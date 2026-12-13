@@ -9,7 +9,7 @@
  */
 (function () {
   'use strict';
-  const VERSION = 175;
+  const VERSION = 176;
   const FILES = [
     /* 插畫 */
     'js/art.js',
