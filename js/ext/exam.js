@@ -224,7 +224,7 @@
         if (res[k] !== undefined) review(k); else question(k);
         panel();
         const r = box.getBoundingClientRect();
-        if (r.top < 70 || r.top > innerHeight * 0.5) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        if (r.top < 70 || r.top > innerHeight * 0.5) box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
       const top = (k, q) => `
           <div class="quiz-top">
@@ -391,7 +391,7 @@
           if (label === '錯題本') { const all = bank(H), r = ExamStore.load(), w = H.shuffle(all.filter((x) => r.wrong[x.key])); if (w.length) start(w, label); else setup(); }
           else start(pick(poolOf(bank(H))), label);
         };
-        box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
 
       /* 上面的 const（top、backBtn、kbd）宣告完才能開始 */

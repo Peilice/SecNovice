@@ -229,7 +229,7 @@
         <div class="mp-stage"><div class="mp-scroll"><div class="mp-map" id="mp-map"></div></div>
           <button type="button" class="mp-more" tabindex="-1" aria-hidden="true">往右滑，看第二季 →</button>
           <p class="mp-note">${firstTime(H) ? '地圖上還沒去過的地方被霧蓋住了，上完課霧就會散開。' : ''}<span class="mn-wide">點地圖上的地方或路線清單，看每條路線有哪些關卡。</span><span class="mn-narrow">地圖可以左右滑，點地方看關卡；路線清單在地圖下面。</span></p></div>
-        <aside class="mp-panel" id="mp-panel"></aside>
+        <div class="mp-panel" id="mp-panel" role="region" aria-label="路線索引"></div>
       </section>`;
     },
     bind(H) {
@@ -250,7 +250,7 @@
         if (t.dataset.mod) {
           st.sel = t.dataset.mod; draw(H);
           const h2 = H.$('.mp-h2', panel); if (h2) h2.focus({ preventScroll: true });
-          if (panel.getBoundingClientRect().top > innerHeight - 120 || panel.getBoundingClientRect().bottom < 0) panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          if (panel.getBoundingClientRect().top > innerHeight - 120 || panel.getBoundingClientRect().bottom < 0) panel.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         }
       });
       /* 手機：地圖比畫面寬時，右邊提示還有第二季；滑到底就收起來 */
@@ -261,7 +261,7 @@
       new ResizeObserver(edge).observe(sc);
       panel.addEventListener('scroll', fade, { passive: true });
       new ResizeObserver(fade).observe(panel);
-      more.addEventListener('click', () => sc.scrollBy({ left: sc.clientWidth * 0.8, behavior: 'smooth' }));
+      more.addEventListener('click', () => sc.scrollBy({ left: sc.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
       root.addEventListener('mouseover', (e) => {
         const m = e.target.closest('.mp-list [data-mod]'); if (m) hi(m.dataset.mod, true);
         const l = e.target.closest('[data-link]'); if (l) hiLink(l.dataset.link, true);

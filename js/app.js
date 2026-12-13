@@ -424,6 +424,12 @@
     if (before.some((x) => Store.status(x.id) !== 'new')) return '';
     return `<p class="pre-hint">這是${['第一季', '第二季', '第三季', '第四季'][k] || '後面'}的內容，會用到第一季教過的觀念（網路、CIA、常見漏洞）。還沒上過的話，建議<a href="#/lesson/${encodeURIComponent(LESSONS[0].id)}">從第 ${LESSONS[0].no} 關開始</a>；想直接看也沒問題。</p>`;
   }
+  /* 跨欄的寬格是 1600 寬的圖，另外有一份 900 寬的放在 img/comics/sm/（同檔名）：窄螢幕下載小的那份（audit 12-14） */
+  function wideSrcset(p) {
+    if (!(p.span > 1) || !/^img\/comics\/[^/]+$/.test(p.img.split('?')[0])) return '';
+    const sm = p.img.replace('img/comics/', 'img/comics/sm/');
+    return ` srcset="${sm} 900w, ${p.img} 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1199px) 90vw, 960px"`;
+  }
   function authoredPanel(p) {
     /* 只有旁白的整列橫條，樣式和自動分鏡的旁白列相同 */
     if (p.narr) return `<div class="pn auto narr s3"><p class="cap">${md(p.narr)}</p></div>`;
@@ -432,7 +438,7 @@
     const art = p.img && p.over
       ? `<svg viewBox="0 0 ${p.size}" preserveAspectRatio="xMidYMid slice"><image href="${p.img}" width="${p.size.split(' ')[0]}" height="${p.size.split(' ')[1]}"/>${p.over}</svg>`
       : p.img
-      ? `<img src="${p.img}" alt="" decoding="async"${p.lazy ? ' loading="lazy"' : ''} style="object-position:${p.pos || 'center'}">`
+      ? `<img src="${p.img}"${wideSrcset(p)} alt="" decoding="async"${p.lazy ? ' loading="lazy"' : ''} style="object-position:${p.pos || 'center'}">`
       : /preserveAspectRatio/.test(p.svg) ? p.svg : p.svg.replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ');
     return `<div class="pn s${p.span || 1}${p.img ? ' pic' : ''}${p.lone ? ' lone' : ''}">
       <div class="pn-art" role="img" aria-label="${esc(p.alt || '')}">${art}
@@ -687,7 +693,7 @@
         stage.setAttribute('tabindex', '-1'); stage.focus({ preventScroll: true });
         /* 卡片上緣已經在畫面裡就不捲動，免得每換一步畫面就跳一下 */
         const top = root.getBoundingClientRect().top;
-        if (top < 70 || top > innerHeight * 0.5) root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        if (top < 70 || top > innerHeight * 0.5) root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
     }
 
@@ -1038,7 +1044,7 @@
       if (!T) { console.warn('[SecNovice] 沒有這種題型：', q.type); finish(true, ui, '<p>這一題的題型還沒做好，先算你過。</p>'); }
       else T.render(q, ui, (ok, detail) => finish(ok, ui, detail), H);
       navShow(false);
-      root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       $('#qtext', root).focus({ preventScroll: true });
     }
 
@@ -1371,10 +1377,16 @@
     if (current.leave) { try { current.leave(); } catch (e) { console.error(e); } current.leave = null; }
   }
 
+  /* 閱讀進度條：一幀最多算一次（rAF），用 transform 縮放，不觸發重排版面（audit 12-14） */
+  let readRaf = 0;
   function onReadScroll() {
-    const bar = $('#readbar'); if (!bar) return;
-    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-    bar.style.width = (max > 0 ? Math.min(100, (h.scrollTop / max) * 100) : 0) + '%';
+    if (readRaf) return;
+    readRaf = requestAnimationFrame(() => {
+      readRaf = 0;
+      const bar = $('#readbar'); if (!bar) return;
+      const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, h.scrollTop / max) : 0})`;
+    });
   }
   /* 舊段落代號：versus 併進「上課」，recap 改成術語表抽屜 */
   const SEC_ALIAS = { versus: 'core' };

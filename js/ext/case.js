@@ -36,7 +36,7 @@
     let k = 0, mistakes = 0; const per = [];
     const show = (focus) => {
       main.innerHTML = stepHTML(c, k, H); per[k] = 0;
-      if (focus) main.querySelector('.case-q').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (focus) main.querySelector('.case-q').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     const handle = (e) => {
       const nx = e.target.closest('.case-next');
