@@ -54,21 +54,22 @@
 為了讓首頁快一點，`boot.js` 把檔案分成兩種：
 
 - **`FILES`：一開始就載入**，依順序執行。首頁、辭典、進度計算會用到的都在這裡：各路線的關卡資料、辭典、互動步驟、iPAS 題庫（首頁地圖要算題數）、地圖、`app.js`。
-- **`LAZY`：用到才載入**，一組一組列：漫畫分鏡 `comics`、靶場 `labs`、模擬終端機 `term`、案件調查 `case`、封包檢視器 `pkt`、模擬考 `exam`。
-  - 進到某一關之前，`app.js` 會看這一關的題型（`quiz.type`）、上課步驟（`kind`）、內容區塊（`type`），對照 `KINDS` 決定要先載哪幾組；漫畫和靶場每一關都會載。
+- **`LAZY`：用到才載入**，一組一組列：漫畫分鏡 `comics`、靶場 `labs`、模擬終端機 `term`、案件調查 `case`、封包檢視器 `pkt`、模擬考 `exam`。每組寫成 `{ files: [...], provides: { quiz: [...], steps: [...], blocks: [...] } }`，`provides` 是這一組註冊的題型／上課步驟／內容區塊名稱，**只寫這一次**；`KINDS`（名稱 → 組名）和模擬考要先載的組都由它推算。
+  - 進到某一關之前，`app.js` 會看這一關的題型（`quiz.type`）、上課步驟（`kind`）、內容區塊（`type`），對照 `provides` 推算出的 `KINDS` 決定要先載哪幾組；漫畫和靶場每一關都會載。
   - 進到延後載入的頁面（`PAGES`，例如模擬考）之前，先載它的組；主選單的連結一開始就放好。
   - 還沒載完時畫面顯示「載入中」；首頁載完約 1.5 秒後會在背景把全部的組先載好，所以通常不會看到。
+  - `app.js` 不複製擴充的種類，每次用到都即時查 `window.SECNOVICE`，所以晚載入的擴充檔註冊完就能用，不必通知 `app.js`。
 
 新增的擴充檔要決定放哪邊：
 
-- 題型／步驟／區塊只有某些關卡用到 → 放進 `LAZY` 的一組，並在 `KINDS` 登記「名稱 → 組名」。沒登記的話，內容檢查會指出來；是題型的話，那一組也要列進 `PAGES.exam.groups`，不然模擬考會跳過那些題目（內容檢查也會提醒）。
-- 新頁面 → 放進 `LAZY`，並在 `PAGES` 登記 `{ nav: '選單文字', groups: [...] }`；頁面會出到其他題型的話，那些組也要列進去（模擬考就是這樣）。
+- 題型／步驟／區塊只有某些關卡用到 → 放進 `LAZY` 的一組，名稱寫進那一組的 `provides`。有提供題型的組，模擬考會自動先載入。漏寫、多寫或兩組撞名，內容檢查都會比對擴充檔真正註冊的名稱指出來。
+- 新頁面 → 放進 `LAZY`，並在 `PAGES` 登記 `{ nav: '選單文字', groups: [...] }`；頁面要用到所有題型的話加 `quizzes: true`（模擬考就是這樣），有提供題型的組會自動加進去。
 - 首頁一打開就要用到的 → 放進 `FILES`、在 `app.js` 前面。
 
 ## 新增題型、步驟、區塊、頁面
 
 在 `js/ext/` 新增檔案（並照上一節加進 `boot.js`），把東西掛到 `window.SECNOVICE`。
-每個函式最後一個參數 `H` 是工具箱：`$ $$ esc md mdi plain shuffle shuffleIdx reflow ART G CATS Store lessons modules lessonById lessonLabel modOf toast quiz qLabel`（`quiz` 是題型註冊表，頁面可以拿來出題，模擬考就是這樣做的）。
+每個函式最後一個參數 `H` 是工具箱：`$ $$ esc md mdi plain shuffle shuffleIdx reflow ART G CATS Store lessons modules lessonById lessonLabel modOf toast quiz qLabel`（`quiz(type)` 查題型、沒有就回傳 undefined，頁面可以拿來出題，模擬考就是這樣做的）。
 
 `H.Store` 是學習進度（`js/progress.js`）。擴充只用查詢，不要直接讀寫存檔資料：`status(id)`（new／read／done）、`touched(id)`（上完課或做完測驗）、`isRead(id)`、`isDone(id)`、`nextLesson()`（全部完成時是 null）、`countOf(關卡陣列)` → `{ total, done, touched }`、`quizOf(id)`、`warmed()`。規則的測試：`node --test tools/progress/progress.test.js`。
 

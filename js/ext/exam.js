@@ -29,11 +29,11 @@
   function bank(H) {
     const out = [];
     H.lessons.forEach((l) => (l.quiz || []).forEach((q, i) => {
-      if (!H.quiz[q.type]) return;
+      if (!H.quiz(q.type)) return;
       out.push({ key: q.id || `${l.id}:${i}`, q, lesson: l, module: l.module });
     }));
     (window.EXAM_BANK || []).forEach((q, i) => {
-      if (!H.quiz[q.type]) return;
+      if (!H.quiz(q.type)) return;
       const l = q.lesson != null ? H.lessonById(q.lesson) : null;
       out.push({ key: q.id || `bank:${i}`, q, lesson: l, module: q.set || (l ? l.module : q.module), set: q.set });
     });
@@ -245,7 +245,7 @@
           <div class="feedback" aria-live="polite"></div>
           ${k > 0 ? `<div class="exam-nav">${backBtn(k)}</div>` : ''}`;
         const ui = { body: H.$('.qbody', box), actions: H.$('.q-actions', box), fb: H.$('.feedback', box) };
-        H.quiz[q.type].render(q, ui, (ok, detail) => answered(k, ok, detail, ui), H);
+        H.quiz(q.type).render(q, ui, (ok, detail) => answered(k, ok, detail, ui), H);
         bindNav();
         H.$('#qtext', box).focus({ preventScroll: true });
       }

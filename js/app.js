@@ -30,6 +30,10 @@
    * js/ext/ 裡的檔案在 app.js 之前載入，把新的題型、上課步驟、內容區塊、頁面放進 window.SECNOVICE，
    * app.js 會和內建的合併（同名時擴充的優先）。寫法見 EXTENDING.md */
   const EXT = window.SECNOVICE = Object.assign({ quiz: {}, steps: {}, blocks: {}, pages: {} }, window.SECNOVICE || {});
+  /* 種類註冊表（內容區塊 BLOCKS、上課步驟 STEP_KINDS、題型 QUIZ）：registry(表名, 內建)(名稱) → 那個種類。
+   * 擴充的（包括延後載入、晚一點才註冊的）每次都從 EXT 即時查，同名時擴充的優先；不複製，載完也不用再合併 */
+  const own = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+  const registry = (table, builtin) => (name) => own(EXT[table], name) ? EXT[table][name] : own(builtin, name) ? builtin[name] : undefined;
 
   /* ---------- 工具 ---------- */
   const $ = (s, r = document) => r.querySelector(s);
@@ -326,7 +330,7 @@
 
   /* ---------- 課程內容區塊（core 和上課步驟裡使用）----------
    * 每種區塊是一個函式 (b, title, H) => HTML；title 是已經處理好的標題 HTML（沒有就是空字串） */
-  const BLOCKS = Object.assign({
+  const BLOCKS = registry('blocks', {
     p: (b) => `<p class="blk">${md(b.text)}</p>`,
     steps: (b, title) => `<div class="blk">${title}<ol class="steps">${b.items.map((s, k) =>
       `<li><div class="ico" aria-hidden="true">${s.icon || k + 1}</div><div class="txt"><strong>${md(s.t)}</strong><p>${md(s.d)}</p></div></li>`).join('')}</ol></div>`,
@@ -337,9 +341,9 @@
       <tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`,
     code: (b, title) => `<div class="blk">${title}<div class="codebox"><pre><code>${b.lines.map(esc).join('\n')}</code></pre></div>${b.caption ? `<div class="code-cap">${md(b.caption)}</div>` : ''}</div>`,
     tip: (b) => `<div class="blk tip"><p>${md(b.text)}</p></div>`
-  }, EXT.blocks);
+  });
   function renderBlock(b) {
-    const fn = BLOCKS[b.type];
+    const fn = BLOCKS(b.type);
     if (!fn) { console.warn('[SecNovice] 沒有這種內容區塊：', b.type); return ''; }
     return fn(b, b.title ? `<div class="blk-title">${md(b.title)}</div>` : '', H);
   }
@@ -448,7 +452,7 @@
    *   click(s, e, ctx) / keydown(s, e, ctx)  想自己處理點擊或鍵盤時用（例如翻卡），有寫就不走 pick
    *   actLabel              還沒作答時按鈕上的字（預設「檢查」）
    * ctx：{ l 這一關, stage 畫面容器, state 這一步的暫存物件, ready(label) 讓按鈕變成繼續, setBottom(state, title, html), coach(face, html) } */
-  const STEP_KINDS = Object.assign({
+  const STEP_KINDS = registry('steps', {
     info: {
       auto: true,
       render: (s, c) => `${s.pre || ''}${s.say ? c.coach(s.coach || 'zhe-calm', mdSay(s.say)) : ''}${s.figure || ''}${s.html || ''}`
@@ -535,7 +539,7 @@
         <div class="vs-col atk"><h3>如果你是駭客</h3><ul>${c.l.versus.attack.map((a) => `<li><strong>${md(a.t)}</strong>${md(a.d)}</li>`).join('')}</ul></div>
         <div class="vs-col def"><h3>換我們來擋</h3><ul>${c.l.versus.defense.map((a) => `<li><strong>${md(a.t)}</strong>${md(a.d)}</li>`).join('')}</ul></div></div>`
     }
-  }, EXT.steps);
+  });
 
   function Player(l, root) {
     /* 每關開頭先說「這關要學會什麼」（lesson.goals），讓完全沒背景的人知道等一下要注意哪幾件事 */
@@ -584,7 +588,7 @@
       /* 按鈕停用時，把按鈕上的字換成「還差什麼」（步驟種類的 wait）；有選項可以選時才提示數字鍵 */
       sync: () => {
         if (phase !== 'answer') return;
-        const s = steps[i], K = STEP_KINDS[s.kind];
+        const s = steps[i], K = STEP_KINDS(s.kind);
         const w = act.disabled && K && K.wait ? K.wait(s, ctx) : '';
         act.textContent = w || (K && K.actLabel) || '檢查';
         act.classList.toggle('wait', !!w);
@@ -607,7 +611,7 @@
     }
 
     function render(focus) {
-      const s = steps[i], K = STEP_KINDS[s.kind];
+      const s = steps[i], K = STEP_KINDS(s.kind);
       tickGoals();
       phase = 'answer'; ctx.state = {};
       $('#pb', root).style.width = (i / (steps.length - 1) * 100) + '%';
@@ -646,14 +650,14 @@
       if (e.target.closest('input, textarea, select, button, a, summary, [role="button"], [contenteditable]')) return;
       if (e.key === 'Enter' && !act.disabled) { e.preventDefault(); act.click(); }
       else if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); back.click(); }
-      else if (/^[1-9]$/.test(e.key) && phase === 'answer' && !(STEP_KINDS[steps[i].kind] || {}).noKeys) { const o = $$('.opt:not(:disabled)', stage)[+e.key - 1]; if (o) { e.preventDefault(); o.click(); } }
+      else if (/^[1-9]$/.test(e.key) && phase === 'answer' && !(STEP_KINDS(steps[i].kind) || {}).noKeys) { const o = $$('.opt:not(:disabled)', stage)[+e.key - 1]; if (o) { e.preventDefault(); o.click(); } }
     };
     document.addEventListener('keydown', Player.onKey);
 
-    stage.addEventListener('keydown', (e) => { const s = steps[i], K = STEP_KINDS[s.kind]; if (K && K.keydown) K.keydown(s, e, ctx); });
+    stage.addEventListener('keydown', (e) => { const s = steps[i], K = STEP_KINDS(s.kind); if (K && K.keydown) K.keydown(s, e, ctx); });
     stage.addEventListener('click', (e) => {
       if (e.target.closest('.term')) return;
-      const s = steps[i], K = STEP_KINDS[s.kind]; if (!K) return;
+      const s = steps[i], K = STEP_KINDS(s.kind); if (!K) return;
       if (K.click) { K.click(s, e, ctx); return; }
       if (phase !== 'answer' || !K.pick) return;
       const b = e.target.closest('.opt, .seg:not(.fixed)'); if (!b) return;
@@ -662,7 +666,7 @@
     });
 
     act.addEventListener('click', () => {
-      const s = steps[i], K = STEP_KINDS[s.kind];
+      const s = steps[i], K = STEP_KINDS(s.kind);
       if (phase === 'end') { goSec(l.id, 'quiz'); return; }
       if (phase === 'next') { i++; render(true); return; }
       if (!K || !K.check) return;
@@ -871,13 +875,13 @@
     };
   }
 
-  const QUIZ = Object.assign({
+  const QUIZ = registry('quiz', {
     choice: { label: '情境選擇題', render: choice },
     spot: { label: '文本找碴題', render: spot },
     match: { label: '配對題', render: match },
     order: { label: '流程排序題', render: order }
-  }, EXT.quiz);
-  const qLabel = (t) => (QUIZ[t] && QUIZ[t].label) || '小關卡';
+  });
+  const qLabel = (t) => (QUIZ(t) && QUIZ(t).label) || '小關卡';
   H.quiz = QUIZ; H.qLabel = qLabel;
 
   function Quiz(lesson, root) {
@@ -979,7 +983,7 @@
 
     function question() {
       const q = qs[i], ui = frame(q);
-      const T = QUIZ[q.type];
+      const T = QUIZ(q.type);
       if (!T) { console.warn('[SecNovice] 沒有這種題型：', q.type); finish(true, ui, '<p>這一題的題型還沒做好，先算你過。</p>'); }
       else T.render(q, ui, (ok, detail) => finish(ok, ui, detail), H);
       navShow(false);
@@ -1360,8 +1364,6 @@
   }
 
   /* ---------- 用到才載入 ---------- */
-  /* 晚一點才載入的擴充檔會把題型、步驟、內容區塊放進 EXT，這裡併進正在用的清單（同名時擴充的優先，和一開始一樣） */
-  function remerge() { Object.assign(BLOCKS, EXT.blocks); Object.assign(STEP_KINDS, EXT.steps); Object.assign(QUIZ, EXT.quiz); }
   /* 這一關要先載入哪幾組：漫畫、靶場（總結畫面），再加上關卡內容和上課步驟裡用到的題型 */
   function lessonGroups(l) {
     const g = new Set(['comics', 'labs']);
@@ -1381,7 +1383,7 @@
     cleanup();
     current = { page: 'loading', id: null };
     app.innerHTML = '<div class="wrap page-loading" aria-busy="true"><p class="muted">載入中……</p></div>';
-    lzLoad(groups).then(() => { remerge(); if (location.hash === h) route(); }, () => { /* boot.js 已經在畫面上顯示說明 */ });
+    lzLoad(groups).then(() => { if (location.hash === h) route(); }, () => { /* boot.js 已經在畫面上顯示說明 */ });
     return true;
   }
 
@@ -1504,6 +1506,6 @@
   window.addEventListener('hashchange', route);
   route();
   /* 第一個畫面載完後，趁空檔把其他頁面要用的檔案先載好（不和首頁的地圖、頭像搶頻寬） */
-  const prefetch = () => setTimeout(() => lzLoad(LZ.groups).then(remerge, () => {}), 1500);
+  const prefetch = () => setTimeout(() => lzLoad(LZ.groups).catch(() => {}), 1500);
   if (document.readyState === 'complete') prefetch(); else window.addEventListener('load', prefetch, { once: true });
 })();
