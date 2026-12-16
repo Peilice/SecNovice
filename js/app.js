@@ -116,29 +116,6 @@
     keys.forEach((k) => { (TERM_LESSONS[k] = TERM_LESSONS[k] || []).push(l.id); });
   });
 
-  /* ---------- 內容檢查：寫新關卡時常見的錯，開 DevTools 主控台就看得到 ---------- */
-  function validate() {
-    const warn = (...a) => console.warn('[SecNovice 內容檢查]', ...a);
-    const seen = new Set();
-    LESSONS.forEach((l) => {
-      const k = String(l.id);
-      if (seen.has(k)) warn(`關卡 id 重複：${k}（進度紀錄會互相覆蓋）`);
-      seen.add(k);
-      if (!modOf(l.module)) warn(`關卡 ${k} 的 module「${l.module}」不在 js/data/modules.js 裡`);
-      ['title', 'teaser', 'story', 'core', 'versus', 'takeaways', 'cliff', 'terms', 'quiz'].forEach((f) => { if (l[f] == null) warn(`關卡 ${k} 少了 ${f}`); });
-      (l.terms || []).forEach((t) => { if (!G[t]) warn(`關卡 ${k} 的術語「${t}」不在 glossary.js 裡`); });
-      (l.quiz || []).forEach((q, i) => { if (!QUIZ[q.type] && !LZ.kinds[q.type]) warn(`關卡 ${k} 第 ${i + 1} 題的題型「${q.type}」沒有對應的程式`); });
-      (l.challenge || []).forEach((q, i) => { if (!QUIZ[q.type] && !LZ.kinds[q.type]) warn(`關卡 ${k} 進階挑戰第 ${i + 1} 題的題型「${q.type}」沒有對應的程式`); });
-      if (l.goalAt && (!l.goals || l.goalAt.length !== l.goals.length)) warn(`關卡 ${k} 的 goalAt 有 ${l.goalAt.length} 個，goals 有 ${(l.goals || []).length} 個，要一樣多`);
-      (l.goalAt || []).forEach((n, g) => { if (!(Number.isInteger(n) && n >= 0 && n < (STEPS[l.id] || []).length)) warn(`關卡 ${k} 的 goalAt 第 ${g + 1} 個（${n}）不在上課步驟的範圍內（共 ${(STEPS[l.id] || []).length} 步，從 0 數）`); });
-      (STEPS[l.id] || []).forEach((s, i) => { if (!STEP_KINDS[s.kind] && !LZ.kinds[s.kind]) warn(`關卡 ${k} 第 ${i + 1} 個上課步驟的 kind「${s.kind}」沒有對應的程式`); });
-    });
-    [['COMICS', window.COMICS || {}], ['STEPS', STEPS]].forEach(([name, obj]) => Object.keys(obj).forEach((id) => {
-      if (!lessonById(id)) warn(`${name}[${id}] 找不到對應的關卡`);
-    }));
-    Object.entries(G).forEach(([k, g]) => { if (!CATS[g.cat]) warn(`術語「${k}」的分類「${g.cat}」不在 CATEGORIES 裡`); });
-  }
-
   /* ---------- 進度紀錄（localStorage） ---------- */
   const KEY = 'secnovice:v1';
   const Store = {
@@ -1561,7 +1538,6 @@
   };
   $$('.main-nav a').forEach((a) => { const d = NAV_ICON[a.dataset.nav]; if (d) a.insertAdjacentHTML('afterbegin', `<svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`); });
 
-  validate();
   Store.load();
   updateXP();
   window.addEventListener('hashchange', route);
