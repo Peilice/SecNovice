@@ -543,7 +543,7 @@
     /* ≥1200px 右欄「本關筆記」已經列出學習目標，第一步改成一句開場，不逐字重複 */
     const sideGoals = window.matchMedia('(min-width: 1200px)').matches;
     const goalStep = !l.goals ? [] : sideGoals
-      ? [{ kind: 'info', coach: 'zhe-calm', say: `這一關要學會${zhNum(l.goals.length)}件事，寫在右邊的「這一關要學會」。\n${l.goalAt && STEPS[l.id] ? '等一下會一件一件教，教完一件就打勾一件。' : '整關上完，這幾件事就會打勾。'}` }]
+      ? [{ kind: 'info', coach: 'zhe-calm', say: `這一關要學會${zhNum(l.goals.length)}件事，寫在右邊的「這一關要學會」。\n${(STEPS[l.id] || []).some((s) => s.teaches != null) ? '等一下會一件一件教，教完一件就打勾一件。' : '整關上完，這幾件事就會打勾。'}` }]
       : [{ kind: 'info', coach: 'zhe-calm', say: '這一關要學會的事：\n' + l.goals.map((g, k) => `${NUM[k] || (k + 1) + '.'} ${g}`).join('\n') }];
     /* 已經會的人可以直接跳到測驗（#15：上面的分頁本來就能跳，但不容易注意到） */
     if (goalStep.length && l.quiz && l.quiz.length) goalStep[0].html = `<p class="p-skip"><a href="#/lesson/${encodeURIComponent(l.id)}/quiz">這些都會了？直接去測驗 →</a></p>`;
@@ -601,11 +601,9 @@
         <button type="button" class="link-btn again">從頭再上一次</button>`;
     }
 
-    /* 學習目標：進到第 i 步時，goalAt 指的那一步已經上完，就打勾（只在有手寫 STEPS 時才對得上） */
-    const goalOffset = goalStep.length;
+    /* 學習目標：步驟上寫 teaches: N（或 [N, M]）＝這一步教完第 N 件；離開那一步（進到後面任何一步）就打勾 */
     function tickGoals() {
-      if (!l.goalAt || !STEPS[l.id]) return;
-      l.goalAt.forEach((n, k) => { if (i > n + goalOffset && Store.markGoal(l.id, k)) paintGoal(k); });
+      steps.slice(0, i).forEach((s) => [].concat(s.teaches ?? []).forEach((n) => { if (Store.markGoal(l.id, n - 1)) paintGoal(n - 1); }));
     }
 
     function render(focus) {
@@ -691,7 +689,7 @@
       <nav class="crumbs" aria-label="麵包屑"><a href="#/">首頁</a><span aria-hidden="true">／</span><span>${String(modRank(l.module) + 1).padStart(2, '0')} ${esc(m.area)}．這條路線第 ${pos} / ${inMod.length} 關</span><span aria-hidden="true">／</span><span>第 ${l.no} 關</span></nav>
       <h1 class="lesson-title"><span class="lt-no">第 ${l.no} 關</span>${esc(l.title)}</h1>
 
-      <nav class="flow" id="flow" data-st="${st}"${Store.isRead(l.id) ? ' data-read' : ''} aria-label="這一關的三個步驟">
+      <nav class="flow" id="flow" data-st="${st}" aria-label="這一關的三個步驟">
         <a href="#/lesson/${lid}/hook" data-sec="hook"><b>1</b>看漫畫</a>
         <a href="#/lesson/${lid}/core" data-sec="core"><b>2</b>上課</a>
         <a href="#/lesson/${lid}/quiz" data-sec="quiz"><b>3</b>測驗</a>
@@ -725,7 +723,7 @@
 
       <aside class="notes" aria-label="本關筆記">
         ${l.goals ? `<section class="nt-sec"><h2 class="nt-h">這一關要學會</h2>
-          <ol class="nt-goals" id="nt-goals">${l.goals.map((g, k) => `<li${Store.goals(l.id).includes(k) ? ' class="ok"' : ''}><span>${mdi(g)}<span class="sr-only ok-sr">（已學會）</span></span></li>`).join('')}</ol></section>` : ''}
+          <ol class="nt-goals" id="nt-goals">${l.goals.map((g, k) => `<li${Store.goalDone(l.id, k) ? ' class="ok"' : ''}><span>${mdi(g)}<span class="sr-only ok-sr">（已學會）</span></span></li>`).join('')}</ol></section>` : ''}
         <section class="nt-sec"><h2 class="nt-h">本關術語</h2>
           <div class="nt-terms">${l.terms.filter((k) => G[k]).map((k) => { const g = G[k];
             return `<details><summary><b>${esc(g.term)}</b><span>${esc(g.zh)}</span></summary><p>${esc(g.plain)}</p>${g.analogy ? `<p class="nt-an">${esc(g.analogy)}</p>` : ''}</details>`; }).join('')}</div>
@@ -1063,7 +1061,7 @@
     f.dataset.st = st;
     /* 漫畫／上課打勾、學習目標全勾，都只看「上課有沒有上完」（read），直接做測驗不會順便打勾（F2） */
     const rd = Store.isRead(id);
-    f.toggleAttribute('data-read', rd);
+    $$('#nt-goals li').forEach((li, k) => li.classList.toggle('ok', Store.goalDone(id, k)));
     {
       $('[data-sec="hook"]', f).classList.toggle('ok', rd);
       $('[data-sec="core"]', f).classList.toggle('ok', rd);

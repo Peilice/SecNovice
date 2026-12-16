@@ -55,6 +55,8 @@
       },
       quizOf: (id) => d.quiz[id] || null,
       goals: (id) => ((d.goals && d.goals[id]) || []).slice(),
+      /* 第 k 件學習目標（從 0 數）打勾了沒：教到那一步就勾；整關上完一律全勾（舊紀錄沒有 goals 也一樣） */
+      goalDone: (id, k) => !!d.read[id] || !!(d.goals && d.goals[id] && d.goals[id].includes(k)),
       resume: (id) => Object.assign({}, d.at && d.at[id]),
       warmed: () => !!d.warm,
       xp() {

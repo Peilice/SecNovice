@@ -13,7 +13,6 @@ window.LESSONS.push(
   title: '線上在跑什麼？封包與網路分層',
   focus: '封包的分層、三次握手、DNS 與 TLS 在封包裡的樣子',
   goals: ['網路上的資料是一個個「封包」，一層包著一層', '連線前的三次握手長什麼樣子', '加密之後，別人還看得到什麼'],
-  goalAt: [1, 2, 3], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '封包判讀＋排序題＋配對題',
   teaser: '阿哲把筆電接上門市的交換器。螢幕上的字一行一行往上捲，每一行都是一個封包。',
   story: {
@@ -111,7 +110,6 @@ window.LESSONS.push(
   title: '一秒敲七扇門：從封包看出掃描',
   focus: 'SYN 掃描的樣子、從回應判斷 port 開著還是關著、常見的服務 port',
   goals: ['掃描在封包裡長什麼樣子', '從對方的回應判斷一扇門開著還是關著', '為什麼客人用的網路碰得到收銀機是大問題'],
-  goalAt: [1, 2, 3], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '封包找碴＋選擇題＋配對題',
   teaser: '10.0.9.66 在一秒內敲了收銀機七個 port。哪幾扇門開了？',
   story: {
@@ -220,7 +218,6 @@ window.LESSONS.push(
   title: '沒有 s 的代價：明文封包裡的密碼',
   focus: '明文協定、從封包裡看到帳號密碼和 Cookie、加密之後還會洩漏什麼',
   goals: ['哪些傳輸方式沒有加密（明文）', '怎麼從封包裡直接看到帳號密碼和 Cookie', '用了 https 之後，還會洩漏什麼'],
-  goalAt: [1, 1, 2], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '封包判讀＋選擇題＋配對題',
   teaser: '小魚今天早上又登入了一次收銀機後台。封包裡，那一行寫得清清楚楚。',
   story: {
@@ -316,7 +313,6 @@ window.LESSONS.push(
   title: '假冒的路由器：ARP 欺騙與網段隔離',
   focus: 'ARP 怎麼運作、ARP 欺騙與中間人攻擊、網段隔離怎麼做',
   goals: ['同一個網路裡的電腦怎麼找到彼此（ARP）', '駭客怎麼假冒路由器，偷看所有人的流量', '為什麼網段隔離能從根本解決'],
-  goalAt: [0, 1, 3], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '封包找碴＋封包判讀＋找碴題',
   teaser: '客人的新聞網頁被塞了廣告。那個廣告，是誰塞進去的？',
   story: {
@@ -424,7 +420,7 @@ window.LESSONS.push(
 window.STEPS[301] = [
   { kind: 'info', coach: 'zhe-calm',
     say: '每個封包都像一個包裹，外面一層一層包著地址：最外面是 [[MAC]]（這個區域網路裡交給誰），再來是 [[IP]]（送到哪台電腦），再來是 [[Port]]（交給哪個程式），最裡面才是內容。' },
-  { kind: 'packets', cap: 'browse',
+  { kind: 'packets', teaches: 1, cap: 'browse',
     say: '這是小魚的手機打開官網的八個封包。**點一下任何一列**，下面就會展開它的每一層。跟著任務走一遍。',
     tasks: [
       { goal: '點開第 1 筆，看手機第一件事做了什麼', open: 1, note: '第一件事是查 DNS：shop.example 在哪個 IP？' },
@@ -434,14 +430,14 @@ window.STEPS[301] = [
       { goal: '最後，打開第 8 筆，點出它的「**內容**」', field: 'tls.data', pkt: 8 }
     ],
     good: '加密之後的內容，側錄的人只看得到亂碼。這就是 https 的保護。' },
-  { kind: 'flip', q: 'TCP 三次握手，像打電話。', hint: '三張都翻開',
+  { kind: 'flip', teaches: 2, q: 'TCP 三次握手，像打電話。', hint: '三張都翻開',
     cards: [
       { t: 'SYN', d: '「喂？我想跟你說話。」' },
       { t: 'SYN, ACK', d: '「喂，聽得到，你說。」' },
       { t: 'ACK', d: '「好，那我開始說了。」' }
     ],
     good: '三次都完成，連線才算建立。' },
-  { kind: 'choice', q: '小魚用 https 打開官網。同一個 Wi-Fi 上，有人在**側錄**（偷偷把經過的封包全部錄下來）。他看得到哪一個？',
+  { kind: 'choice', teaches: 3, q: '小魚用 https 打開官網。同一個 Wi-Fi 上，有人在**側錄**（偷偷把經過的封包全部錄下來）。他看得到哪一個？',
     opts: [
       { t: '他連到了 shop.example', ok: true, why: 'DNS 查詢和 SNI 都會透露網站名稱。' },
       { t: '他在官網上點開了哪幾樣商品、放進購物車', why: '那是加密的內容，看不到。' },
@@ -452,7 +448,7 @@ window.STEPS[301] = [
 window.STEPS[302] = [
   { kind: 'info', coach: 'zhe-calm',
     say: '掃描就是一扇門一扇門敲：對每個 port 送一個 SYN。開著的門回 **SYN, ACK**，關著的門回 **RST, ACK**。' },
-  { kind: 'packets', cap: 'scan',
+  { kind: 'packets', teaches: 1, cap: 'scan',
     say: '前 3 筆是店內電腦正常的連線，第 4 筆開始是 10.0.9.66。注意顏色：藍色是 SYN，紅色是 RST。',
     tasks: [
       { goal: '點開第 4 筆，點出它敲的**目的 Port**', field: 'tcp.dport', pkt: 4, note: '21 號 port，FTP。' },
@@ -461,7 +457,7 @@ window.STEPS[302] = [
       { goal: '最後一個開著的門：點出第 17 筆的**來源 Port**（收銀機開著的那一扇）', field: 'tcp.sport', pkt: 17, note: '5900，VNC 遠端桌面。這扇門開著最危險。' }
     ],
     good: '七扇門，開了兩扇：80 和 5900。' },
-  { kind: 'bins', q: '送出 SYN 之後收到這樣的回應，門開著還是關著？', bins: ['開著', '關著或被擋'],
+  { kind: 'bins', teaches: 2, q: '送出 SYN 之後收到這樣的回應，門開著還是關著？', bins: ['開著', '關著或被擋'],
     items: [
       { t: '回了 SYN, ACK', bin: 0 },
       { t: '回了 RST, ACK', bin: 1 },
@@ -469,7 +465,7 @@ window.STEPS[302] = [
       { t: '回了 SYN, ACK，而且之後真的傳了網頁', bin: 0 }
     ],
     good: '全對。SYN, ACK 才是開著。', bad: '再想想：只有 SYN, ACK 代表有程式在等。' },
-  { kind: 'choice', q: '客用 Wi-Fi 上的手機在掃描收銀機。這代表最大的問題是？',
+  { kind: 'choice', teaches: 3, q: '客用 Wi-Fi 上的手機在掃描收銀機。這代表最大的問題是？',
     opts: [
       { t: '客用 Wi-Fi 和收銀機在同一個網段', ok: true, why: '**網段**就是同一區的網路，同一區的裝置可以直接互連。客人根本不該碰得到收銀機。' },
       { t: '收銀機太舊了，沒有更新系統', why: '就算是新的，在同一個網段也一樣被掃。' },
@@ -480,7 +476,7 @@ window.STEPS[302] = [
 window.STEPS[303] = [
   { kind: 'info', coach: 'zhe-hmm',
     say: 'http 就像寄明信片：郵差、鄰居，誰拿到都看得到。我們一起看看今天早上的封包裡寫了什麼。' },
-  { kind: 'packets', cap: 'plain',
+  { kind: 'packets', teaches: [1, 2], cap: 'plain',
     say: '第 1～7 筆是小魚在店內電腦登入收銀機後台，第 8 筆之後是一位客人的手機。',
     tasks: [
       { goal: '第 6 筆是 `POST /admin/login`（POST 是「把資料送過去」，這裡送的是登入表單）。在裡面找到**密碼**', field: 'http.body', pkt: 6, note: '`password=Bakery2019`，完全沒加密。' },
@@ -490,7 +486,7 @@ window.STEPS[303] = [
       { goal: '最後打開第 13 筆，確認**內容**真的看不到', field: 'tls.data', pkt: 13 }
     ],
     good: '明文的密碼和 Cookie 一覽無遺；https 的內容看不到，網站名稱看得到。' },
-  { kind: 'bins', q: '同一個 Wi-Fi 上側錄的人，看得到還是看不到？', bins: ['看得到', '看不到'],
+  { kind: 'bins', teaches: 3, q: '同一個 Wi-Fi 上側錄的人，看得到還是看不到？', bins: ['看得到', '看不到'],
     items: [
       { t: 'http 後台的登入密碼', bin: 0 },
       { t: 'https 網站的名稱', bin: 0 },
@@ -508,9 +504,9 @@ window.STEPS[303] = [
 ];
 
 window.STEPS[304] = [
-  { kind: 'info', coach: 'zhe-calm',
+  { kind: 'info', teaches: 1, coach: 'zhe-calm',
     say: '**路由器**是網路的出入口，手機要上網，封包都得先交給它。可是在同一個區域網路裡，要知道對方的 MAC 才送得到。所以手機得先問：「誰是 10.0.9.1？」這就是 [[ARP]]。問題是，**誰回答都會被相信**。' },
-  { kind: 'packets', cap: 'arp',
+  { kind: 'packets', teaches: 2, cap: 'arp',
     say: '這是客人手機（10.0.9.42）附近的封包。黃色是 ARP，黑色是可疑的。',
     tasks: [
       { goal: '打開第 1 筆，看手機在問什麼', open: 1, note: '「誰是 10.0.9.1？」手機在找路由器。' },
@@ -528,7 +524,7 @@ window.STEPS[304] = [
       { t: 'ARP 檢查', d: '交換器（店裡把每條網路線接在一起的設備）會丟掉不符合紀錄的 ARP 回答。' }
     ],
     good: '四層一起上，才是縱深防禦。' },
-  { kind: 'bins', q: '這些連線，切好網段之後該開還是該擋？', bins: ['開', '擋'],
+  { kind: 'bins', teaches: 3, q: '這些連線，切好網段之後該開還是該擋？', bins: ['開', '擋'],
     items: [
       { t: '客用 Wi-Fi → 網際網路', bin: 0 },
       { t: '客用 Wi-Fi → 收銀機', bin: 1 },

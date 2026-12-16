@@ -13,7 +13,6 @@ window.LESSONS.push(
   title: '告警響了三百次：SIEM 與告警分級',
   focus: 'SIEM 做的三件事、誤報與漏報、嚴重度分級',
   goals: ['SIEM 是什麼，它做的三件事', '誤報和漏報差在哪，哪個比較危險', '告警多到看不完時，先處理哪一封'],
-  goalAt: [0, 1, 4], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '指令題＋找碴題＋配對題',
   teaser: '外包 SOC 上線第一天，信箱湧進 300 封告警。到底要先看哪一封？',
   story: {
@@ -125,7 +124,6 @@ window.LESSONS.push(
   title: 'Windows 也會寫日記：事件紀錄',
   focus: '常見事件 ID、登入類型、清除紀錄本身就是警訊',
   goals: ['Windows 的事件紀錄是什麼，去哪裡看', '最常見的五個事件編號和三種登入類型', '為什麼「紀錄被清除」本身就是警訊'],
-  goalAt: [0, 1, 2], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '配對題＋指令題＋找碴題',
   teaser: '會計美玲的電腦，凌晨三點有人從國外登入。美玲說她在睡覺。',
   story: {
@@ -236,7 +234,6 @@ window.LESSONS.push(
   title: '認識惡意程式家族與 IOC',
   focus: '病毒、蠕蟲、木馬、勒索軟體的差別，IOC 與沙箱',
   goals: ['病毒、蠕蟲、木馬、勒索軟體差在哪', 'IOC 是什麼：拿來比對的線索', '一台中招後，怎麼查全公司還有誰也中了'],
-  goalAt: [0, 1, 3], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '配對題＋指令題＋選擇題',
   teaser: '門市結帳電腦下載了一個「發票系統更新」，EDR 把它隔離了。它到底是什麼？',
   story: {
@@ -345,7 +342,6 @@ window.LESSONS.push(
   title: '一筆告警的調查之旅',
   focus: '告警分流的步驟、拉時間軸、什麼時候要升級、寫交接紀錄',
   goals: ['收到一筆告警後，調查的五個步驟', '怎麼拉時間軸、判斷影響範圍', '什麼時候要往上通報，交接紀錄要寫什麼'],
-  goalAt: [0, 1, 2], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '案件調查＋流程排序＋選擇題',
   teaser: 'EDR 告警：娟姐筆電上的 Word 啟動了 PowerShell，還下載了一個檔案。',
   story: {
@@ -486,7 +482,6 @@ window.LESSONS.push(
   title: '補不完的洞：弱點管理',
   focus: 'CVE、CVSS，用暴露程度、是否已被攻擊、資產重要性排優先順序',
   goals: ['CVE 和 CVSS 分數是什麼', '弱點那麼多，要先補哪一個', '暫時補不了的時候怎麼辦'],
-  goalAt: [0, 3, 4], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '流程排序＋配對題＋選擇題',
   teaser: '弱點掃描報告列出 87 個弱點。老闆問：先補哪一個？',
   story: {
@@ -590,9 +585,9 @@ window.LESSONS.push(
 
 /* ================= 互動上課步驟 ================= */
 window.STEPS[201] = [
-  { kind: 'info', coach: 'zhe-calm',
+  { kind: 'info', teaches: 1, coach: 'zhe-calm',
     say: '**SOC** 是資安監控中心，一群人輪班盯著公司所有電腦有沒有異狀。\n[[SIEM]] 是 SOC 的中控室軟體：把各處的紀錄**收集**起來、把相關的事件**關聯**在一起、符合規則就**告警**。那 300 封信，就是它送來的。' },
-  { kind: 'bins', q: '先練習判斷：這些告警是真的有事，還是誤報？', bins: ['真的有事', '誤報'],
+  { kind: 'bins', teaches: 2, q: '先練習判斷：這些告警是真的有事，還是誤報？', bins: ['真的有事', '誤報'],
     items: [
       { t: '煎魚時煙霧偵測器響了', bin: 1 },
       { t: '同一個境外 IP 猜了 20 次密碼後登入成功', bin: 0 },
@@ -615,7 +610,7 @@ window.STEPS[201] = [
       { goal: '`cut -d, -f3 alerts-1207.csv | sort | uniq -c | sort -rn`', fill: 'cut -d, -f3 alerts-1207.csv | sort | uniq -c | sort -rn', out: /180 Inbound port scan blocked/, note: '180 筆是「防火牆擋掉的掃描」。每天都有，而且已經擋掉了。這種看統計就好，不用一封一封開。' }
     ],
     good: '這就是分級的意義：把時間花在真正要命的地方。' },
-  { kind: 'choice', q: '一條規則每天發 50 封告警，查了兩週全是誤報。怎麼辦？',
+  { kind: 'choice', teaches: 3, q: '一條規則每天發 50 封告警，查了兩週全是誤報。怎麼辦？',
     opts: [
       { t: '調整規則條件，讓它更準', ok: true, why: '對。誤報太多會讓大家麻痺。' },
       { t: '設一條信箱規則，把這些告警自動刪掉', why: '等於關掉這條規則，真的出事也看不到。' },
@@ -624,7 +619,7 @@ window.STEPS[201] = [
 ];
 
 window.STEPS[202] = [
-  { kind: 'flip', q: 'Windows 事件紀錄裡，調查最常用到這五個編號。', hint: '五張都翻開',
+  { kind: 'flip', teaches: 1, q: 'Windows 事件紀錄裡，調查最常用到這五個編號。', hint: '五張都翻開',
     cards: [
       { t: '4624', d: '**登入成功**。要看登入類型和來源 IP。' },
       { t: '4625', d: '**登入失敗**。短時間大量出現，就是有人在猜密碼。' },
@@ -633,9 +628,9 @@ window.STEPS[202] = [
       { t: '1102', d: '**稽核紀錄被清除**。正常人幾乎不會做，清紀錄本身就是警訊。' }
     ],
     good: '4624、4625、4720、4732、1102，記起來。' },
-  { kind: 'info', coach: 'zhe-calm',
+  { kind: 'info', teaches: 2, coach: 'zhe-calm',
     say: '4624 還有一個「登入類型」欄位：**2** 是坐在電腦前面登入、**3** 是存取分享資料夾、**10** 是遠端桌面。凌晨三點、境外 IP、類型 10，三個湊在一起就很可疑。' },
-  { kind: 'terminal', machine: 'soc01', cwd: '/data', coach: 'zhe-smile',
+  { kind: 'terminal', teaches: 3, machine: 'soc01', cwd: '/data', coach: 'zhe-smile',
     say: '美玲電腦上的紀錄被清了，但 SIEM 早就收了一份：`mei-pc-security.csv`。',
     tasks: [
       { goal: '登入失敗有幾筆？`grep -c 4625 mei-pc-security.csv`', fill: 'grep -c 4625 mei-pc-security.csv', out: /^\s*23\s*$/, note: '23 次，全部在 03:02 到 03:09 之間。' },
@@ -653,7 +648,7 @@ window.STEPS[202] = [
 ];
 
 window.STEPS[203] = [
-  { kind: 'flip', q: '惡意程式的幾個家族，各有各的特色。', hint: '全部翻開',
+  { kind: 'flip', teaches: 1, q: '惡意程式的幾個家族，各有各的特色。', hint: '全部翻開',
     cards: [
       { t: '病毒', d: '附在正常檔案上，**被打開**才發作、才傳染。' },
       { t: '蠕蟲', d: '**不用人點**，自己透過網路找有漏洞的電腦傳播。' },
@@ -661,7 +656,7 @@ window.STEPS[203] = [
       { t: '勒索軟體', d: '把檔案**加密**，要你付錢才給鑰匙。' }
     ],
     good: '小魚下載的「發票系統更新」，是哪一種？答案是木馬。' },
-  { kind: 'info', coach: 'zhe-calm',
+  { kind: 'info', teaches: 2, coach: 'zhe-calm',
     say: '[[IOC|入侵指標]]是比對用的線索：檔案雜湊值、網域、IP、行為。SOC 寄來的威脅情資，就是一張 IOC 清單。拿著它去查，看公司裡還有誰中招。' },
   { kind: 'terminal', machine: 'soc01', cwd: '/data', coach: 'zhe-smile',
     tasks: [
@@ -670,7 +665,7 @@ window.STEPS[203] = [
       { goal: '用雜湊值反查情資，確認一下：`grep 4b1d8f0e ioc-feed.txt`', fill: 'grep 4b1d8f0e ioc-feed.txt', out: /setup\.exe/, note: '比對成功。只要打開頭幾個字就夠了，grep 會找出整行。' }
     ],
     good: '檔案確認了。接下來最重要的：還有誰也碰過？' },
-  { kind: 'terminal', machine: 'soc01', cwd: '/data', coach: 'zhe-calm',
+  { kind: 'terminal', teaches: 3, machine: 'soc01', cwd: '/data', coach: 'zhe-calm',
     say: '拿兩個網域去查上網紀錄 `proxy-1208.log`。',
     tasks: [
       { goal: '誰連過下載點？`grep update-invoice proxy-1208.log`', fill: 'grep update-invoice proxy-1208.log', out: /10\.0\.1\.33/, note: '10.0.3.21 下載成功（小魚那台），10.0.1.33 也想下載，被擋了（403）。兩台都要追。' },
@@ -686,7 +681,7 @@ window.STEPS[203] = [
 ];
 
 window.STEPS[204] = [
-  { kind: 'flip', q: '告警分流有五個步驟。', hint: '依序翻開',
+  { kind: 'flip', teaches: 1, q: '告警分流有五個步驟。', hint: '依序翻開',
     cards: [
       { t: '① 讀懂告警', d: '哪台電腦、誰在用、什麼時間、哪條規則。' },
       { t: '② 看前因後果', d: '公司電腦上裝的 **EDR**（端點防護軟體）會記下每個程式是被誰打開的，排成一棵「行程樹」。\n看看是哪個程式開出了可疑的程式。' },
@@ -695,7 +690,7 @@ window.STEPS[204] = [
       { t: '⑤ 升級與交接', d: '超出能力就升級，交接寫清楚。' }
     ],
     good: '接下來照這五步，查娟姐筆電那一筆。' },
-  { kind: 'case', coach: 'zhe-smile',
+  { kind: 'case', teaches: 2, coach: 'zhe-smile',
     say: '這一筆你帶小柔查。每一步選你覺得最對的動作，選錯也沒關係，看完原因再選一次。',
     steps: [
       { text: '告警：「SALES-NB02：WINWORD.EXE 啟動 powershell.exe，連線 docs-share.example 下載檔案。等級 High。」SALES-NB02 是娟姐的筆電。',
@@ -733,7 +728,7 @@ window.STEPS[204] = [
         ], note: '已升級給阿哲。待辦：分析 a.dll、確認有沒有其他程式被放進來、設定封鎖網路來源的巨集。' }
     ],
     verdict: { good: '五個決策點全部判斷正確。這份調查，我大概只會改兩個字。', ok: '中間繞了一點路，不過最後方向都對。', bad: '走了不少冤枉路。回去看看每一步的原因，再來一次會更順。' } },
-  { kind: 'choice', q: '交接紀錄裡，哪一項最不能少？',
+  { kind: 'choice', teaches: 3, q: '交接紀錄裡，哪一項最不能少？',
     opts: [
       { t: '已經做了什麼、還有什麼沒做', ok: true, why: '接手的人最需要知道下一步。不然可能重複做，或漏做。' },
       { t: '調查過程中喝了幾杯咖啡、加了幾小時班', why: '這個……可以不用寫。' },
@@ -742,7 +737,7 @@ window.STEPS[204] = [
 ];
 
 window.STEPS[205] = [
-  { kind: 'info', coach: 'zhe-calm',
+  { kind: 'info', teaches: 1, coach: 'zhe-calm',
     say: '每個公開的弱點都有一個 [[CVE]] 編號，再配一個 0 到 10 分的 [[CVSS]] 分數。9 分以上是嚴重、7 分以上是高。可是只看分數排順序，會出問題。' },
   { kind: 'flip', q: '排優先順序時，要問三個問題。', hint: '三張都翻開',
     cards: [
@@ -757,7 +752,7 @@ window.STEPS[205] = [
       { t: '測試機', why: '分數一樣，但測試機外面碰不到，也沒有重要資料。' },
       { t: '分數一樣，隨便', why: '分數一樣，風險差很多。' }
     ] },
-  { kind: 'bins', q: '這些弱點，這個月先補，還是排到後面？', bins: ['這個月先補', '排到後面'],
+  { kind: 'bins', teaches: 2, q: '這些弱點，這個月先補，還是排到後面？', bins: ['這個月先補', '排到後面'],
     items: [
       { t: '官網外掛的 SQL Injection，網路上有攻擊程式', bin: 0 },
       { t: '內網印表機的低風險設定問題', bin: 1 },
@@ -765,7 +760,7 @@ window.STEPS[205] = [
       { t: '已經停用、準備報廢的舊電腦', bin: 1 }
     ],
     good: '全對。對外的、正在被打的，先補。', bad: '有幾張放錯了。想想三個問題：外面碰得到嗎？有人在攻擊嗎？資產重要嗎？' },
-  { kind: 'info', coach: 'zhe-smile',
+  { kind: 'info', teaches: 3, coach: 'zhe-smile',
     say: '有些弱點一時補不了，例如門市的 POS（收銀系統）一升級，結帳軟體就壞。\n這時候用[[CompensatingControl|補償性控制]]：**隔離**（只讓必要的機器連）、**關掉**（停用有問題的功能）、**擋住**（用 WAF、加強監控）。\n補不了不代表放著不管。' },
   { kind: 'choice', q: '弱點補完之後，最後一步是？',
     opts: [

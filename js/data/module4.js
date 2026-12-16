@@ -16,7 +16,6 @@ window.LESSONS.push(
   title: '黑畫面不可怕：指令基本功',
   focus: 'SSH、pwd ls cd cat、路徑、管線與 grep',
   goals: ['連上一台 Linux 主機後，怎麼知道自己在哪裡、旁邊有什麼', '用 `pwd` `ls` `cd` `cat` 四個指令走路和讀檔', '用 `grep` 從一大堆紀錄裡找出關鍵字'],
-  goalAt: [2, 4, 6], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '指令題＋選擇題',
   teaser: '半夜兩點，官網主機的 CPU 衝到 100%。阿哲把一個只有游標在閃的視窗推給小安。',
   story: {
@@ -112,7 +111,6 @@ window.LESSONS.push(
   title: '誰進來過？帳號與登入紀錄',
   focus: '/etc/passwd 與 /etc/shadow、UID 0、sudo、last、auth.log',
   goals: ['Linux 的帳號名冊放在哪，怎麼看出誰是 root', '密碼存在哪裡，誰讀得到', '怎麼查誰登入過、誰拿得到管理員權限'],
-  goalAt: [2, 3, 5], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '找碴題＋指令題＋選擇題',
   teaser: '`/etc/passwd` 最後一行，多了一個沒人認得的帳號 backup2。',
   story: {
@@ -226,7 +224,6 @@ window.LESSONS.push(
   title: '它在偷跑什麼？行程與網路連線',
   focus: 'ps、top、ss、挖礦程式的特徵、kill 之前先保全證據',
   goals: ['怎麼看主機上有哪些程式在跑、誰在吃資源、誰在連外面', '怎麼認出冒牌的程式，例如偷偷挖礦的程式', '為什麼停掉它之前，要先保全證據'],
-  goalAt: [2, 3, 5], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '指令題＋找碴題＋選擇題',
   teaser: '一個叫 kworkerd 的東西吃掉了 98% 的 CPU。名字看起來很像系統自己的。',
   story: {
@@ -338,7 +335,6 @@ window.LESSONS.push(
   title: '砍了又回來：排程與持久化',
   focus: 'crontab、systemd 服務、authorized_keys、處理順序',
   goals: ['駭客怎麼讓惡意程式「砍了又回來」，這叫持久化', '要去哪裡找：排程、系統服務、SSH 金鑰', '清除時的正確順序'],
-  goalAt: [1, 3, 5], /* 每個學習目標在第幾個上課步驟教完（從 0 數），見 EXTENDING.md */
   quizLabel: '指令題＋流程排序題＋選擇題',
   teaser: '行程砍掉了，隔天早上又出現。這次要把它所有的後路一次找出來。',
   story: {
@@ -455,7 +451,7 @@ window.STEPS[101] = [
       { t: '你已經變成 root，可以改任何東西了', why: '結尾還是 `$`。root 的結尾會是 `#`。' },
       { t: '主機名稱被改成了 /var/log', why: '主機名稱是 @ 後面的 web01，沒有變。' }
     ] },
-  { kind: 'terminal', machine: 'web01', coach: 'zhe-smile',
+  { kind: 'terminal', teaches: 1, machine: 'web01', coach: 'zhe-smile',
     say: '換你打。打完按 Enter。這幾個指令都只看不改，打錯也不會怎樣。',
     tasks: [
       { goal: '我在哪裡？打 `pwd` 問問看', fill: 'pwd', cmd: ['pwd'], note: '`/home/an` 就是你的家目錄，也就是提示字元裡的 `~`。' },
@@ -472,7 +468,7 @@ window.STEPS[101] = [
       { t: '~', d: '**自己的家**。an 的家是 `/home/an`。只打 `cd` 不加東西，也會回家。' }
     ],
     good: '絕對路徑最保險，相對路徑打起來比較短，兩種都會用到。' },
-  { kind: 'terminal', machine: 'web01', coach: 'zhe-calm',
+  { kind: 'terminal', teaches: 2, machine: 'web01', coach: 'zhe-calm',
     say: '去紀錄都放在那裡的 `/var/log` 看看。',
     tasks: [
       { goal: '走到 `/var/log`', fill: 'cd /var/log', test: (api) => api.cwd === '/var/log', note: '看提示字元，`~` 變成 `/var/log` 了。' },
@@ -483,7 +479,7 @@ window.STEPS[101] = [
   { kind: 'info', coach: 'zhe-smile',
     say: 'Log 一長，一行一行看會看到眼花。這時候用管線 `|`：把前一個指令的輸出，倒進下一個指令。`grep` 是篩子，只留下有關鍵字的那幾行。',
     figure: '<div class="flowfig"><span class="node mono">cat error.log</span><span class="arrow">|</span><span class="node mono hl">grep "timed out"</span><span class="arrow">只剩</span><span class="node">有關的那幾行</span></div>' },
-  { kind: 'terminal', machine: 'web01', cwd: '/var/log',
+  { kind: 'terminal', teaches: 3, machine: 'web01', cwd: '/var/log',
     tasks: [
       { goal: '只看有 `timed out` 的行（關鍵字有空白，要加引號）', fill: 'cat nginx/error.log | grep "timed out"', test: onlyTimedOut, note: '也可以直接寫 `grep "timed out" nginx/error.log`，效果一樣。' },
       { goal: '總共有幾行？在後面再接上 `| wc -l`', fill: 'grep "timed out" nginx/error.log | wc -l', out: /^\s*9\s*$/, note: '9 次逾時，全部在今天凌晨兩點之後，跟 CPU 爆掉的時間對上了。' },
@@ -510,7 +506,7 @@ window.STEPS[102] = [
       { t: '第 7 格：shell', d: '`/bin/bash` 可以登入；`/usr/sbin/nologin` 代表這個帳號不能登入。' }
     ],
     good: '盤點帳號時，先找第三格是 0 的。' },
-  { kind: 'terminal', machine: 'web01', coach: 'zhe-smile',
+  { kind: 'terminal', teaches: 1, machine: 'web01', coach: 'zhe-smile',
     say: '用你上一關學的 `cat` 和 `grep`，自己查一遍。',
     tasks: [
       { goal: '印出 `/etc/passwd`，找到最後一行的 backup2', fill: 'cat /etc/passwd', out: /backup2:x:0:0/, note: '第三格是 0。整個檔案裡，第三格是 0 的只有 root 跟 backup2。' },
@@ -519,7 +515,7 @@ window.STEPS[102] = [
       { goal: '誰可以用 sudo？在 `/etc/group` 裡找 `sudo` 那一行', fill: 'grep sudo /etc/group', out: /sudo:x:27/, note: '只有阿哲跟你。backup2 不需要 sudo，因為它本身就是 UID 0。' }
     ],
     good: '名冊看完了，接下來看登記簿。' },
-  { kind: 'choice', q: '一般使用者 `cat /etc/shadow` 出現 Permission denied，代表什麼？',
+  { kind: 'choice', teaches: 2, q: '一般使用者 `cat /etc/shadow` 出現 Permission denied，代表什麼？',
     opts: [
       { t: '正常，這個檔案本來就只有 root 能讀', ok: true, why: '對，這是刻意的設計。要讀就加 sudo，而且會留下紀錄。' },
       { t: '主機可能被駭了，駭客把這個檔案整個加密鎖住', why: '這是正常的權限設定，不是被駭。' },
@@ -534,7 +530,7 @@ window.STEPS[102] = [
       { goal: '最後，backup2 是怎麼被建立的？在 auth.log 找 `useradd`', fill: 'grep useradd /var/log/auth.log', test: (api, res) => /useradd/.test(res.out), note: '凌晨兩點整、由 root 建立的。可是 test 只是普通帳號……這個謎題 {{lesson:104}} 會解開。' }
     ],
     good: '時間軸出來了：24 號 test 被猜中 → 25 號 backup2 出現 → 26 號 backup2 登入。' },
-  { kind: 'bins', q: '這些紀錄，哪些要追查？', bins: ['正常', '要追查'],
+  { kind: 'bins', teaches: 3, q: '這些紀錄，哪些要追查？', bins: ['正常', '要追查'],
     items: [
       { t: '阿哲從 10.0.0.12 用金鑰登入', bin: 0 },
       { t: 'test 從 203.0.113.45 用密碼登入成功', bin: 1 },
@@ -555,7 +551,7 @@ window.STEPS[103] = [
       { goal: '太多行了，用管線只挑出 `kworker`', fill: 'ps aux | grep kworker', test: (api, res) => /kworkerd/.test(res.out) && res.out.split('\n').length <= 4, note: '一真一假擺在一起，差別很明顯：真的沒有路徑，假的住在 /tmp。' }
     ],
     good: '冒牌貨找到了。接下來看它跟誰聯絡。' },
-  { kind: 'terminal', machine: 'web01', coach: 'zhe-calm',
+  { kind: 'terminal', teaches: 1, machine: 'web01', coach: 'zhe-calm',
     say: '用 `ss` 看網路連線。`-t` 只看 TCP、`-n` 直接顯示數字、`-p` 顯示是哪個程式。',
     tasks: [
       { goal: '先看主機開了哪些門：`ss -tulpn`', fill: 'ss -tulpn', cmd: [/^(sudo )?ss -[a-z]*l[a-z]*$/], note: '22、80、443 對外開著，3306 資料庫只開給自己（127.0.0.1）。這幾扇門都是正常的。' },
@@ -563,7 +559,7 @@ window.STEPS[103] = [
       { goal: '加上 `sudo` 再看一次', fill: 'sudo ss -tnp', out: /kworkerd/, note: '就是 kworkerd。3333 號 Port（中文也叫「埠」）是礦池最常用的號碼之一。' }
     ],
     good: '吃滿 CPU、住在 /tmp、名字模仿系統、連到礦池常用的埠，四個破綻全中。' },
-  { kind: 'terminal', machine: 'web01', coach: 'zhe-smile',
+  { kind: 'terminal', teaches: 2, machine: 'web01', coach: 'zhe-smile',
     say: '去它住的地方看看。資料夾名字開頭是點，記得加 `-a`。',
     tasks: [
       { goal: '用 `ls -la /tmp` 找出藏起來的資料夾', fill: 'ls -la /tmp', cmd: [/^ls -[a-zA-Z]*a[a-zA-Z]* \/tmp\/?$/], note: '有一個 `.x`，26 號凌晨 02:02 建立的，就在 backup2 登入之後。' },
@@ -577,7 +573,7 @@ window.STEPS[103] = [
       { t: '馬上 `sudo kill 4242`', why: '停掉之後，它正在連的 IP、記憶體裡的線索都會消失。' },
       { t: '重開機', why: '重開機會清掉線索，而且它可能設定了開機自動啟動。' }
     ] },
-  { kind: 'terminal', machine: 'web01', coach: 'zhe-calm',
+  { kind: 'terminal', teaches: 3, machine: 'web01', coach: 'zhe-calm',
     say: '在家目錄建一個 `evidence` 資料夾，把現場存進去。`>` 會把指令的輸出存成檔案，不印在畫面上。',
     tasks: [
       { goal: '建立資料夾：`mkdir evidence`', fill: 'mkdir evidence', test: (api) => api.exists('/home/an/evidence'), note: '有地方放證據了。' },
@@ -592,7 +588,7 @@ window.STEPS[103] = [
 window.STEPS[104] = [
   { kind: 'info', coach: 'zhe-calm',
     say: '它砍了又回來，代表有東西在叫它起床。先確認它真的回來了，再去找鬧鐘。' },
-  { kind: 'terminal', machine: 'web01-day2', coach: 'zhe-smile',
+  { kind: 'terminal', teaches: 1, machine: 'web01-day2', coach: 'zhe-smile',
     tasks: [
       { goal: '用 `ps aux | grep kworkerd` 確認它又在跑', fill: 'ps aux | grep kworkerd', out: /kworkerd/, note: 'PID 變成 5120 了，START 欄寫著 04:00。凌晨四點整，有東西把它叫醒。' },
       { goal: '翻翻 `/var/log/syslog`，看凌晨四點發生了什麼', fill: 'grep "04:00" /var/log/syslog', test: (api, res) => /update\.sh/.test(res.out), hint: '打 `grep 04:00 /var/log/syslog`，或直接 `cat /var/log/syslog`。', note: '每天 04:00，root 的排程都會執行 `/var/tmp/.update.sh`。' },
@@ -608,7 +604,7 @@ window.STEPS[104] = [
       { goal: '看 root 的 SSH 金鑰：`sudo cat /root/.ssh/authorized_keys`', fill: 'sudo cat /root/.ssh/authorized_keys', out: /x@vps-77/, note: '一把不認得的公鑰，註解寫著 `x@vps-77`。有了它，就算改掉所有密碼，攻擊者還是能直接用 root 登入。第三條後路。' }
     ],
     good: '排程、服務、金鑰，再加上 backup2 帳號，一共四條。' },
-  { kind: 'terminal', machine: 'web01-day2', coach: 'zhe-smile',
+  { kind: 'terminal', teaches: 2, machine: 'web01-day2', coach: 'zhe-smile',
     say: '最後一個謎題：test 是普通帳號，怎麼開得出 UID 0 的帳號？線索是每天凌晨兩點的備份。',
     tasks: [
       { goal: '看系統排程：`cat /etc/crontab`', fill: 'cat /etc/crontab', out: /backup\.sh/, note: '每天 02:00，root 執行 `/opt/scripts/backup.sh`。' },
@@ -623,7 +619,7 @@ window.STEPS[104] = [
       { t: '因為 Linux 一次只能刪一個檔案，要排隊', why: 'Linux 沒有這種限制。' },
       { t: '因為清太慢，CPU 會燒壞', why: '重點不是硬體，是不要給攻擊者反應的時間。' }
     ] },
-  { kind: 'terminal', machine: 'web01-day2', coach: 'zhe-calm',
+  { kind: 'terminal', teaches: 3, machine: 'web01-day2', coach: 'zhe-calm',
     say: '證據昨天已經存在 `~/evidence` 了。照順序來：先圍堵、再一次清除、最後補好入口。',
     tasks: [
       { goal: '圍堵：用主機內建的防火牆 `ufw`，擋掉下載挖礦程式的 IP：`sudo ufw deny from 198.51.100.77`', fill: 'sudo ufw deny from 198.51.100.77', test: (api) => api.blocked('198.51.100.77'), note: '它再也沒辦法從這台主機下載新的挖礦程式了。' },
