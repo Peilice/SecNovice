@@ -37,21 +37,21 @@
   function data(H) {
     const mods = H.modules.slice().sort((a, b) => (a.order || 0) - (b.order || 0))
       .filter((m) => H.lessons.some((l) => same(l.module, m.id)) || m.soon);
-    const next = H.lessons.find((l) => H.Store.status(l.id) !== 'done');
+    const next = H.Store.nextLesson();
     return mods.map((m, i) => {
       const ls = H.lessons.filter((l) => same(l.module, m.id));
-      const d = ls.filter((l) => H.Store.status(l.id) === 'done').length;
+      const c = H.Store.countOf(ls), d = c.done;
       const pos = m.map || [Math.min(2 + i * 9.5, 100 - W - 2), i % 2 ? 16 : 58];
       return { m, i, ls, d, pos, c: [pos[0] + W / 2, pos[1] + H_ / 2],
-        touched: ls.some((l) => H.Store.status(l.id) !== 'new'),
+        touched: c.touched > 0,
         here: !!next && same(next.module, m.id), all: ls.length > 0 && d === ls.length, soon: !ls.length };
     });
   }
   const panoOn = (rows) => !!PANO && rows.every((r) => r.m.pin);
-  const firstTime = (H) => !opts.started && !H.Store.data.warm;
+  const firstTime = (H) => !opts.started && !H.Store.warmed();
 
   function warmSpot(H) {
-    const [x, y] = WARM.pin, ft = firstTime(H), done = !!H.Store.data.warm;
+    const [x, y] = WARM.pin, ft = firstTime(H), done = H.Store.warmed();
     return `<button type="button" class="mp-spot warm ${ft ? 'here' : ''} ${done ? 'done' : ''}" data-warm style="left:${x}%;top:${y}%"
         aria-label="00 熱身：找出詐騙信的破綻${done ? '，已完成' : ''}">
       <span class="mp-hit" aria-hidden="true"></span>
@@ -125,7 +125,7 @@
 
   function indexView(rows, H, o) {
     const total = rows.reduce((s, r) => s + r.ls.length, 0), done = rows.reduce((s, r) => s + r.d, 0);
-    const next = H.lessons.find((l) => H.Store.status(l.id) !== 'done');
+    const next = H.Store.nextLesson();
     const nr = next && rows.find((r) => same(r.m.id, next.module));
     /* 依進度說明：故事照順序走，霧會跟著散開（其他地方點得進去，但不鼓勵跳著上） */
     const ft = firstTime(H);
@@ -162,7 +162,7 @@
   }
 
   function detailView(r, rows, H) {
-    const next = r.ls.find((l) => H.Store.status(l.id) !== 'done') || r.ls[0];
+    const next = r.ls.find((l) => !H.Store.isDone(l.id)) || r.ls[0];
     const rel = LINKS.filter(([p, q]) => same(p, r.m.id) || same(q, r.m.id))
       .map(([p, q]) => rows.find((x) => same(x.m.id, same(p, r.m.id) ? q : p))).filter(Boolean);
     return `<button type="button" class="mp-back" data-back>← 全部路線</button>

@@ -70,6 +70,8 @@
 在 `js/ext/` 新增檔案（並照上一節加進 `boot.js`），把東西掛到 `window.SECNOVICE`。
 每個函式最後一個參數 `H` 是工具箱：`$ $$ esc md mdi plain shuffle shuffleIdx reflow ART G CATS Store lessons modules lessonById lessonLabel modOf toast quiz qLabel`（`quiz` 是題型註冊表，頁面可以拿來出題，模擬考就是這樣做的）。
 
+`H.Store` 是學習進度（`js/progress.js`）。擴充只用查詢，不要直接讀寫存檔資料：`status(id)`（new／read／done）、`touched(id)`（上完課或做完測驗）、`isRead(id)`、`isDone(id)`、`nextLesson()`（全部完成時是 null）、`countOf(關卡陣列)` → `{ total, done, touched }`、`quizOf(id)`、`warmed()`。規則的測試：`node --test tools/progress/progress.test.js`。
+
 ```js
 window.SECNOVICE = window.SECNOVICE || {};
 

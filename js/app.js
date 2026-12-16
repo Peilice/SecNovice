@@ -17,7 +17,6 @@
   const STEPS = window.STEPS || {};
   const CAST = window.CAST || {};
   const LEVELS = (window.LEVELS || [{ xp: 0, name: '新手村民' }]).slice().sort((a, b) => a.xp - b.xp);
-  const XP_READ = (window.XP_RULES || {}).read || 10, XP_Q = (window.XP_RULES || {}).question || 10;
   const sameId = (a, b) => String(a) === String(b);
   const MODULES = (window.MODULES || []).slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   const modOf = (id) => MODULES.find((m) => sameId(m.id, id));
@@ -117,45 +116,10 @@
   });
 
   /* ---------- 進度紀錄（localStorage） ---------- */
-  const KEY = 'secnovice:v1';
-  const Store = {
-    data: { read: {}, quiz: {} },
-    load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.read && d.quiz) this.data = d; } catch (e) { /* 忽略損毀資料 */ } },
-    save() { try { localStorage.setItem(KEY, JSON.stringify(this.data)); } catch (e) { /* 無痕模式等情況 */ } },
-    markRead(id) { if (!this.data.read[id]) { this.data.read[id] = true; this.save(); updateXP(); return true; } return false; },
-    /* 學習目標打勾（lesson.goalAt）：goals[關卡 id] = [第幾件已學會…]；舊的紀錄沒有這一欄也沒關係 */
-    goalsOf(id) { return (this.data.goals && this.data.goals[id]) || []; },
-    markGoal(id, k) {
-      const g = this.data.goals = this.data.goals || {}, a = g[id] = g[id] || [];
-      if (a.includes(k)) return false;
-      a.push(k); this.save(); return true;
-    },
-    /* 中途離開後接著上：at[關卡 id] = { sec: 上次停在哪一部分, step: 上課第幾步, q: { i: 下一題, res, det } }；測驗做完就清掉 */
-    atOf(id) { return (this.data.at && this.data.at[id]) || {}; },
-    setAt(id, patch) {
-      const a = this.data.at = this.data.at || {}, v = Object.assign({}, a[id], patch);
-      Object.keys(v).forEach((k) => { if (v[k] == null) delete v[k]; });
-      if (Object.keys(v).length) a[id] = v; else delete a[id];
-      this.save();
-    },
-    clearAt(id) { if (this.data.at && this.data.at[id]) { delete this.data.at[id]; this.save(); } },
-    saveQuiz(id, correct, total) {
-      const prev = this.data.quiz[id];
-      const best = Math.max(prev ? prev.best : 0, correct);
-      const d = new Date(), at = (prev && prev.at) || `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
-      this.data.quiz[id] = { best, total, done: true, last: correct, at };
-      this.save(); updateXP();
-      return (best - (prev ? prev.best : 0)) * XP_Q;
-    },
-    status(id) { if (this.data.quiz[id] && this.data.quiz[id].done) return 'done'; if (this.data.read[id]) return 'read'; return 'new'; },
-    xp() {
-      let x = 0;
-      Object.keys(this.data.read).forEach((k) => { if (this.data.read[k]) x += XP_READ; });
-      Object.values(this.data.quiz).forEach((q) => { x += (q.best || 0) * XP_Q; });
-      return x;
-    },
-    reset() { this.data = { read: {}, quiz: {} }; this.save(); }
-  };
+  /* 學習進度（js/progress.js）：規則和存檔都在那裡；這裡只負責在資料變了的時候重畫 XP 徽章 */
+  const Store = window.SN_PROGRESS({ storage: window.SN_PROGRESS.localStorage(), lessons: LESSONS, xp: window.XP_RULES });
+  Store.onChange(() => updateXP());
+  const { XP_READ, XP_Q } = Store;
   const STATUS_TXT = { new: '還沒開始', read: '上完課了', done: '已完成' };
 
   function levelOf(xp) {
@@ -185,7 +149,7 @@
     clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
-  function nextLessonId() { const l = LESSONS.find((x) => Store.status(x.id) !== 'done'); return l ? l.id : (LESSONS[0] && LESSONS[0].id); }
+  function nextLessonId() { return (Store.nextLesson() || LESSONS[0] || {}).id; }  /* 全部完成就回第一關 */
 
   /* ---------- 插畫：首頁場景與路線封面 ---------- */
   /* 首頁主視覺：Gemini 生成的兩張同構圖插畫（gemini-art/hero/，紀錄見 gemini-art/LOG.md），過關時淡入開心版 */
@@ -198,7 +162,7 @@
   /* 熱身小遊戲（詐騙信找破綻，地圖上的「00 熱身」，用彈窗開）對應的關卡 id：社交工程那一關 */
   const HOOK_LESSON = 8;
   function renderHome() {
-    const started = Object.keys(Store.data.read).length > 0;
+    const started = Store.started();
     const nid = nextLessonId(), nl = lessonById(nid) || { no: 1 };
     const firstId = LESSONS[0] ? LESSONS[0].id : '';
     const hookL = lessonById(HOOK_LESSON), hookRef = hookL ? `第 ${hookL.no} 關` : '後面的關卡';
@@ -345,7 +309,7 @@
         speak('做得好！如果這是真的，公司剛剛就保住了 80 萬。', 'zhe-smile');
       }
       setTimeout(() => { hook.classList.add('done'); const go = $('.hook-result .btn', hook); if (go) go.focus({ preventScroll: true }); }, gave ? 1200 : 900);
-      if (!Store.data.warm) { Store.data.warm = 1; Store.save(); }
+      Store.markWarm();
     };
     $$('.t', hook).forEach((el) => el.addEventListener('click', () => {
       if (over || el.classList.contains('hit')) return;
@@ -396,9 +360,9 @@
   /* 直接開後面季別的關卡、但前一季一關都還沒碰過：提醒會用到前面的觀念，給一個回第 1 關的連結（F17） */
   function preHint(l) {
     const tiers = [...new Set(MODULES.map((m) => m.tier || ''))], m = modOf(l.module), k = tiers.indexOf(m ? m.tier || '' : '');
-    if (k < 1 || Store.status(l.id) !== 'new') return '';
+    if (k < 1 || Store.touched(l.id)) return '';
     const before = LESSONS.filter((x) => { const mm = modOf(x.module); return tiers.indexOf(mm ? mm.tier || '' : '') < k; });
-    if (before.some((x) => Store.status(x.id) !== 'new')) return '';
+    if (before.some((x) => Store.touched(x.id))) return '';
     return `<p class="pre-hint">這是${['第一季', '第二季', '第三季', '第四季'][k] || '後面'}的內容，會用到第一季教過的觀念（網路、CIA、常見漏洞）。還沒上過的話，建議<a href="#/lesson/${encodeURIComponent(LESSONS[0].id)}">從第 ${LESSONS[0].no} 關開始</a>；想直接看也沒問題。</p>`;
   }
   /* 跨欄的寬格是 1600 寬的圖，另外有一份 900 寬的放在 img/comics/sm/（同檔名）：窄螢幕下載小的那份（audit 12-14） */
@@ -597,7 +561,7 @@
       <p class="sr" id="p-live" role="status" aria-live="polite"></p>`;
     const stage = $('#stage', root), bottom = $('#p-bottom', root), act = $('#p-act', root), back = $('#p-back', root);
     /* 上次上到第幾步（停在最後的「上課完成」就從頭） */
-    const saved = Store.atOf(l.id).step;
+    const saved = Store.resume(l.id).step;
     let i = Number.isInteger(saved) && saved > 0 && saved < steps.length - 1 ? saved : 0, phase = 'answer';
     let resumed = i > 0;
 
@@ -663,7 +627,7 @@
         stage.insertAdjacentHTML('afterbegin', `<p class="p-resume" role="status">接著上次的進度，從第 ${i + 1} 步繼續。<button type="button" class="link-btn" data-act="restart">從頭開始</button></p>`);
         $('[data-act="restart"]', stage).onclick = () => { i = 0; render(true); };
       }
-      Store.setAt(l.id, { step: s.kind === 'done' ? null : i });
+      Store.setResume(l.id, { step: s.kind === 'done' ? null : i });
       ctx.sync();
       const again = $('.again', stage); if (again) again.onclick = () => { i = 0; render(true); };
       if (focus) {
@@ -727,7 +691,7 @@
       <nav class="crumbs" aria-label="麵包屑"><a href="#/">首頁</a><span aria-hidden="true">／</span><span>${String(modRank(l.module) + 1).padStart(2, '0')} ${esc(m.area)}．這條路線第 ${pos} / ${inMod.length} 關</span><span aria-hidden="true">／</span><span>第 ${l.no} 關</span></nav>
       <h1 class="lesson-title"><span class="lt-no">第 ${l.no} 關</span>${esc(l.title)}</h1>
 
-      <nav class="flow" id="flow" data-st="${st}"${Store.data.read[l.id] ? ' data-read' : ''} aria-label="這一關的三個步驟">
+      <nav class="flow" id="flow" data-st="${st}"${Store.isRead(l.id) ? ' data-read' : ''} aria-label="這一關的三個步驟">
         <a href="#/lesson/${lid}/hook" data-sec="hook"><b>1</b>看漫畫</a>
         <a href="#/lesson/${lid}/core" data-sec="core"><b>2</b>上課</a>
         <a href="#/lesson/${lid}/quiz" data-sec="quiz"><b>3</b>測驗</a>
@@ -761,7 +725,7 @@
 
       <aside class="notes" aria-label="本關筆記">
         ${l.goals ? `<section class="nt-sec"><h2 class="nt-h">這一關要學會</h2>
-          <ol class="nt-goals" id="nt-goals">${l.goals.map((g, k) => `<li${Store.goalsOf(l.id).includes(k) ? ' class="ok"' : ''}><span>${mdi(g)}<span class="sr-only ok-sr">（已學會）</span></span></li>`).join('')}</ol></section>` : ''}
+          <ol class="nt-goals" id="nt-goals">${l.goals.map((g, k) => `<li${Store.goals(l.id).includes(k) ? ' class="ok"' : ''}><span>${mdi(g)}<span class="sr-only ok-sr">（已學會）</span></span></li>`).join('')}</ol></section>` : ''}
         <section class="nt-sec"><h2 class="nt-h">本關術語</h2>
           <div class="nt-terms">${l.terms.filter((k) => G[k]).map((k) => { const g = G[k];
             return `<details><summary><b>${esc(g.term)}</b><span>${esc(g.zh)}</span></summary><p>${esc(g.plain)}</p>${g.analogy ? `<p class="nt-an">${esc(g.analogy)}</p>` : ''}</details>`; }).join('')}</div>
@@ -940,10 +904,10 @@
     document.addEventListener('keydown', Quiz.onKey);
 
     function intro() {
-      const rec = Store.data.quiz[lesson.id];
+      const rec = Store.quizOf(lesson.id);
       const types = [...new Set(qs.map((q) => qLabel(q.type)))];
       /* 上次測驗做到一半：可以接著作答，也可以重新開始 */
-      const sv = Store.atOf(lesson.id).q;
+      const sv = Store.resume(lesson.id).q;
       if (sv && sv.i > 0 && sv.i < n && Array.isArray(sv.res)) {
         root.innerHTML = `
         <div class="quiz-intro">
@@ -957,7 +921,7 @@
         </div>`;
         navShow(true);
         $('[data-act="resume"]', root).onclick = () => { i = sv.i; res = sv.res.slice(); det = Array.isArray(sv.det) ? sv.det.slice() : []; question(); };
-        $('[data-act="fresh"]', root).onclick = () => { Store.setAt(lesson.id, { q: null }); i = 0; res = []; det = []; question(); };
+        $('[data-act="fresh"]', root).onclick = () => { Store.setResume(lesson.id, { q: null }); i = 0; res = []; det = []; question(); };
         return;
       }
       /* 已完成的關卡：大多數人回來是要往下走，主按鈕給「下一關」，重玩和進階挑戰降成文字連結（同結果頁，critique 12-13 F16） */
@@ -978,7 +942,7 @@
         </div>`;
       navShow(true);
       bindCh();
-      $('[data-act="start"]', root).onclick = () => { useMain(); i = 0; res = []; det = []; Store.setAt(lesson.id, { q: null }); question(); };  /* 開始測驗不算上完課（F2）：XP 和學習目標只看上課本身 */
+      $('[data-act="start"]', root).onclick = () => { useMain(); i = 0; res = []; det = []; Store.setResume(lesson.id, { q: null }); question(); };  /* 開始測驗不算上完課（F2）：XP 和學習目標只看上課本身 */
     }
 
     function frame(q) {
@@ -997,7 +961,7 @@
 
     function finish(ok, ui, detail) {
       res[i] = ok; det[i] = detail;
-      if (!ch && i < n - 1) Store.setAt(lesson.id, { q: { i: i + 1, res: res.slice(), det: det.slice() } });
+      if (!ch && i < n - 1) Store.setResume(lesson.id, { q: { i: i + 1, res: res.slice(), det: det.slice() } });
       const q = qs[i], last = i === n - 1;
       ui.actions.innerHTML = '';
       ui.fb.className = 'feedback ' + (ok ? 'ok' : 'no');
@@ -1027,8 +991,7 @@
 
     function result() {
       const correct = res.filter(Boolean).length;
-      const gain = Store.saveQuiz(lesson.id, correct, n);
-      Store.clearAt(lesson.id);
+      const gain = Store.recordQuiz(lesson.id, correct, n);  /* 同時清掉做到一半的紀錄 */
       const first = refreshStatus(lesson.id);
       const ratio = correct / n;
       const msg = ratio === 1 ? '全對！這一關你已經很熟了。' : ratio >= 0.6 ? '不錯喔，錯的那幾題看一下下面的回顧就穩了。' : '這一關算完成了。錯的題目點開下面的回顧看答案，弄懂了再往下走。';
@@ -1055,7 +1018,7 @@
         </div>`;
       /* 結果卡片裡已經有下集預告和「下一關」按鈕，先把下方的上一關／下一關導覽藏起來，避免同一個連結出現兩次 */
       const nav = $('.lesson-nav'); if (nav) nav.hidden = true;
-      $('[data-act="retry"]', root).onclick = () => { useMain(); i = 0; res = []; det = []; Store.setAt(lesson.id, { q: null }); question(); };
+      $('[data-act="retry"]', root).onclick = () => { useMain(); i = 0; res = []; det = []; Store.setResume(lesson.id, { q: null }); question(); };
       bindCh();
     }
 
@@ -1099,7 +1062,7 @@
     const st = Store.status(id), prev = f.dataset.st;
     f.dataset.st = st;
     /* 漫畫／上課打勾、學習目標全勾，都只看「上課有沒有上完」（read），直接做測驗不會順便打勾（F2） */
-    const rd = !!Store.data.read[id];
+    const rd = Store.isRead(id);
     f.toggleAttribute('data-read', rd);
     {
       $('[data-sec="hook"]', f).classList.toggle('ok', rd);
@@ -1123,7 +1086,7 @@
   };
   const catIcon = (c) => CAT_ICON[c] ? `<svg class="cat-i" viewBox="0 0 24 24" aria-hidden="true">${CAT_ICON[c]}</svg>` : '';
   /* 學過：這個詞出現的關卡，至少有一關上完課 */
-  const learned = (k) => (TERM_LESSONS[k] || []).some((id) => Store.status(id) !== 'new');
+  const learned = (k) => (TERM_LESSONS[k] || []).some((id) => Store.touched(id));
   const knownTag = (k) => learned(k) ? '<span class="gl-tag">學過</span>' : '';
 
   function renderGlossaryShell() {
@@ -1374,7 +1337,7 @@
     $$('.sec[data-sec]').forEach((x) => { x.hidden = x !== el; });
     const wrap = el.closest('.lesson'); if (wrap) wrap.dataset.sec = sec;
     /* 已經完成、也沒有做到一半的紀錄時不記（下次從漫畫開始） */
-    if (current.page === 'lesson' && (Store.status(current.id) !== 'done' || Store.atOf(current.id).sec)) Store.setAt(current.id, { sec });
+    if (current.page === 'lesson' && (!Store.isDone(current.id) || Store.resume(current.id).sec)) Store.setResume(current.id, { sec });
     $$('#flow a').forEach((a) => {
       const on = a.dataset.sec === sec;
       a.classList.toggle('active', on);
@@ -1458,7 +1421,7 @@
       window.addEventListener('scroll', onReadScroll, { passive: true });
       window.scrollTo(0, 0);
       /* 網址沒指定哪一部分：打開上次停的地方，並把網址補上，重新整理也會停在同一處 */
-      const last = !sec && Store.atOf(l.id).sec;
+      const last = !sec && Store.resume(l.id).sec;
       if (last && last !== 'hook' && $('#sec-' + last)) { history.replaceState(null, '', `#/lesson/${encodeURIComponent(l.id)}/${last}`); lastHash = location.hash; }
       showSec(sec || last || 'hook', !sec && !!last && last !== 'hook');
       focusPage();
@@ -1516,7 +1479,7 @@
     if (resetBtn.dataset.confirm) {
       /* 清掉所有 secnovice: 開頭的紀錄（主進度、模擬考，以及之後擴充存的資料） */
       try { Object.keys(localStorage).filter((k) => k.startsWith('secnovice:')).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* 無痕模式等情況 */ }
-      Store.reset(); updateXP(); cleanup(); current = { page: null, id: null }; route();
+      Store.reset(); cleanup(); current = { page: null, id: null }; route();
       resetBtn.textContent = '重設進度'; resetBtn.classList.remove('danger'); delete resetBtn.dataset.confirm;
       toast('進度已清除，可以從頭再來一次');
     } else {

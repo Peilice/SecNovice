@@ -60,7 +60,7 @@
   function bind(parts, H) {
     const body = H.$('#labs-body');
     /* 依進度推薦：上過（至少上完課）的關卡對到的平台，對到越多關越前面，最多 3 個 */
-    const recs = all().map((x) => ({ x, ls: (x.after || []).map((id) => H.lessonById(id)).filter((l) => l && H.Store.status(l.id) !== 'new') }))
+    const recs = all().map((x) => ({ x, ls: (x.after || []).map((id) => H.lessonById(id)).filter((l) => l && H.Store.touched(l.id)) }))
       .filter((r) => r.ls.length).sort((a, b) => b.ls.length - a.ls.length).slice(0, 3);
     const rec = recs.length ? `<section class="labs-rec" aria-labelledby="labs-rec-h">
         <h2 class="labs-rec-h" id="labs-rec-h">依你上過的關卡，建議先試</h2>

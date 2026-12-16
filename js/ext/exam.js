@@ -100,10 +100,10 @@
       const wrongN = all.filter((x) => rec.wrong[x.key]).length;
       const chip = (name, val, label, on, extra = '') => `<button type="button" class="fchip${extra ? ' ' + extra : ''}" data-${name}="${val}" aria-pressed="${on}">${label}</button>`;
       const n = (id) => all.filter((x) => String(x.module) === String(id)).length;
-      const touched = (m) => H.lessons.some((l) => String(l.module) === String(m.id) && H.Store.status(l.id) !== 'new');
+      const touched = (m) => H.lessons.some((l) => String(l.module) === String(m.id) && H.Store.touched(l.id));
       /* 路線用封面小卡：封面、題數、上過幾關 */
       const rcard = (m) => {
-        const ls = H.lessons.filter((l) => String(l.module) === String(m.id)), dn = ls.filter((l) => H.Store.status(l.id) !== 'new').length;
+        const ls = H.lessons.filter((l) => String(l.module) === String(m.id)), dn = H.Store.countOf(ls).touched;
         return `<button type="button" class="ex-route" data-scope="${H.esc(m.id)}" aria-pressed="${String(st.scope) === String(m.id)}">
           ${m.img ? `<img src="${H.esc(m.img)}" alt="" width="960" height="390" loading="lazy" decoding="async">` : ''}
           <span class="ex-rt"><b>${H.esc(m.area)}</b><small>${n(m.id)} 題</small></span>
@@ -111,7 +111,7 @@
           <span class="ex-rp" aria-hidden="true"><i style="width:${ls.length ? Math.round(dn / ls.length * 100) : 0}%"></i></span>
         </button>`;
       };
-      const doneN = H.lessons.filter((l) => H.Store.status(l.id) !== 'new').length;
+      const doneN = H.Store.countOf(H.lessons).touched;
       /* 範圍裡有還沒上過的路線：提醒會考到還沒教的內容 */
       const unseen = pool.length - pool.filter(seen).length;
       box.innerHTML = `
@@ -183,7 +183,7 @@
     /* 重畫設定畫面後，焦點留在剛剛按的那顆（鍵盤操作不會跳回頁首） */
     function focusSame(name, val) { const b = H.$(`[data-${name}="${val}"]`, box); if (b) b.focus({ preventScroll: true }); }
     /* 「上過的關卡」：題目對應的關卡至少上完課（iPAS 題有對應關卡的也算） */
-    function seen(x) { return !!x.lesson && H.Store.status(x.lesson.id) !== 'new'; }
+    function seen(x) { return !!x.lesson && H.Store.touched(x.lesson.id); }
     function poolOf(all) { return st.scope === 'all' ? all : st.scope === 'seen' ? all.filter(seen) : all.filter((x) => String(x.module) === String(st.scope)); }
     function pick(pool) { const s = H.shuffle(pool); return st.size ? s.slice(0, st.size) : s; }
     function scopeLabel() { if (st.scope === 'seen') return '上過的關卡'; const m = modOf(st.scope); return m ? m.area : '全部路線＋iPAS'; }  /* 和範圍膠囊同名（F13） */

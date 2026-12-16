@@ -9,7 +9,7 @@
  */
 (function () {
   'use strict';
-  const VERSION = 178;
+  const VERSION = 179;
   const FILES = [
     /* 插畫 */
     'js/art.js',
@@ -29,6 +29,8 @@
     'js/data/steps.js',
     /* 擴充：首頁的世界地圖（要在 app.js 之前載入） */
     'js/ext/map.js',
+    /* 學習進度（規則＋存檔，app.js 和擴充都透過 H.Store 用） */
+    'js/progress.js',
     /* 主程式 */
     'js/app.js'
   ];
